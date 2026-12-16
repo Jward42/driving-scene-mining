@@ -1,0 +1,661 @@
+{
+  "all": {
+    "both_chose_one_label": {
+      "items": 41,
+      "same_label": 31
+    },
+    "cause": {
+      "agreed": 30,
+      "items": 83,
+      "kappa": 0.1876269621421976,
+      "kappa_interval": [
+        0.07288041712407783,
+        0.3046020074091398
+      ],
+      "share": 0.3614457831325301,
+      "table": {
+        "(none given)": {
+          "(none given)": 0,
+          "boundary": 0,
+          "cue": 0,
+          "none": 0,
+          "other": 0,
+          "quality": 0,
+          "unsure": 0
+        },
+        "boundary": {
+          "(none given)": 0,
+          "boundary": 10,
+          "cue": 6,
+          "none": 1,
+          "other": 0,
+          "quality": 1,
+          "unsure": 0
+        },
+        "cue": {
+          "(none given)": 0,
+          "boundary": 2,
+          "cue": 1,
+          "none": 0,
+          "other": 0,
+          "quality": 0,
+          "unsure": 0
+        },
+        "none": {
+          "(none given)": 0,
+          "boundary": 20,
+          "cue": 6,
+          "none": 9,
+          "other": 1,
+          "quality": 4,
+          "unsure": 0
+        },
+        "other": {
+          "(none given)": 0,
+          "boundary": 0,
+          "cue": 2,
+          "none": 0,
+          "other": 0,
+          "quality": 1,
+          "unsure": 0
+        },
+        "quality": {
+          "(none given)": 0,
+          "boundary": 3,
+          "cue": 4,
+          "none": 2,
+          "other": 0,
+          "quality": 10,
+          "unsure": 0
+        },
+        "unsure": {
+          "(none given)": 0,
+          "boundary": 0,
+          "cue": 0,
+          "none": 0,
+          "other": 0,
+          "quality": 0,
+          "unsure": 0
+        }
+      }
+    },
+    "conditions": {
+      "blocked": {
+        "both": 0,
+        "first": 0,
+        "second": 3
+      },
+      "blur": {
+        "both": 1,
+        "first": 1,
+        "second": 22
+      },
+      "dark": {
+        "both": 17,
+        "first": 17,
+        "second": 29
+      },
+      "glare": {
+        "both": 1,
+        "first": 1,
+        "second": 17
+      },
+      "other": {
+        "both": 2,
+        "first": 15,
+        "second": 3
+      },
+      "windshield": {
+        "both": 0,
+        "first": 0,
+        "second": 53
+      }
+    },
+    "fits": {
+      "agreed": 41,
+      "items": 83,
+      "kappa": 0.33192794174013024,
+      "kappa_interval": [
+        0.19692657939669894,
+        0.4565524190602811
+      ],
+      "share": 0.4939759036144578,
+      "table": {
+        "both_fit": {
+          "both_fit": 1,
+          "dataset_only": 1,
+          "model_only": 1,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "dataset_only": {
+          "both_fit": 9,
+          "dataset_only": 14,
+          "model_only": 8,
+          "neither_fits": 1,
+          "unclear": 1
+        },
+        "model_only": {
+          "both_fit": 5,
+          "dataset_only": 2,
+          "model_only": 17,
+          "neither_fits": 0,
+          "unclear": 3
+        },
+        "neither_fits": {
+          "both_fit": 0,
+          "dataset_only": 2,
+          "model_only": 1,
+          "neither_fits": 3,
+          "unclear": 4
+        },
+        "unclear": {
+          "both_fit": 1,
+          "dataset_only": 1,
+          "model_only": 2,
+          "neither_fits": 0,
+          "unclear": 6
+        }
+      }
+    }
+  },
+  "answered": {
+    "both": 83,
+    "first": 83,
+    "second": 201
+  },
+  "label_types": {
+    "scene": {
+      "both_chose_one_label": {
+        "items": 4,
+        "same_label": 4
+      },
+      "cause": {
+        "agreed": 4,
+        "items": 8,
+        "kappa": 0.3191489361702128,
+        "kappa_interval": [
+          0.0,
+          0.7421370967741925
+        ],
+        "share": 0.5,
+        "table": {
+          "(none given)": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "boundary": {
+            "(none given)": 0,
+            "boundary": 1,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 1,
+            "unsure": 0
+          },
+          "cue": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "none": {
+            "(none given)": 0,
+            "boundary": 1,
+            "cue": 1,
+            "none": 2,
+            "other": 0,
+            "quality": 1,
+            "unsure": 0
+          },
+          "other": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "quality": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 1,
+            "unsure": 0
+          },
+          "unsure": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          }
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both": 0,
+          "first": 0,
+          "second": 1
+        },
+        "blur": {
+          "both": 0,
+          "first": 0,
+          "second": 2
+        },
+        "dark": {
+          "both": 5,
+          "first": 5,
+          "second": 5
+        },
+        "glare": {
+          "both": 0,
+          "first": 0,
+          "second": 2
+        },
+        "other": {
+          "both": 0,
+          "first": 0,
+          "second": 0
+        },
+        "windshield": {
+          "both": 0,
+          "first": 0,
+          "second": 5
+        }
+      },
+      "fits": {
+        "agreed": 5,
+        "items": 8,
+        "kappa": 0.5,
+        "kappa_interval": [
+          0.13043478260869565,
+          1.0
+        ],
+        "share": 0.625,
+        "table": {
+          "both_fit": {
+            "both_fit": 1,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "dataset_only": {
+            "both_fit": 0,
+            "dataset_only": 2,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 1
+          },
+          "model_only": {
+            "both_fit": 1,
+            "dataset_only": 0,
+            "model_only": 2,
+            "neither_fits": 0,
+            "unclear": 1
+          },
+          "neither_fits": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "unclear": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          }
+        }
+      }
+    },
+    "timeofday": {
+      "both_chose_one_label": {
+        "items": 2,
+        "same_label": 2
+      },
+      "cause": {
+        "agreed": 3,
+        "items": 8,
+        "kappa": 0.14893617021276595,
+        "kappa_interval": [
+          -0.06666666666666667,
+          0.38461538461538464
+        ],
+        "share": 0.375,
+        "table": {
+          "(none given)": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "boundary": {
+            "(none given)": 0,
+            "boundary": 3,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "cue": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "none": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 2,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "other": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 1,
+            "unsure": 0
+          },
+          "quality": {
+            "(none given)": 0,
+            "boundary": 2,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "unsure": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          }
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both": 0,
+          "first": 0,
+          "second": 1
+        },
+        "blur": {
+          "both": 0,
+          "first": 0,
+          "second": 2
+        },
+        "dark": {
+          "both": 0,
+          "first": 0,
+          "second": 2
+        },
+        "glare": {
+          "both": 0,
+          "first": 0,
+          "second": 1
+        },
+        "other": {
+          "both": 0,
+          "first": 2,
+          "second": 0
+        },
+        "windshield": {
+          "both": 0,
+          "first": 0,
+          "second": 6
+        }
+      },
+      "fits": {
+        "agreed": 3,
+        "items": 8,
+        "kappa": 0.25925925925925924,
+        "kappa_interval": [
+          0.0,
+          0.5555555555555556
+        ],
+        "share": 0.375,
+        "table": {
+          "both_fit": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "dataset_only": {
+            "both_fit": 2,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "model_only": {
+            "both_fit": 2,
+            "dataset_only": 0,
+            "model_only": 2,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "neither_fits": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "unclear": {
+            "both_fit": 1,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 1
+          }
+        }
+      }
+    },
+    "weather": {
+      "both_chose_one_label": {
+        "items": 35,
+        "same_label": 25
+      },
+      "cause": {
+        "agreed": 23,
+        "items": 67,
+        "kappa": 0.17027863777089786,
+        "kappa_interval": [
+          0.03718867637552759,
+          0.29814901630277324
+        ],
+        "share": 0.34328358208955223,
+        "table": {
+          "(none given)": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "boundary": {
+            "(none given)": 0,
+            "boundary": 6,
+            "cue": 6,
+            "none": 1,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "cue": {
+            "(none given)": 0,
+            "boundary": 2,
+            "cue": 1,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "none": {
+            "(none given)": 0,
+            "boundary": 19,
+            "cue": 3,
+            "none": 7,
+            "other": 1,
+            "quality": 3,
+            "unsure": 0
+          },
+          "other": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 2,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          },
+          "quality": {
+            "(none given)": 0,
+            "boundary": 1,
+            "cue": 4,
+            "none": 2,
+            "other": 0,
+            "quality": 9,
+            "unsure": 0
+          },
+          "unsure": {
+            "(none given)": 0,
+            "boundary": 0,
+            "cue": 0,
+            "none": 0,
+            "other": 0,
+            "quality": 0,
+            "unsure": 0
+          }
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both": 0,
+          "first": 0,
+          "second": 1
+        },
+        "blur": {
+          "both": 1,
+          "first": 1,
+          "second": 18
+        },
+        "dark": {
+          "both": 12,
+          "first": 12,
+          "second": 22
+        },
+        "glare": {
+          "both": 1,
+          "first": 1,
+          "second": 14
+        },
+        "other": {
+          "both": 2,
+          "first": 13,
+          "second": 3
+        },
+        "windshield": {
+          "both": 0,
+          "first": 0,
+          "second": 42
+        }
+      },
+      "fits": {
+        "agreed": 33,
+        "items": 67,
+        "kappa": 0.3228299643281807,
+        "kappa_interval": [
+          0.1678001331601761,
+          0.47085044076134347
+        ],
+        "share": 0.4925373134328358,
+        "table": {
+          "both_fit": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "dataset_only": {
+            "both_fit": 7,
+            "dataset_only": 12,
+            "model_only": 8,
+            "neither_fits": 1,
+            "unclear": 0
+          },
+          "model_only": {
+            "both_fit": 2,
+            "dataset_only": 2,
+            "model_only": 13,
+            "neither_fits": 0,
+            "unclear": 2
+          },
+          "neither_fits": {
+            "both_fit": 0,
+            "dataset_only": 2,
+            "model_only": 1,
+            "neither_fits": 3,
+            "unclear": 4
+          },
+          "unclear": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 2,
+            "neither_fits": 0,
+            "unclear": 5
+          }
+        }
+      }
+    }
+  },
+  "only_second_by_label_type": {
+    "scene": 59,
+    "timeofday": 59
+  },
+  "role": "test",
+  "second_reviewer": {
+    "model": "gemini-4-neon-high"
+  },
+  "sheets_sha256": {
+    "first": "73223c0bbcf960012bca3dd3efa924bf4f1be02ee380f9c110b24708051d63e6",
+    "second": "5a94d2e2eb164a1bf3b1c6e2bfed42932bed33be87ed1db0ef0eaa5a572185ef"
+  }
+}

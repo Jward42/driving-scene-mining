@@ -1,0 +1,1379 @@
+{
+  "encoder": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "queries": "q1",
+  "queries_sha256": "76f19e7a943f25145bca1ad9262f00579e32582627782b14fce6cb2e825028db",
+  "roles": {
+    "dev": {
+      "queries": {
+        "fog": {
+          "at": [
+            {
+              "ceiling": null,
+              "hits": 1.0,
+              "k": 10,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 2.0,
+              "k": 50,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 2.0,
+              "k": 100,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            }
+          ],
+          "n": 8843,
+          "n_relevant": 13,
+          "n_unknown": 1157,
+          "prevalence": null,
+          "subsets": null
+        },
+        "gas_station": {
+          "at": [
+            {
+              "ceiling": null,
+              "hits": 3.0,
+              "k": 10,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 7.0,
+              "k": 50,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 7.0,
+              "k": 100,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            }
+          ],
+          "n": 9947,
+          "n_relevant": 7,
+          "n_unknown": 53,
+          "prevalence": null,
+          "subsets": null
+        },
+        "highway_night_truck": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 5.0,
+              "k": 10,
+              "lift": 38.14885496183206,
+              "lift_interval": [
+                13.86585609823401,
+                66.00666517230626
+              ],
+              "precision": 0.5,
+              "precision_interval": [
+                0.2,
+                0.8
+              ],
+              "recall": 0.03816793893129771
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 13.0,
+              "k": 50,
+              "lift": 19.837404580152672,
+              "lift_interval": [
+                11.103852249488755,
+                30.060150375939852
+              ],
+              "precision": 0.26,
+              "precision_interval": [
+                0.14,
+                0.4
+              ],
+              "recall": 0.09923664122137404
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 22.0,
+              "k": 100,
+              "lift": 16.785496183206106,
+              "lift_interval": [
+                11.91659673502429,
+                23.762632846434073
+              ],
+              "precision": 0.22,
+              "precision_interval": [
+                0.15,
+                0.32
+              ],
+              "recall": 0.16793893129770993
+            }
+          ],
+          "n": 9995,
+          "n_relevant": 131,
+          "n_unknown": 5,
+          "prevalence": 0.01310655327663832,
+          "subsets": null
+        },
+        "night_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 6.0,
+              "k": 10,
+              "lift": 7.166308243727599,
+              "lift_interval": [
+                3.511724012901105,
+                10.913887907003858
+              ],
+              "precision": 0.6,
+              "precision_interval": [
+                0.3,
+                0.9
+              ],
+              "recall": 0.007168458781362007
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 26.0,
+              "k": 50,
+              "lift": 6.210800477897252,
+              "lift_interval": [
+                4.655188219495115,
+                7.948172602824386
+              ],
+              "precision": 0.52,
+              "precision_interval": [
+                0.38,
+                0.6604999999999995
+              ],
+              "recall": 0.03106332138590203
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 51.0,
+              "k": 100,
+              "lift": 6.091362007168459,
+              "lift_interval": [
+                5.03402027949244,
+                7.432045585860243
+              ],
+              "precision": 0.51,
+              "precision_interval": [
+                0.42,
+                0.62
+              ],
+              "recall": 0.06093189964157706
+            }
+          ],
+          "n": 9997,
+          "n_relevant": 837,
+          "n_unknown": 3,
+          "prevalence": 0.08372511753526057,
+          "subsets": null
+        },
+        "night_rider": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 6.0,
+              "k": 10,
+              "lift": 55.55555555555555,
+              "lift_interval": [
+                10.40625000000001,
+                76.19047619047619
+              ],
+              "precision": 0.6,
+              "precision_interval": [
+                0.1,
+                0.8
+              ],
+              "recall": 0.05555555555555555
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 8.0,
+              "k": 50,
+              "lift": 14.814814814814815,
+              "lift_interval": [
+                5.99851485148515,
+                25.495143011332967
+              ],
+              "precision": 0.16,
+              "precision_interval": [
+                0.06,
+                0.28
+              ],
+              "recall": 0.07407407407407407
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 12.0,
+              "k": 100,
+              "lift": 11.11111111111111,
+              "lift_interval": [
+                5.454545454545455,
+                17.272727272727273
+              ],
+              "precision": 0.12,
+              "precision_interval": [
+                0.06,
+                0.19
+              ],
+              "recall": 0.1111111111111111
+            }
+          ],
+          "n": 10000,
+          "n_relevant": 108,
+          "n_unknown": 0,
+          "prevalence": 0.0108,
+          "subsets": null
+        },
+        "rain_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 7.0,
+              "k": 10,
+              "lift": 29.105752212389376,
+              "lift_interval": [
+                16.063247863247863,
+                40.27429751686082
+              ],
+              "precision": 0.7,
+              "precision_interval": [
+                0.4,
+                1.0
+              ],
+              "recall": 0.030973451327433628
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 23.0,
+              "k": 50,
+              "lift": 19.126637168141592,
+              "lift_interval": [
+                14.03672146528767,
+                25.372534932432433
+              ],
+              "precision": 0.46,
+              "precision_interval": [
+                0.34,
+                0.62
+              ],
+              "recall": 0.10176991150442478
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 42.0,
+              "k": 100,
+              "lift": 17.463451327433628,
+              "lift_interval": [
+                13.364622222222222,
+                21.069703637735216
+              ],
+              "precision": 0.42,
+              "precision_interval": [
+                0.31,
+                0.51
+              ],
+              "recall": 0.18584070796460178
+            }
+          ],
+          "n": 9397,
+          "n_relevant": 226,
+          "n_unknown": 603,
+          "prevalence": 0.02405022879642439,
+          "subsets": null
+        },
+        "rain_rider": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 1.0,
+              "k": 10,
+              "lift": 26.762162162162163,
+              "lift_interval": [
+                0.0,
+                73.34814814814816
+              ],
+              "precision": 0.1,
+              "precision_interval": [
+                0.0,
+                0.3
+              ],
+              "recall": 0.02702702702702703
+            },
+            {
+              "ceiling": 0.74,
+              "hits": 3.0,
+              "k": 50,
+              "lift": 16.057297297297296,
+              "lift_interval": [
+                0.0,
+                36.00727272727273
+              ],
+              "precision": 0.06,
+              "precision_interval": [
+                0.0,
+                0.14
+              ],
+              "recall": 0.08108108108108109
+            },
+            {
+              "ceiling": 0.37,
+              "hits": 3.0,
+              "k": 100,
+              "lift": 8.028648648648648,
+              "lift_interval": [
+                0.0,
+                19.25388888888889
+              ],
+              "precision": 0.03,
+              "precision_interval": [
+                0.0,
+                0.07
+              ],
+              "recall": 0.08108108108108109
+            }
+          ],
+          "n": 9902,
+          "n_relevant": 37,
+          "n_unknown": 98,
+          "prevalence": 0.0037366188648757827,
+          "subsets": null
+        },
+        "snow_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 8.0,
+              "k": 10,
+              "lift": 25.226845637583892,
+              "lift_interval": [
+                14.632567936736164,
+                32.74502235569308
+              ],
+              "precision": 0.8,
+              "precision_interval": [
+                0.5,
+                1.0
+              ],
+              "recall": 0.026845637583892617
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 28.0,
+              "k": 50,
+              "lift": 17.658791946308725,
+              "lift_interval": [
+                13.516232876712328,
+                22.324838898971564
+              ],
+              "precision": 0.56,
+              "precision_interval": [
+                0.42,
+                0.7
+              ],
+              "recall": 0.09395973154362416
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 55.0,
+              "k": 100,
+              "lift": 17.343456375838926,
+              "lift_interval": [
+                14.306133111007862,
+                20.485109748380204
+              ],
+              "precision": 0.55,
+              "precision_interval": [
+                0.45,
+                0.65
+              ],
+              "recall": 0.18456375838926176
+            }
+          ],
+          "n": 9397,
+          "n_relevant": 298,
+          "n_unknown": 603,
+          "prevalence": 0.031712248589975525,
+          "subsets": null
+        },
+        "train": {
+          "at": [
+            {
+              "ceiling": null,
+              "hits": 1.0,
+              "k": 10,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 1.0,
+              "k": 50,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            },
+            {
+              "ceiling": null,
+              "hits": 2.0,
+              "k": 100,
+              "lift": null,
+              "lift_interval": null,
+              "precision": null,
+              "precision_interval": null,
+              "recall": null
+            }
+          ],
+          "n": 10000,
+          "n_relevant": 14,
+          "n_unknown": 0,
+          "prevalence": null,
+          "subsets": null
+        },
+        "tunnel": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 8.0,
+              "k": 10,
+              "lift": 294.72592592592594,
+              "lift_interval": [
+                175.4716943734016,
+                447.615
+              ],
+              "precision": 0.8,
+              "precision_interval": [
+                0.5,
+                1.0
+              ],
+              "recall": 0.2962962962962963
+            },
+            {
+              "ceiling": 0.54,
+              "hits": 21.0,
+              "k": 50,
+              "lift": 154.73111111111112,
+              "lift_interval": [
+                121.92205465949822,
+                183.63692307692307
+              ],
+              "precision": 0.42,
+              "precision_interval": [
+                0.25950000000000045,
+                0.58
+              ],
+              "recall": 0.7777777777777778
+            },
+            {
+              "ceiling": 0.27,
+              "hits": 24.0,
+              "k": 100,
+              "lift": 88.41777777777777,
+              "lift_interval": [
+                73.5156138443936,
+                99.47
+              ],
+              "precision": 0.24,
+              "precision_interval": [
+                0.15,
+                0.32
+              ],
+              "recall": 0.8888888888888888
+            }
+          ],
+          "n": 9947,
+          "n_relevant": 27,
+          "n_unknown": 53,
+          "prevalence": 0.0027143862471096813,
+          "subsets": null
+        }
+      },
+      "together": [
+        {
+          "expected_at_random": 1.7341897241425157,
+          "found": 46.0,
+          "k": 10,
+          "ratio": 26.52535611277773,
+          "reviewed": 100
+        },
+        {
+          "expected_at_random": 8.67094862071258,
+          "found": 132.0,
+          "k": 50,
+          "ratio": 15.223247856028955,
+          "reviewed": 500
+        },
+        {
+          "expected_at_random": 17.34189724142516,
+          "found": 220.0,
+          "k": 100,
+          "ratio": 12.68603988002413,
+          "reviewed": 1000
+        }
+      ]
+    },
+    "probe_train": {
+      "queries": {
+        "fog": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 8.0,
+              "k": 10,
+              "lift": 380.71384615384613,
+              "lift_interval": [
+                237.9007442748092,
+                515.55
+              ],
+              "precision": 0.8,
+              "precision_interval": [
+                0.5,
+                1.0
+              ],
+              "recall": 0.06153846153846154
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 22.0,
+              "k": 50,
+              "lift": 209.39261538461537,
+              "lift_interval": [
+                153.57204374114315,
+                289.60842405180387
+              ],
+              "precision": 0.44,
+              "precision_interval": [
+                0.32,
+                0.6204999999999995
+              ],
+              "recall": 0.16923076923076924
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 30.0,
+              "k": 100,
+              "lift": 142.7676923076923,
+              "lift_interval": [
+                105.39889574468086,
+                190.71473684210525
+              ],
+              "precision": 0.3,
+              "precision_interval": [
+                0.21,
+                0.43
+              ],
+              "recall": 0.23076923076923078
+            }
+          ],
+          "n": 61866,
+          "n_relevant": 130,
+          "n_unknown": 8134,
+          "prevalence": 0.0021013157469369284,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                1.0,
+                7.0
+              ],
+              [
+                2.0,
+                10.0
+              ],
+              [
+                2.0,
+                12.0
+              ]
+            ],
+            "hits_mean": [
+              3.91,
+              5.51,
+              6.37
+            ],
+            "size": 8843
+          }
+        },
+        "gas_station": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 3.0,
+              "k": 10,
+              "lift": 773.711111111111,
+              "lift_interval": [
+                232.11333333333334,
+                1816.5391304347825
+              ],
+              "precision": 0.3,
+              "precision_interval": [
+                0.1,
+                0.7
+              ],
+              "recall": 0.1111111111111111
+            },
+            {
+              "ceiling": 0.54,
+              "hits": 15.0,
+              "k": 50,
+              "lift": 773.711111111111,
+              "lift_interval": [
+                501.2653228571429,
+                1026.2649359267734
+              ],
+              "precision": 0.3,
+              "precision_interval": [
+                0.18,
+                0.42
+              ],
+              "recall": 0.5555555555555556
+            },
+            {
+              "ceiling": 0.27,
+              "hits": 20.0,
+              "k": 100,
+              "lift": 515.8074074074074,
+              "lift_interval": [
+                379.77660129870134,
+                644.8053134920634
+              ],
+              "precision": 0.2,
+              "precision_interval": [
+                0.12975000000000023,
+                0.28
+              ],
+              "recall": 0.7407407407407407
+            }
+          ],
+          "n": 69634,
+          "n_relevant": 27,
+          "n_unknown": 366,
+          "prevalence": 0.0003877416204727576,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                0.0,
+                5.0
+              ],
+              [
+                0.0,
+                7.0
+              ],
+              [
+                0.0,
+                7.0
+              ]
+            ],
+            "hits_mean": [
+              2.44,
+              3.44,
+              3.44
+            ],
+            "size": 9947
+          }
+        },
+        "highway_night_truck": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 6.0,
+              "k": 10,
+              "lift": 45.29126213592233,
+              "lift_interval": [
+                15.532741398446174,
+                71.08673720629703
+              ],
+              "precision": 0.6,
+              "precision_interval": [
+                0.2,
+                0.9
+              ],
+              "recall": 0.006472491909385114
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 25.0,
+              "k": 50,
+              "lift": 37.74271844660194,
+              "lift_interval": [
+                27.554922279792745,
+                49.418523805924636
+              ],
+              "precision": 0.5,
+              "precision_interval": [
+                0.36,
+                0.66
+              ],
+              "recall": 0.02696871628910464
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 39.0,
+              "k": 100,
+              "lift": 29.439320388349515,
+              "lift_interval": [
+                22.57132800472593,
+                36.831986060448145
+              ],
+              "precision": 0.39,
+              "precision_interval": [
+                0.3,
+                0.49
+              ],
+              "recall": 0.042071197411003236
+            }
+          ],
+          "n": 69975,
+          "n_relevant": 927,
+          "n_unknown": 25,
+          "prevalence": 0.013247588424437299,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                2.0,
+                7.0
+              ],
+              [
+                9.0,
+                20.0
+              ],
+              [
+                14.0,
+                27.0
+              ]
+            ],
+            "hits_mean": [
+              4.42,
+              14.095,
+              19.915
+            ],
+            "size": 9995
+          }
+        },
+        "night_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 7.0,
+              "k": 10,
+              "lift": 8.75600643546657,
+              "lift_interval": [
+                3.828979925752344,
+                11.452313660449219
+              ],
+              "precision": 0.7,
+              "precision_interval": [
+                0.3,
+                0.9
+              ],
+              "recall": 0.0012513407222023596
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 33.0,
+              "k": 50,
+              "lift": 8.255663210582767,
+              "lift_interval": [
+                6.541822956650424,
+                10.016565747576415
+              ],
+              "precision": 0.66,
+              "precision_interval": [
+                0.52,
+                0.8
+              ],
+              "recall": 0.005899177690382553
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 66.0,
+              "k": 100,
+              "lift": 8.255663210582767,
+              "lift_interval": [
+                6.974042813183083,
+                9.350778524715249
+              ],
+              "precision": 0.66,
+              "precision_interval": [
+                0.56,
+                0.75
+              ],
+              "recall": 0.011798355380765105
+            }
+          ],
+          "n": 69973,
+          "n_relevant": 5594,
+          "n_unknown": 27,
+          "prevalence": 0.07994512168979463,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                4.0,
+                10.0
+              ],
+              [
+                20.0,
+                35.0
+              ],
+              [
+                38.0,
+                58.0
+              ]
+            ],
+            "hits_mean": [
+              6.735,
+              27.53,
+              48.275
+            ],
+            "size": 9997
+          }
+        },
+        "night_rider": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 2.0,
+              "k": 10,
+              "lift": 18.84199192462988,
+              "lift_interval": [
+                0.0,
+                53.44042072587414
+              ],
+              "precision": 0.2,
+              "precision_interval": [
+                0.0,
+                0.6
+              ],
+              "recall": 0.0026917900403768506
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 16.0,
+              "k": 50,
+              "lift": 30.147187079407807,
+              "lift_interval": [
+                17.374659022046355,
+                43.29773195876289
+              ],
+              "precision": 0.32,
+              "precision_interval": [
+                0.18,
+                0.46
+              ],
+              "recall": 0.021534320323014805
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 28.0,
+              "k": 100,
+              "lift": 26.378788694481834,
+              "lift_interval": [
+                17.94519772117963,
+                34.86233671535736
+              ],
+              "precision": 0.28,
+              "precision_interval": [
+                0.19,
+                0.37
+              ],
+              "recall": 0.03768506056527591
+            }
+          ],
+          "n": 69998,
+          "n_relevant": 743,
+          "n_unknown": 2,
+          "prevalence": 0.010614588988256807,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                0.0,
+                5.0
+              ],
+              [
+                4.0,
+                14.0
+              ],
+              [
+                7.0,
+                19.0
+              ]
+            ],
+            "hits_mean": [
+              2.72,
+              8.695,
+              12.715
+            ],
+            "size": 10000
+          }
+        },
+        "rain_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 6.0,
+              "k": 10,
+              "lift": 25.869986893840103,
+              "lift_interval": [
+                12.833861740393461,
+                38.13094260941576
+              ],
+              "precision": 0.6,
+              "precision_interval": [
+                0.3,
+                0.9
+              ],
+              "recall": 0.003931847968545216
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 37.0,
+              "k": 50,
+              "lift": 31.906317169069464,
+              "lift_interval": [
+                25.866194876217232,
+                36.74078462229473
+              ],
+              "precision": 0.74,
+              "precision_interval": [
+                0.6,
+                0.84
+              ],
+              "recall": 0.024246395806028834
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 61.0,
+              "k": 100,
+              "lift": 26.301153342070773,
+              "lift_interval": [
+                22.472916521987912,
+                31.187141227560023
+              ],
+              "precision": 0.61,
+              "precision_interval": [
+                0.52,
+                0.72
+              ],
+              "recall": 0.0399737876802097
+            }
+          ],
+          "n": 65796,
+          "n_relevant": 1526,
+          "n_unknown": 4204,
+          "prevalence": 0.023192899264392972,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                4.0,
+                9.0
+              ],
+              [
+                17.0,
+                32.0
+              ],
+              [
+                34.0,
+                52.0
+              ]
+            ],
+            "hits_mean": [
+              6.71,
+              24.015,
+              42.56
+            ],
+            "size": 9397
+          }
+        },
+        "rain_rider": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 6.0,
+              "k": 10,
+              "lift": 243.03508771929822,
+              "lift_interval": [
+                81.94644624381469,
+                374.4054054054054
+              ],
+              "precision": 0.6,
+              "precision_interval": [
+                0.2,
+                0.9
+              ],
+              "recall": 0.03508771929824561
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 13.0,
+              "k": 50,
+              "lift": 105.31520467836256,
+              "lift_interval": [
+                50.992638036809815,
+                164.23962366765684
+              ],
+              "precision": 0.26,
+              "precision_interval": [
+                0.12,
+                0.4
+              ],
+              "recall": 0.07602339181286549
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 15.0,
+              "k": 100,
+              "lift": 60.758771929824555,
+              "lift_interval": [
+                32.207021518310626,
+                92.97627846034496
+              ],
+              "precision": 0.15,
+              "precision_interval": [
+                0.08,
+                0.23
+              ],
+              "recall": 0.08771929824561403
+            }
+          ],
+          "n": 69265,
+          "n_relevant": 171,
+          "n_unknown": 735,
+          "prevalence": 0.00246877932577781,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                0.0,
+                4.0
+              ],
+              [
+                1.0,
+                7.0
+              ],
+              [
+                1.0,
+                9.0
+              ]
+            ],
+            "hits_mean": [
+              1.805,
+              3.235,
+              4.49
+            ],
+            "size": 9902
+          }
+        },
+        "snow_pedestrian": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 7.0,
+              "k": 10,
+              "lift": 22.665944881889764,
+              "lift_interval": [
+                13.002680931924942,
+                31.92469601899351
+              ],
+              "precision": 0.7,
+              "precision_interval": [
+                0.4,
+                1.0
+              ],
+              "recall": 0.0034448818897637795
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 32.0,
+              "k": 50,
+              "lift": 20.723149606299213,
+              "lift_interval": [
+                15.657559681783592,
+                24.829296260174804
+              ],
+              "precision": 0.64,
+              "precision_interval": [
+                0.48,
+                0.76
+              ],
+              "recall": 0.015748031496062992
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 67.0,
+              "k": 100,
+              "lift": 21.69454724409449,
+              "lift_interval": [
+                18.435371658304117,
+                24.344824458729363
+              ],
+              "precision": 0.67,
+              "precision_interval": [
+                0.56,
+                0.75
+              ],
+              "recall": 0.03297244094488189
+            }
+          ],
+          "n": 65796,
+          "n_relevant": 2032,
+          "n_unknown": 4204,
+          "prevalence": 0.030883336373031794,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                3.0,
+                9.0
+              ],
+              [
+                22.0,
+                35.0
+              ],
+              [
+                42.0,
+                60.0
+              ]
+            ],
+            "hits_mean": [
+              6.45,
+              28.9,
+              51.19
+            ],
+            "size": 9397
+          }
+        },
+        "train": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 2.0,
+              "k": 10,
+              "lift": 133.33333333333334,
+              "lift_interval": [
+                0.0,
+                307.7433628318584
+              ],
+              "precision": 0.2,
+              "precision_interval": [
+                0.0,
+                0.5
+              ],
+              "recall": 0.01904761904761905
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 5.0,
+              "k": 50,
+              "lift": 66.66666666666667,
+              "lift_interval": [
+                14.285714285714286,
+                123.53852160333157
+              ],
+              "precision": 0.1,
+              "precision_interval": [
+                0.02,
+                0.18
+              ],
+              "recall": 0.047619047619047616
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 9.0,
+              "k": 100,
+              "lift": 60.0,
+              "lift_interval": [
+                23.07065217391305,
+                98.24561403508771
+              ],
+              "precision": 0.09,
+              "precision_interval": [
+                0.03,
+                0.15
+              ],
+              "recall": 0.08571428571428572
+            }
+          ],
+          "n": 70000,
+          "n_relevant": 105,
+          "n_unknown": 0,
+          "prevalence": 0.0015,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                0.0,
+                6.0
+              ],
+              [
+                0.0,
+                7.0
+              ]
+            ],
+            "hits_mean": [
+              0.99,
+              2.455,
+              2.82
+            ],
+            "size": 10000
+          }
+        },
+        "tunnel": {
+          "at": [
+            {
+              "ceiling": 1.0,
+              "hits": 9.0,
+              "k": 10,
+              "lift": 485.8186046511628,
+              "lift_interval": [
+                359.3436939619521,
+                627.3333333333334
+              ],
+              "precision": 0.9,
+              "precision_interval": [
+                0.7,
+                1.0
+              ],
+              "recall": 0.06976744186046512
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 37.0,
+              "k": 50,
+              "lift": 399.4508527131783,
+              "lift_interval": [
+                341.2480095958913,
+                502.9203494397759
+              ],
+              "precision": 0.74,
+              "precision_interval": [
+                0.64,
+                0.88
+              ],
+              "recall": 0.2868217054263566
+            },
+            {
+              "ceiling": 1.0,
+              "hits": 63.0,
+              "k": 100,
+              "lift": 340.07302325581395,
+              "lift_interval": [
+                286.99808088235295,
+                396.9803056648631
+              ],
+              "precision": 0.63,
+              "precision_interval": [
+                0.53,
+                0.72
+              ],
+              "recall": 0.4883720930232558
+            }
+          ],
+          "n": 69634,
+          "n_relevant": 129,
+          "n_unknown": 366,
+          "prevalence": 0.0018525432978142862,
+          "subsets": {
+            "draws": 200,
+            "hits_central": [
+              [
+                4.0,
+                10.0
+              ],
+              [
+                9.0,
+                22.0
+              ],
+              [
+                9.0,
+                25.0
+              ]
+            ],
+            "hits_mean": [
+              6.905,
+              14.97,
+              16.23
+            ],
+            "size": 9947
+          }
+        }
+      },
+      "together": [
+        {
+          "expected_at_random": 1.661939147309153,
+          "found": 56.0,
+          "k": 10,
+          "ratio": 33.69557789806543,
+          "reviewed": 100
+        },
+        {
+          "expected_at_random": 8.309695736545764,
+          "found": 235.0,
+          "k": 50,
+          "ratio": 28.280217164447773,
+          "reviewed": 500
+        },
+        {
+          "expected_at_random": 16.61939147309153,
+          "found": 398.0,
+          "k": 100,
+          "ratio": 23.947928577553647,
+          "reviewed": 1000
+        }
+      ]
+    }
+  },
+  "settings": {
+    "ks": [
+      10,
+      50,
+      100
+    ],
+    "level": 0.95,
+    "min_relevant": 20,
+    "resamples": 1000,
+    "seed": 0,
+    "subset_draws": 200
+  }
+}

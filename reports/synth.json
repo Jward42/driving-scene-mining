@@ -1,0 +1,67 @@
+{
+  "config": "configs/synth.s1.yaml",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated": 1700,
+  "kept": 924,
+  "retention": 0.5435294117647059,
+  "unreadable_replies": 0,
+  "recipes": {
+    "foggy-daytime": {
+      "generated": 300,
+      "kept": 230,
+      "retention": 0.7666666666666667
+    },
+    "foggy-night": {
+      "generated": 300,
+      "kept": 181,
+      "retention": 0.6033333333333334
+    },
+    "foggy-dusk": {
+      "generated": 200,
+      "kept": 94,
+      "retention": 0.47
+    },
+    "rainy-dusk": {
+      "generated": 200,
+      "kept": 91,
+      "retention": 0.455
+    },
+    "snowy-dusk": {
+      "generated": 100,
+      "kept": 22,
+      "retention": 0.22
+    },
+    "parking-lot": {
+      "generated": 300,
+      "kept": 80,
+      "retention": 0.26666666666666666
+    },
+    "gas-station": {
+      "generated": 150,
+      "kept": 84,
+      "retention": 0.56
+    },
+    "tunnel": {
+      "generated": 150,
+      "kept": 142,
+      "retention": 0.9466666666666667
+    }
+  },
+  "label_types": {
+    "weather": {
+      "carried": 1550,
+      "confirmed": 1239,
+      "share": 0.7993548387096774
+    },
+    "timeofday": {
+      "carried": 1550,
+      "confirmed": 1155,
+      "share": 0.7451612903225806
+    },
+    "scene": {
+      "carried": 600,
+      "confirmed": 393,
+      "share": 0.655
+    }
+  }
+}

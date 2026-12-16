@@ -1,0 +1,60 @@
+# Linear probes on the stored embeddings of the selected encoder (scripts/linear_probe.py).
+#
+# budgets: labeled images per class; a class with fewer contributes all it has, and one run
+#   with every labeled image of the training pool is added.
+# seeds: how many different samples are drawn per budget.
+# alphas: L2 strengths tried (scikit-learn's alpha; larger is stronger). One is chosen per
+#   probe by cross-validation inside its own training sample. The list started at 1.0; 10.0
+#   was added after the first run, in which four of the five time-of-day probes with 1,000
+#   labels per class chose 1.0, the strongest value then offered.
+budgets: [50, 200, 1000]
+seeds: 5
+folds: 3
+alphas: [10.0, 1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001]
+# tolerance: gradient threshold given to L-BFGS. The library's default, written out. Not
+#   tuned: see the last note for what it implies.
+tolerance: 0.0001
+# threads: threads the numeric libraries may use while fitting. Results depend on it (last
+#   note), so it is a setting and not left to the machine.
+threads: 8
+# sensitivity: a second run of this same experiment that differs in the number of threads; the
+#   report sets it against the pipeline's run and refuses a file that was computed by another
+#   procedure, from other data or with other settings. Made, and to be made again whenever
+#   that refusal comes up, with
+#     python scripts/linear_probe.py --threads 1 --no-comparison --cache-root <empty dir> \
+#       --report <tmp> --metrics <tmp> --units reports/sensitivity/linear_probe_units_1_thread.json
+sensitivity:
+  units: reports/sensitivity/linear_probe_units_1_thread.json
+# notes: printed at the end of the report as they are. What the results cannot show about how
+#   this experiment came to be set up belongs here.
+notes:
+  - >-
+    The list of strengths first ended at 1. In the first complete run four of the five
+    `timeofday` probes at a limit of 1,000 chose 1, the strongest value then offered, so 10
+    was added and every probe was fitted again. The `dev` scores of the first run had been
+    seen by then. What prompted the change was that boundary, which depends on training folds
+    only; no probe chose 10, and the tables of the second run were compared with those of the
+    first and are the same. The first run's files are not kept in the repository.
+  - >-
+    Before this procedure was written, three probes on all `scene` labels with hand-picked
+    strengths were scored on `dev` while fits were being timed. Those scores were not used
+    to set anything here.
+  - >-
+    The fits stop short of the optimum. When a run with 1 thread turned out to differ from
+    the run with 8, single fits were repeated once with a tighter threshold and 64-bit
+    inputs, using a throwaway script that is not in the repository and kept no solver
+    diagnostics. For `scene` at a limit of 1,000 (strength 0.1), 33 of the 9,947 `dev`
+    predictions differed from those of a fit with threshold 1e-8 and 64-bit inputs, on which
+    1 and 8 threads agreed for every image. For `scene` on all labels (strength 0.001), 223
+    predictions differed, and that tighter fit took 11,729 iterations and 712 s instead of
+    236 iterations and 8 s; at strength 0.000001 the solver stopped at its limit of function
+    evaluations. The trials changed threshold and precision together, so they do not say
+    which of the solver's stopping rules ends the 32-bit fits. They give the cost of single
+    fits; the cost of running all of them to the optimum was not measured, but one full-set
+    fit at 12 minutes, 25 fits per probe and the weakest strengths not finishing put it out
+    of reach, and the threshold was left at the library's default. No `dev` score was looked
+    at in these trials, only whether predictions agreed.
+  - >-
+    These dev results use the 69,999 eligible training images before removal of
+    undefined labels. The training JPEG duplicated in the test split is excluded
+    before sampling or cross-validation. The archived test evaluation predates this change.

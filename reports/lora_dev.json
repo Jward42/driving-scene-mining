@@ -1,0 +1,936 @@
+{
+  "role": "dev",
+  "config": "configs/lora.l1.yaml",
+  "encoder": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "prompts": "v5",
+  "images": 10000,
+  "adapters": {
+    "real-seed0": "da2008ef6fb9b8f1baac1bee351436edd8e19b5469f79c6f0afafea0dbee0534",
+    "real-seed1": "30209101435b8fb7a6406f741de34db41a179ad3c1d5f1fd69b6059d970de3a5",
+    "real-seed2": "d7d7c6d0330309e6e9deb357cfc74263cf40d55bd9d2a9819db7f0e3d878893f",
+    "real-synth-seed0": "b0b2d5fd615b7b2b75aac0436b1a334100ebdc11661299577425204887222000",
+    "real-synth-seed1": "09aeeaedabb9249a7f1927ae27cca40f0fce25d75380a1e396303110824e8c5a",
+    "real-synth-seed2": "cc31074ae8f6fd6a27efb5fdf4307977a47ae2988c87500b7b1ded0ca475a3b4"
+  },
+  "ruler": {
+    "macro_f1_here": {
+      "weather": 0.46074881859196776,
+      "timeofday": 0.8212059390657286,
+      "scene": 0.4765964537340168
+    },
+    "macro_f1_committed": {
+      "weather": 0.46074881859196776,
+      "timeofday": 0.8212059390657286,
+      "scene": 0.4765964537340168
+    },
+    "tolerance": 0.001,
+    "passed": true
+  },
+  "baselines": {
+    "zero-shot, frozen pipeline": {
+      "weather": 0.46074881859196776,
+      "timeofday": 0.8212059390657286,
+      "scene": 0.4765964537340168
+    },
+    "linear probe on all labels of the training pool": {
+      "weather": 0.619536,
+      "timeofday": 0.832494,
+      "scene": 0.711468
+    }
+  },
+  "comparison": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "label_types": {
+      "weather": {
+        "macro_f1": {
+          "real": {
+            "mean": 0.6906446863998686,
+            "min": 0.6879277702802349,
+            "max": 0.6956687534872018
+          },
+          "real+synth": {
+            "mean": 0.6926153704984248,
+            "min": 0.690329017511981,
+            "max": 0.6954627337223017
+          }
+        },
+        "accuracy": {
+          "real": {
+            "mean": 0.862904745749934,
+            "min": 0.8624901051679295,
+            "max": 0.8636209431188511
+          },
+          "real+synth": {
+            "mean": 0.8637340269139432,
+            "min": 0.8619246861924686,
+            "max": 0.8654302838403257
+          }
+        },
+        "difference": 0.0019706840985561636,
+        "difference_per_seed": [
+          0.007534963442066833,
+          -0.005339735975220861,
+          0.003716824828822962
+        ],
+        "classes": {
+          "clear": {
+            "support": 5346,
+            "real": {
+              "mean": 0.9282996047335733,
+              "min": 0.9276972321596686,
+              "max": 0.9289863219036913
+            },
+            "real+synth": {
+              "mean": 0.9290298022550517,
+              "min": 0.9278855206175861,
+              "max": 0.930276087973795
+            }
+          },
+          "overcast": {
+            "support": 1239,
+            "real": {
+              "mean": 0.7722476261406447,
+              "min": 0.7708978328173374,
+              "max": 0.7731354939476767
+            },
+            "real+synth": {
+              "mean": 0.7726062552095287,
+              "min": 0.7707847707847708,
+              "max": 0.7738461538461539
+            }
+          },
+          "partly cloudy": {
+            "support": 738,
+            "real": {
+              "mean": 0.663776626923282,
+              "min": 0.6585530764029749,
+              "max": 0.6709346991037132
+            },
+            "real+synth": {
+              "mean": 0.6695511597174385,
+              "min": 0.6657663740715732,
+              "max": 0.6715135492399207
+            }
+          },
+          "rainy": {
+            "support": 738,
+            "real": {
+              "mean": 0.7946883720290767,
+              "min": 0.792507204610951,
+              "max": 0.7973760932944607
+            },
+            "real+synth": {
+              "mean": 0.791484952849348,
+              "min": 0.7895500725689404,
+              "max": 0.7927536231884058
+            }
+          },
+          "snowy": {
+            "support": 769,
+            "real": {
+              "mean": 0.8340783361723636,
+              "min": 0.8315926892950393,
+              "max": 0.8368794326241135
+            },
+            "real+synth": {
+              "mean": 0.8324849359023255,
+              "min": 0.8285340314136126,
+              "max": 0.8368794326241135
+            }
+          },
+          "foggy": {
+            "support": 13,
+            "real": {
+              "mean": 0.15077755240027044,
+              "min": 0.13793103448275862,
+              "max": 0.17647058823529413
+            },
+            "real+synth": {
+              "mean": 0.1605351170568562,
+              "min": 0.15384615384615385,
+              "max": 0.17391304347826086
+            }
+          }
+        }
+      },
+      "timeofday": {
+        "macro_f1": {
+          "real": {
+            "mean": 0.8529220229547523,
+            "min": 0.8524195446309926,
+            "max": 0.8533803685001161
+          },
+          "real+synth": {
+            "mean": 0.8524680222745457,
+            "min": 0.8513250959790571,
+            "max": 0.8531506240729397
+          }
+        },
+        "accuracy": {
+          "real": {
+            "mean": 0.9392540558621842,
+            "min": 0.9386853988961364,
+            "max": 0.9398896136477671
+          },
+          "real+synth": {
+            "mean": 0.9392206054524168,
+            "min": 0.9387857501254391,
+            "max": 0.9394882087305569
+          }
+        },
+        "difference": -0.0004540006802066232,
+        "difference_per_seed": [
+          -0.00164105975409079,
+          0.000508802140647524,
+          -0.00022974442717638155
+        ],
+        "classes": {
+          "daytime": {
+            "support": 5258,
+            "real": {
+              "mean": 0.9481293317372931,
+              "min": 0.9475871187080933,
+              "max": 0.948935368381383
+            },
+            "real+synth": {
+              "mean": 0.9481886940156995,
+              "min": 0.9476667296429248,
+              "max": 0.9484982581677808
+            }
+          },
+          "night": {
+            "support": 3929,
+            "real": {
+              "mean": 0.9854397443003852,
+              "min": 0.9852679705359412,
+              "max": 0.985654436968389
+            },
+            "real+synth": {
+              "mean": 0.9852704638979559,
+              "min": 0.9852679705359412,
+              "max": 0.9852754506219853
+            }
+          },
+          "dawn/dusk": {
+            "support": 778,
+            "real": {
+              "mean": 0.6251969928265783,
+              "min": 0.6244035446489434,
+              "max": 0.6266211604095563
+            },
+            "real+synth": {
+              "mean": 0.6239449089099817,
+              "min": 0.6202090592334495,
+              "max": 0.6258503401360543
+            }
+          }
+        }
+      },
+      "scene": {
+        "macro_f1": {
+          "real": {
+            "mean": 0.6818622948021544,
+            "min": 0.6743697006900677,
+            "max": 0.6888328518009018
+          },
+          "real+synth": {
+            "mean": 0.7013814927930309,
+            "min": 0.6865550444316142,
+            "max": 0.708842598523712
+          }
+        },
+        "accuracy": {
+          "real": {
+            "mean": 0.795750812640327,
+            "min": 0.7952146375791695,
+            "max": 0.796823162762642
+          },
+          "real+synth": {
+            "mean": 0.7963204986428069,
+            "min": 0.7949130391072685,
+            "max": 0.7972252940585101
+          }
+        },
+        "difference": 0.019519197990876425,
+        "difference_per_seed": [
+          0.026458266608218373,
+          0.01218534374154645,
+          0.01991398362286434
+        ],
+        "classes": {
+          "city street": {
+            "support": 6112,
+            "real": {
+              "mean": 0.8435158374192469,
+              "min": 0.8422753716871365,
+              "max": 0.8447194984729144
+            },
+            "real+synth": {
+              "mean": 0.8440325611712529,
+              "min": 0.8435580374950139,
+              "max": 0.8449232253396577
+            }
+          },
+          "highway": {
+            "support": 2499,
+            "real": {
+              "mean": 0.7509092557512608,
+              "min": 0.7465781833264206,
+              "max": 0.7547092547092548
+            },
+            "real+synth": {
+              "mean": 0.7516352410532977,
+              "min": 0.7486475239284228,
+              "max": 0.7550266721378744
+            }
+          },
+          "residential": {
+            "support": 1253,
+            "real": {
+              "mean": 0.6522290946826058,
+              "min": 0.651372388365424,
+              "max": 0.6527545909849749
+            },
+            "real+synth": {
+              "mean": 0.6502886348813118,
+              "min": 0.6443408223823653,
+              "max": 0.6534979423868312
+            }
+          },
+          "parking lot": {
+            "support": 49,
+            "real": {
+              "mean": 0.5951632873420679,
+              "min": 0.5528455284552845,
+              "max": 0.6260869565217392
+            },
+            "real+synth": {
+              "mean": 0.5986908714181441,
+              "min": 0.5785123966942148,
+              "max": 0.6363636363636364
+            }
+          },
+          "tunnel": {
+            "support": 27,
+            "real": {
+              "mean": 0.7255467698082212,
+              "min": 0.6865671641791045,
+              "max": 0.7931034482758621
+            },
+            "real+synth": {
+              "mean": 0.7597039192964491,
+              "min": 0.7301587301587301,
+              "max": 0.8070175438596491
+            }
+          },
+          "gas stations": {
+            "support": 7,
+            "real": {
+              "mean": 0.5238095238095238,
+              "min": 0.5,
+              "max": 0.5714285714285714
+            },
+            "real+synth": {
+              "mean": 0.6039377289377289,
+              "min": 0.5714285714285714,
+              "max": 0.6250000000000001
+            }
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "real",
+      "seed": 0,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8636209431188511,
+          "macro_f1": 0.6879277702802349,
+          "classes": {
+            "clear": {
+              "f1": 0.9289863219036913,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.77270955165692,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6585530764029749,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.792507204610951,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8368794326241135,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.13793103448275862,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9398896136477671,
+          "macro_f1": 0.8529661557331479,
+          "classes": {
+            "daytime": {
+              "f1": 0.948935368381383,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.9853968253968254,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6245662734212353,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.7952146375791695,
+          "macro_f1": 0.6823843319154936,
+          "classes": {
+            "city street": {
+              "f1": 0.8422753716871365,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7547092547092548,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.651372388365424,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.5528455284552845,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.7931034482758621,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.5,
+              "support": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "real",
+      "seed": 1,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8624901051679295,
+          "macro_f1": 0.6956687534872018,
+          "classes": {
+            "clear": {
+              "f1": 0.9276972321596686,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.7731354939476767,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6709346991037132,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.7941818181818182,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8315926892950393,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.17647058823529413,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9386853988961364,
+          "macro_f1": 0.8524195446309926,
+          "classes": {
+            "daytime": {
+              "f1": 0.9475871187080933,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.9852679705359412,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6244035446489434,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.7952146375791695,
+          "macro_f1": 0.6743697006900677,
+          "classes": {
+            "city street": {
+              "f1": 0.8435526420976898,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7465781833264206,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.6525603046974185,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.6065573770491803,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.6969696969696971,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.5,
+              "support": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "real",
+      "seed": 2,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8626031889630216,
+          "macro_f1": 0.6883375354321689,
+          "classes": {
+            "clear": {
+              "f1": 0.92821526013736,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.7708978328173374,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6618421052631579,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.7973760932944607,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8337628865979383,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.13793103448275862,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9391871550426493,
+          "macro_f1": 0.8533803685001161,
+          "classes": {
+            "daytime": {
+              "f1": 0.9478655081224028,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.985654436968389,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6266211604095563,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.796823162762642,
+          "macro_f1": 0.6888328518009018,
+          "classes": {
+            "city street": {
+              "f1": 0.8447194984729144,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7514403292181069,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.6527545909849749,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.6260869565217392,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.6865671641791045,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.5714285714285714,
+              "support": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "real+synth",
+      "seed": 0,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8654302838403257,
+          "macro_f1": 0.6954627337223017,
+          "classes": {
+            "clear": {
+              "f1": 0.930276087973795,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.7731878409976617,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6657663740715732,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.7927536231884058,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8368794326241135,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.17391304347826086,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9393878575012544,
+          "macro_f1": 0.8513250959790571,
+          "classes": {
+            "daytime": {
+              "f1": 0.9484982581677808,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.9852679705359412,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6202090592334495,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.796823162762642,
+          "macro_f1": 0.708842598523712,
+          "classes": {
+            "city street": {
+              "f1": 0.843616420679087,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7550266721378744,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.6534979423868312,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.5785123966942148,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.8070175438596491,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.6153846153846153,
+              "support": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "real+synth",
+      "seed": 1,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8619246861924686,
+          "macro_f1": 0.690329017511981,
+          "classes": {
+            "clear": {
+              "f1": 0.9278855206175861,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.7707847707847708,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6713735558408216,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.7895500725689404,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8285340314136126,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.15384615384615385,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9387857501254391,
+          "macro_f1": 0.8529283467716401,
+          "classes": {
+            "daytime": {
+              "f1": 0.9476667296429248,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.9852679705359412,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6258503401360543,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.7949130391072685,
+          "macro_f1": 0.6865550444316142,
+          "classes": {
+            "city street": {
+              "f1": 0.8435580374950139,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7486475239284228,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.6443408223823653,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.5811965811965812,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.7301587301587301,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.5714285714285714,
+              "support": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "arm": "real+synth",
+      "seed": 2,
+      "scores": {
+        "weather": {
+          "n_scored": 8843,
+          "accuracy": 0.8638471107090354,
+          "macro_f1": 0.6920543602609919,
+          "classes": {
+            "clear": {
+              "f1": 0.9289277981737739,
+              "support": 5346
+            },
+            "overcast": {
+              "f1": 0.7738461538461539,
+              "support": 1239
+            },
+            "partly cloudy": {
+              "f1": 0.6715135492399207,
+              "support": 738
+            },
+            "rainy": {
+              "f1": 0.7921511627906976,
+              "support": 738
+            },
+            "snowy": {
+              "f1": 0.8320413436692508,
+              "support": 769
+            },
+            "foggy": {
+              "f1": 0.15384615384615385,
+              "support": 13
+            }
+          }
+        },
+        "timeofday": {
+          "n_scored": 9965,
+          "accuracy": 0.9394882087305569,
+          "macro_f1": 0.8531506240729397,
+          "classes": {
+            "daytime": {
+              "f1": 0.9484010942363927,
+              "support": 5258
+            },
+            "night": {
+              "f1": 0.9852754506219853,
+              "support": 3929
+            },
+            "dawn/dusk": {
+              "f1": 0.6257753273604411,
+              "support": 778
+            }
+          }
+        },
+        "scene": {
+          "n_scored": 9947,
+          "accuracy": 0.7972252940585101,
+          "macro_f1": 0.7087468354237662,
+          "classes": {
+            "city street": {
+              "f1": 0.8449232253396577,
+              "support": 6112
+            },
+            "highway": {
+              "f1": 0.7512315270935961,
+              "support": 2499
+            },
+            "residential": {
+              "f1": 0.653027139874739,
+              "support": 1253
+            },
+            "parking lot": {
+              "f1": 0.6363636363636364,
+              "support": 49
+            },
+            "tunnel": {
+              "f1": 0.7419354838709677,
+              "support": 27
+            },
+            "gas stations": {
+              "f1": 0.6250000000000001,
+              "support": 7
+            }
+          }
+        }
+      }
+    }
+  ],
+  "training": {
+    "real-seed0": {
+      "real_images": 62998,
+      "synthetic_images": 0,
+      "synthetic_draws": 0,
+      "draws": 128000,
+      "steps": 2000
+    },
+    "real-seed1": {
+      "real_images": 62998,
+      "synthetic_images": 0,
+      "synthetic_draws": 0,
+      "draws": 128000,
+      "steps": 2000
+    },
+    "real-seed2": {
+      "real_images": 62998,
+      "synthetic_images": 0,
+      "synthetic_draws": 0,
+      "draws": 128000,
+      "steps": 2000
+    },
+    "real-synth-seed0": {
+      "real_images": 62998,
+      "synthetic_images": 924,
+      "synthetic_draws": 2520,
+      "draws": 128000,
+      "steps": 2000
+    },
+    "real-synth-seed1": {
+      "real_images": 62998,
+      "synthetic_images": 924,
+      "synthetic_draws": 2438,
+      "draws": 128000,
+      "steps": 2000
+    },
+    "real-synth-seed2": {
+      "real_images": 62998,
+      "synthetic_images": 924,
+      "synthetic_draws": 2483,
+      "draws": 128000,
+      "steps": 2000
+    }
+  },
+  "run": {
+    "git_commit": "7609584139d5de4aaa07da520dc969d6354b7f3c",
+    "git_dirty": true,
+    "code_version_from": "repository",
+    "lock_sha256": "03539fdcfab98c40cb7fb3923b325cb5527b194acbf7f01be183f4e52e05122d",
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "open-clip-torch": "4.3.0",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0"
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "memory_mib": 24563,
+      "cuda": "13.2"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+# What the synthesis run generates. Committed before the run.
+#
+# Two pilots of 16 and 15 frames were looked at first. After the first, the words for
+# dawn/dusk were changed once (they had rendered an orange night). Nothing else was tuned,
+# and no frame of the pilots is part of the run's output.
+#
+# Aim: frames of conditions the training pool has few of. Counts below are of the training
+# pool without its validation fold (62,998 images): foggy 115, parking lot 334, tunnel 116,
+# gas stations 25. Rare combinations of two labels: foggy at dawn/dusk 15 in the whole pool.
+#
+# Every source image comes from that part of the training pool. No image of the dev or
+# test role, and none of the validation fold, is read (scripts/synthesize.py draws from
+# the `fit` fold only; tests/test_synth.py holds the plan to it).
+version: s1
+seed: 20261214
+
+# 16:9 like the dataset's 1280x720 frames; the encoder reads 224 px, so this is ample.
+width: 768
+height: 432
+
+base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+depth_model: depth-anything/Depth-Anything-V2-Small-hf
+# The depth map keeps the layout of the road, the vehicles and the buildings. The edges
+# keep outlines, with less weight: a strong edge map would also keep the far, sharp
+# outlines that fog or darkness are meant to hide.
+depth: {model: lllyasviel/control_v11f1p_sd15_depth, scale: 0.9}
+canny: {model: lllyasviel/control_v11p_sd15_canny, scale: 0.4, low: 100, high: 200}
+steps: 25
+guidance: 7.5
+
+template: "dashcam photo from behind the windshield of a car, {scene}"
+style: "realistic photograph, natural colors"
+negative_prompt: "cartoon, painting, illustration, render, text, watermark, logo, blurry, distorted, deformed, low quality"
+
+phrases:
+  weather:
+    clear: "clear sky"
+    partly cloudy: "blue sky with scattered clouds"
+    overcast: "overcast grey sky"
+    rainy: "heavy rain, wet road with reflections, raindrops on the windshield"
+    snowy: "snowing, snow on the road and on the roadside"
+    foggy: "thick fog, low visibility, distant objects fade into grey mist"
+  timeofday:
+    daytime: "in the daytime"
+    night: "at night, dark sky, headlights and street lights"
+    dawn/dusk: "at twilight shortly after sunset, pale sky still faintly lit, dim blue ambient light"
+  scene:
+    city street: "driving on a city street"
+    highway: "driving on a highway"
+    residential: "driving on a residential street"
+    parking lot: "in a parking lot"
+    gas stations: "at a gas station, fuel pumps under a canopy"
+    tunnel: "driving inside a road tunnel lit by lamps"
+    undefined: "driving on a road"
+
+# Sources for the weather recipes: daytime frames of the three common scenes in dry
+# weather. Daytime, because depth estimated from a night frame is poor; dry, because
+# rain drops and snow banks would stay in the edge map. These frames carry weather and
+# time of day; their scene label is left undefined, since it was not checked.
+#
+# The scene recipes start from the rare scenes themselves and render them in other
+# conditions. Their frames carry all three labels. A tunnel has no weather and often no
+# time of day, so tunnel frames carry the scene only.
+recipes:
+  - name: foggy-daytime
+    count: 300
+    source: &dry_day
+      weather: [clear, overcast, partly cloudy]
+      timeofday: [daytime]
+      scene: [city street, highway, residential]
+    targets: [{weather: foggy, timeofday: daytime}]
+    carries: [weather, timeofday]
+  - name: foggy-night
+    count: 300
+    source: *dry_day
+    targets: [{weather: foggy, timeofday: night}]
+    carries: [weather, timeofday]
+  - name: foggy-dusk
+    count: 200
+    source: *dry_day
+    targets: [{weather: foggy, timeofday: dawn/dusk}]
+    carries: [weather, timeofday]
+  - name: rainy-dusk
+    count: 200
+    source: *dry_day
+    targets: [{weather: rainy, timeofday: dawn/dusk}]
+    carries: [weather, timeofday]
+  - name: snowy-dusk
+    count: 100
+    source: *dry_day
+    targets: [{weather: snowy, timeofday: dawn/dusk}]
+    carries: [weather, timeofday]
+  - name: parking-lot
+    count: 300
+    source: {scene: [parking lot], timeofday: [daytime]}
+    targets: &varied
+      - {weather: rainy, timeofday: night}
+      - {weather: snowy, timeofday: daytime}
+      - {weather: foggy, timeofday: daytime}
+      - {weather: clear, timeofday: night}
+      - {weather: overcast, timeofday: dawn/dusk}
+    carries: [weather, timeofday, scene]
+  - name: gas-station
+    count: 150
+    source: {scene: [gas stations]}
+    targets: *varied
+    carries: [weather, timeofday, scene]
+  - name: tunnel
+    count: 150
+    source: {scene: [tunnel]}
+    targets: [{}]
+    carries: [scene]

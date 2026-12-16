@@ -1,0 +1,71 @@
+{
+  "billed_as": "on_demand",
+  "hourly_usd": {
+    "on_demand": 0.8536079999999999,
+    "spot": 0.510832
+  },
+  "prices": {
+    "disk": {
+      "gib": 150,
+      "usd_per_gib_month": 0.17
+    },
+    "hourly_usd": {
+      "on_demand": {
+        "gpu": 0.56004,
+        "memory_gib": 0.002927,
+        "vcpu": 0.024988
+      },
+      "spot": {
+        "gpu": 0.3352,
+        "memory_gib": 0.001751,
+        "vcpu": 0.01495
+      }
+    },
+    "machine": {
+      "gpu": "NVIDIA L4",
+      "gpus": 1,
+      "memory_gib": 32,
+      "type": "g2-standard-8",
+      "vcpus": 8
+    },
+    "read_on": "2026-12",
+    "region": "us-central1"
+  },
+  "seconds": {
+    "disk existing": 83844.0,
+    "embedding steps": 803.223,
+    "embedding steps and unpacking": 902.577,
+    "machine running": 5671.0,
+    "machine time until the embeddings were complete": 1470.0
+  },
+  "usd_of_the_run": {
+    "disk": 0.8135547945205481,
+    "machine": 1.3446697133333332
+  },
+  "usd_per_million_images": {
+    "embedding steps": {
+      "on_demand": 1.9045488293999997,
+      "spot": 1.1397555875999998
+    },
+    "embedding steps and unpacking": {
+      "on_demand": 2.1401304106,
+      "spot": 1.2807367057333332
+    },
+    "machine time until the embeddings were complete": {
+      "on_demand": 3.4855659999999995,
+      "spot": 2.085897333333333
+    }
+  },
+  "work": {
+    "attempts": 3,
+    "embed_seconds": 803.223,
+    "encode_seconds": 729.422,
+    "failed_attempts": 1,
+    "failed_seconds": 12.778,
+    "images_in_stores": 100000,
+    "images_timed": 100000,
+    "interrupted_attempts": 0,
+    "skipped_seconds": 160.31399999999996,
+    "unpack_seconds": 99.354
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "role": "probe_train",
+  "seed": 20261214,
+  "parts": 10,
+  "excluded": 1,
+  "folds": {
+    "fit": {
+      "count": 62997,
+      "sha256": "15042c830d695603ab173cc1b5257daf26d38c520306c0f36b74b47db7fd22c4"
+    },
+    "val": {
+      "count": 7002,
+      "sha256": "f0022002ee5270a1531f45b7406cd68f1fe1667821e7fe687975f28200adb54d"
+    }
+  }
+}

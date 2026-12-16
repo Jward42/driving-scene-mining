@@ -1,0 +1,117 @@
+# Checks that run on every `git commit`. Install once with: uv run pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        # dvc.lock is generated; DVC wraps long commands and leaves a space at the fold.
+        exclude: ^dvc\.lock$
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+      # The hook above reads the staged changes, which is right before a commit and reads
+      # nothing on a fresh checkout. This one reads every commit of the history. It is not
+      # run on commit (stage "manual"); CI runs it by name:
+      #   uv run pre-commit run gitleaks-history --hook-stage manual --all-files
+      - id: gitleaks
+        alias: gitleaks-history
+        name: Detect hardcoded secrets in every commit
+        entry: gitleaks git --redact --verbose
+        stages: [manual]
+
+  # The three below check what describes the container image and the cloud machine. The
+  # first runs hadolint from its image and therefore needs Docker; the second needs
+  # terraform on the path.
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.16.1
+    hooks:
+      - id: hadolint-docker
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.110.0
+    hooks:
+      - id: terraform_fmt
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+
+  # Checks the workflow files under .github: syntax, expressions, and the shell of every
+  # step. Runs from its image, like hadolint above.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint-docker
+
+  - repo: local
+    hooks:
+      # Second line of defence behind .gitignore: these paths must never be committed,
+      # even with `git add -f`. Nothing under local/ is exempt. Under data/ and artifacts/
+      # only DVC pointer files and the .gitignore files DVC writes are allowed.
+      - id: forbid-private-notes
+        name: forbid private notes
+        entry: files under local/ must not be committed
+        language: fail
+        files: ^local/
+        types: []  # the default, [file], would let a staged symlink through
+      - id: forbid-data-and-artifacts
+        name: forbid datasets and derived artifacts
+        entry: files under data/ and artifacts/ must not be committed (DVC pointers excepted)
+        language: fail
+        files: ^(data|artifacts)/
+        exclude: (\.dvc|/\.gitignore)$
+        types: []
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: uv-lock-check
+        name: uv.lock is in sync with pyproject.toml
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+      - id: accel-pin-check
+        name: envs/accel is pinned to the versions of the main uv.lock
+        entry: uv run python scripts/pin_accel_env.py --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock|envs/accel/.*|scripts/pin_accel_env\.py)$
+        pass_filenames: false
+      - id: accel-lock-check
+        name: envs/accel/uv.lock is in sync with its pyproject.toml
+        entry: uv lock --check --project envs/accel
+        language: system
+        files: ^(pyproject\.toml|uv\.lock|envs/accel/.*)$
+        pass_filenames: false
+      - id: gen-pin-check
+        name: envs/gen is pinned to the versions of the main uv.lock
+        entry: uv run python scripts/pin_accel_env.py --env gen --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock|envs/gen/.*|scripts/pin_accel_env\.py)$
+        pass_filenames: false
+      - id: gen-lock-check
+        name: envs/gen/uv.lock is in sync with its pyproject.toml
+        entry: uv lock --check --project envs/gen
+        language: system
+        files: ^(pyproject\.toml|uv\.lock|envs/gen/.*)$
+        pass_filenames: false

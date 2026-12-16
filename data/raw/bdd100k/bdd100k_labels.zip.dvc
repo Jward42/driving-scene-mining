@@ -1,0 +1,5 @@
+outs:
+- md5: 2d0165fd89b11025206e21a25ae1089d
+  size: 189638612
+  hash: md5
+  path: bdd100k_labels.zip

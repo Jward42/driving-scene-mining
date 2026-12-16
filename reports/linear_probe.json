@@ -1,0 +1,104 @@
+{
+  "scene": {
+    "1000": {
+      "accuracy_mean": 0.723233,
+      "labels_used": 3534,
+      "macro_f1_max": 0.653645,
+      "macro_f1_mean": 0.636171,
+      "macro_f1_min": 0.618455,
+      "runs": 5
+    },
+    "200": {
+      "accuracy_mean": 0.706062,
+      "labels_used": 956,
+      "macro_f1_max": 0.569133,
+      "macro_f1_mean": 0.56382,
+      "macro_f1_min": 0.554455,
+      "runs": 5
+    },
+    "50": {
+      "accuracy_mean": 0.653624,
+      "labels_used": 277,
+      "macro_f1_max": 0.504065,
+      "macro_f1_mean": 0.46226,
+      "macro_f1_min": 0.407973,
+      "runs": 5
+    },
+    "all": {
+      "accuracy_mean": 0.794209,
+      "labels_used": 69633,
+      "macro_f1_max": 0.74118,
+      "macro_f1_mean": 0.74118,
+      "macro_f1_min": 0.74118,
+      "runs": 1
+    }
+  },
+  "timeofday": {
+    "1000": {
+      "accuracy_mean": 0.893768,
+      "labels_used": 3000,
+      "macro_f1_max": 0.815959,
+      "macro_f1_mean": 0.810355,
+      "macro_f1_min": 0.80437,
+      "runs": 5
+    },
+    "200": {
+      "accuracy_mean": 0.883492,
+      "labels_used": 600,
+      "macro_f1_max": 0.799557,
+      "macro_f1_mean": 0.796033,
+      "macro_f1_min": 0.791531,
+      "runs": 5
+    },
+    "50": {
+      "accuracy_mean": 0.833317,
+      "labels_used": 150,
+      "macro_f1_max": 0.772381,
+      "macro_f1_mean": 0.743105,
+      "macro_f1_min": 0.715723,
+      "runs": 5
+    },
+    "all": {
+      "accuracy_mean": 0.936678,
+      "labels_used": 69860,
+      "macro_f1_max": 0.832844,
+      "macro_f1_mean": 0.832844,
+      "macro_f1_min": 0.832844,
+      "runs": 1
+    }
+  },
+  "weather": {
+    "1000": {
+      "accuracy_mean": 0.713152,
+      "labels_used": 5130,
+      "macro_f1_max": 0.571891,
+      "macro_f1_mean": 0.565599,
+      "macro_f1_min": 0.555595,
+      "runs": 5
+    },
+    "200": {
+      "accuracy_mean": 0.640755,
+      "labels_used": 1130,
+      "macro_f1_max": 0.529979,
+      "macro_f1_mean": 0.524425,
+      "macro_f1_min": 0.518316,
+      "runs": 5
+    },
+    "50": {
+      "accuracy_mean": 0.552301,
+      "labels_used": 300,
+      "macro_f1_max": 0.471088,
+      "macro_f1_mean": 0.464109,
+      "macro_f1_min": 0.447393,
+      "runs": 5
+    },
+    "all": {
+      "accuracy_mean": 0.819858,
+      "labels_used": 61865,
+      "macro_f1_max": 0.620354,
+      "macro_f1_mean": 0.620354,
+      "macro_f1_min": 0.620354,
+      "runs": 1
+    }
+  }
+}

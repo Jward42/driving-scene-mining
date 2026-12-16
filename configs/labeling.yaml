@@ -1,0 +1,28 @@
+# The encoder and dev store the prompt sets are scored on. It was the selected encoder of
+# configs/embed.yaml when tuning started and is pinned here, so that a later change of the
+# selected encoder cannot silently turn the tuning report into one about another store.
+tuned_on:
+  name: ViT-L-14-quickgelu
+  pretrained: openai
+  resize_mode: longest
+
+# Prompt sets scored on the dev role, in the order they were written. A set that has been
+# scored stays in this list and in reports/prompt_tuning.md whether it won or lost.
+#
+# Rule for freezing a set: the highest mean macro F1 over the three label types on dev, the
+# quantity the model comparison ranks by. One set is chosen for all three label types.
+# Picking the best set per label type would multiply the number of choices made on the same
+# 10,000 images. A later version may still combine parts of earlier ones; it is then scored
+# and listed like any other.
+#
+# v0 is the baseline the encoders were compared with. v1 to v3 and the rule above were
+# committed together, before the commit that holds their scores. v4 and v5 react to the dev
+# results of the earlier ones. The cap of six versions was written down together with v4,
+# that is after v0 to v3 had been scored: every further version is another look at the same
+# images.
+prompt_versions: [v0, v1, v2, v3, v4, v5]
+
+# The set used from here on. scripts/tune_prompts.py refuses to run when this is not the set
+# the rule above picks. Changing it after the test role has been evaluated would make that
+# evaluation a tuned number.
+frozen_prompts: v5

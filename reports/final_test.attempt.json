@@ -1,0 +1,4 @@
+{
+  "git_commit": "479b1ca61143e13d992e953ea5891d28a6420600",
+  "purpose": "The one planned final evaluation: zero-shot labels, calibration, both sets of acceptance thresholds, retrieval and linear probes (ADR 7)"
+}

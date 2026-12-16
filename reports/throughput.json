@@ -1,0 +1,1560 @@
+{
+  "baseline": "fp32-b32-w4",
+  "code": [
+    {
+      "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+      "git_dirty": false
+    }
+  ],
+  "dev_images": 10000,
+  "environment": {
+    "code_version_from": "repository",
+    "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+    "extra_packages": {
+      "onnx": null,
+      "onnxruntime-gpu": null,
+      "onnxscript": null,
+      "tensorrt-cu13": null
+    },
+    "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+    "git_dirty": false,
+    "gpu": {
+      "cuda": "13.2",
+      "memory_mib": 24563,
+      "name": "NVIDIA GeForce RTX 4090"
+    },
+    "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+    "logical_cores": 32,
+    "packages": {
+      "numpy": "2.5.5",
+      "open-clip-torch": "4.3.0",
+      "pillow": "13.0.0",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python": "3.12.3",
+    "torch_threads": 16
+  },
+  "loader": [
+    {
+      "batch_size": 32,
+      "images": 30592,
+      "images_per_second": {
+        "max": 510.3884418576455,
+        "median": 509.12888988459355,
+        "min": 495.62533643052336
+      },
+      "passes": [
+        495.62533643052336,
+        509.12888988459355,
+        510.3884418576455
+      ],
+      "startup_seconds": 5.700127223999516,
+      "workers": 4
+    },
+    {
+      "batch_size": 256,
+      "images": 29696,
+      "images_per_second": {
+        "max": 530.9889172834945,
+        "median": 525.3721563237821,
+        "min": 505.0488006526962
+      },
+      "passes": [
+        530.9889172834945,
+        525.3721563237821,
+        505.0488006526962
+      ],
+      "startup_seconds": 7.373539842001264,
+      "workers": 4
+    },
+    {
+      "batch_size": 256,
+      "images": 28672,
+      "images_per_second": {
+        "max": 929.7111151531958,
+        "median": 915.6352011828153,
+        "min": 904.2273910806807
+      },
+      "passes": [
+        915.6352011828153,
+        929.7111151531958,
+        904.2273910806807
+      ],
+      "startup_seconds": 13.531775747998836,
+      "workers": 8
+    },
+    {
+      "batch_size": 256,
+      "images": 24576,
+      "images_per_second": {
+        "max": 1623.4145063683059,
+        "median": 1575.0694584241432,
+        "min": 1503.0675020649378
+      },
+      "passes": [
+        1623.4145063683059,
+        1575.0694584241432,
+        1503.0675020649378
+      ],
+      "startup_seconds": 24.9450248739995,
+      "workers": 16
+    },
+    {
+      "batch_size": 256,
+      "images": 24576,
+      "images_per_second": {
+        "max": 2188.0415520254355,
+        "median": 1879.3299065934627,
+        "min": 1761.3763600715026
+      },
+      "passes": [
+        1761.3763600715026,
+        1879.3299065934627,
+        2188.0415520254355
+      ],
+      "startup_seconds": 37.7642150770007,
+      "workers": 24
+    },
+    {
+      "batch_size": 256,
+      "images": 16384,
+      "images_per_second": {
+        "max": 2315.646459782216,
+        "median": 2088.8454918032994,
+        "min": 1942.7438804146602
+      },
+      "passes": [
+        2315.646459782216,
+        2088.8454918032994,
+        1942.7438804146602
+      ],
+      "startup_seconds": 54.66266639300011,
+      "workers": 32
+    }
+  ],
+  "loader_fingerprint": {
+    "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+    "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+    "git_dirty": false,
+    "gpu": {
+      "cuda": "13.2",
+      "memory_mib": 24563,
+      "name": "NVIDIA GeForce RTX 4090"
+    },
+    "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+    "logical_cores": 32,
+    "stream_bytes": 1787958249
+  },
+  "missing_runs": [],
+  "model_id": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "pipeline_run": "fp16-b256-w16",
+  "pipeline_store": {
+    "accuracy": {
+      "scene": 0.7311752287121746,
+      "timeofday": 0.9151028600100352,
+      "weather": 0.7103924007689698
+    },
+    "compared_run": "fp16-b256-w16",
+    "cosine": {
+      "first_percentile": 0.9999985107621098,
+      "median": 1.0,
+      "minimum": 0.9999861682999239,
+      "n": 10000
+    }
+  },
+  "prompt_version": "v5",
+  "runs": [
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 4422.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 98.34045279095815,
+      "half_images_per_second": {
+        "first": 197.293115367695,
+        "second": 198.8889852991616
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1441.0,
+        "samples": 15,
+        "utilisation_max": 12.0,
+        "utilisation_mean": 7.0
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 199.51608583725775,
+        "median": 198.0878361538454,
+        "min": 195.3410486057219
+      },
+      "instrumented_images_per_second": {
+        "max": 198.65829683595396,
+        "median": 198.15334789688268,
+        "min": 196.7957228795806
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 1920,
+        "median": 158.13713799980178,
+        "p99": 188.45832449981566,
+        "per_image": 4.941785562493806
+      },
+      "model_path_alone_images_per_second": 199.48527945576734,
+      "name": "fp32-b32-w4",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999999999999998,
+          "median": 1.0,
+          "minimum": 0.9999999999999998,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "scene",
+            "macro_f1": 0.4777148107727401,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7105054845640619,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "weather",
+            "macro_f1": 0.46078167275314486,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 32,
+        "compile": null,
+        "control": false,
+        "env": "main",
+        "name": "fp32-b32-w4",
+        "note": "full precision, batches of 32, 4 decoding processes",
+        "precision": "fp32",
+        "workers": 4
+      },
+      "setup": {
+        "model_load_seconds": 9.28209065700048,
+        "other_seconds": 0.001076437999472546,
+        "total_seconds": 9.861955559000307,
+        "warmup_seconds": 0.578788464000354
+      },
+      "stage_share_percent": {
+        "model": 98.47852978573896,
+        "to_device": 0.5344216038218464,
+        "to_host": 0.29817159448583525,
+        "unaccounted": 0.02322899737114569,
+        "wait_data": 0.19406150472271597,
+        "write": 0.4715865138595023
+      },
+      "startup_seconds_median": 5.7010862919996725,
+      "torch_peak_allocated_mib_in_passes": 2165.4189453125
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 4389.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 94.15785323926028,
+      "half_images_per_second": {
+        "first": 518.2608031706071,
+        "second": 520.0986016297269
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1385.0,
+        "samples": 15,
+        "utilisation_max": 3.0,
+        "utilisation_mean": 1.6666666666666667
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 521.6295755774172,
+        "median": 514.1726514497054,
+        "min": 511.5020182460579
+      },
+      "instrumented_images_per_second": {
+        "max": 526.7106196293629,
+        "median": 522.9740867057315,
+        "min": 522.6568715357232
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 1920,
+        "median": 57.77473199987071,
+        "p99": 61.18137831974309,
+        "per_image": 1.8054603749959597
+      },
+      "model_path_alone_images_per_second": 544.7397658284856,
+      "name": "fp16-b32-w4",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999805940042865,
+          "median": 0.9999963778027978,
+          "minimum": 0.9998932372061551,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7314768271840756,
+            "accuracy_change_points": 0.010053282396704777,
+            "changed": 12,
+            "changed_to_right": 5,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.47685100949418047,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7103924007689698,
+            "accuracy_change_points": -0.011308379509211708,
+            "changed": 4,
+            "changed_to_right": 1,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.460911525319124,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 32,
+        "compile": null,
+        "control": false,
+        "env": "main",
+        "name": "fp16-b32-w4",
+        "note": "half-precision autocast",
+        "precision": "fp16",
+        "workers": 4
+      },
+      "setup": {
+        "model_load_seconds": 5.636469362999378,
+        "other_seconds": 0.001008752999950957,
+        "total_seconds": 5.933307213999797,
+        "warmup_seconds": 0.29582909800046764
+      },
+      "stage_share_percent": {
+        "model": 95.12031992126526,
+        "to_device": 1.4754608784664802,
+        "to_host": 1.2594095165106665,
+        "unaccounted": 0.06479759055016847,
+        "wait_data": 0.7818597192809598,
+        "write": 1.298152373926466
+      },
+      "startup_seconds_median": 5.2800042609997035,
+      "torch_peak_allocated_mib_in_passes": 2333.9013671875
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 7573.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 95.07261576584109,
+      "half_images_per_second": {
+        "first": 518.1467492117247,
+        "second": 521.7029953076673
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1384.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 524.1202140818364,
+        "median": 520.3823282088933,
+        "min": 519.918791147323
+      },
+      "instrumented_images_per_second": {
+        "max": 529.3764528180607,
+        "median": 527.9258601144168,
+        "min": 522.3300100577586
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 458.88260099991385,
+        "p99": 525.3759378699216,
+        "per_image": 1.7925101601559135
+      },
+      "model_path_alone_images_per_second": 543.3187204555143,
+      "name": "fp16-b256-w4",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999811551942682,
+          "median": 0.9999965345463876,
+          "minimum": 0.9998955844893987,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7311752287121746,
+            "accuracy_change_points": -0.02010656479339845,
+            "changed": 8,
+            "changed_to_right": 2,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.4765964537340168,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7103924007689698,
+            "accuracy_change_points": -0.011308379509211708,
+            "changed": 4,
+            "changed_to_right": 1,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.46074881859196776,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "main",
+        "name": "fp16-b256-w4",
+        "note": "batches of 256",
+        "precision": "fp16",
+        "workers": 4
+      },
+      "setup": {
+        "model_load_seconds": 5.335409816999345,
+        "other_seconds": 0.001047956000547856,
+        "total_seconds": 7.001637450999624,
+        "warmup_seconds": 1.6651796779997312
+      },
+      "stage_share_percent": {
+        "model": 95.39505116769516,
+        "to_device": 1.286535993984453,
+        "to_host": 0.1666210624282362,
+        "unaccounted": 0.010639632936264196,
+        "wait_data": 1.719129263732794,
+        "write": 1.4220228792230971
+      },
+      "startup_seconds_median": 7.406716200000119,
+      "torch_peak_allocated_mib_in_passes": 4263.8544921875
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 7323.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 97.80239934152712,
+      "half_images_per_second": {
+        "first": 537.6695393998406,
+        "second": 540.2006065338595
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1454.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 539.3712560045682,
+        "median": 538.9813381028501,
+        "min": 535.7364161948904
+      },
+      "instrumented_images_per_second": {
+        "max": 540.9175124194622,
+        "median": 533.5910341108116,
+        "min": 526.451632408202
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 459.7650360001353,
+        "p99": 529.1473590195802,
+        "per_image": 1.7959571718755285
+      },
+      "model_path_alone_images_per_second": 548.4090272856237,
+      "name": "fp16-b256-w16",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999811551942682,
+          "median": 0.9999965345463876,
+          "minimum": 0.9998955844893987,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7311752287121746,
+            "accuracy_change_points": -0.02010656479339845,
+            "changed": 8,
+            "changed_to_right": 2,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.4765964537340168,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7103924007689698,
+            "accuracy_change_points": -0.011308379509211708,
+            "changed": 4,
+            "changed_to_right": 1,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.46074881859196776,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "main",
+        "name": "fp16-b256-w16",
+        "note": "16 decoding processes: the pipeline's setting",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "model_load_seconds": 5.601063108999369,
+        "other_seconds": 0.0011860980011988431,
+        "total_seconds": 7.298547669000072,
+        "warmup_seconds": 1.696298461999504
+      },
+      "stage_share_percent": {
+        "model": 97.12382930477902,
+        "to_device": 1.2837978420911589,
+        "to_host": 0.19164779302686774,
+        "unaccounted": 0.009285246550859938,
+        "wait_data": 0.05880829351083026,
+        "write": 1.3326315200412637
+      },
+      "startup_seconds_median": 24.545173625000643,
+      "torch_peak_allocated_mib_in_passes": 4263.8544921875
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 7005.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 97.11221308667352,
+      "half_images_per_second": {
+        "first": 731.6951507591156,
+        "second": 734.3833104845911
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 2011.0,
+        "samples": 15,
+        "utilisation_max": 7.0,
+        "utilisation_mean": 5.133333333333334
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 733.8356429135861,
+        "median": 733.1198660776469,
+        "min": 726.2047030189752
+      },
+      "instrumented_images_per_second": {
+        "max": 730.0638414225629,
+        "median": 729.9233058084709,
+        "min": 703.9201071751818
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 334.8450999992565,
+        "p99": 410.495228299442,
+        "per_image": 1.3079886718720957
+      },
+      "model_path_alone_images_per_second": 704.8104019423124,
+      "name": "fp16-b256-w16-compiled",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999838733918199,
+          "median": 0.9999977484996345,
+          "minimum": 0.9998957041264543,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 12,
+            "changed_to_right": 5,
+            "changed_to_wrong": 5,
+            "label_type": "scene",
+            "macro_f1": 0.47709343082077976,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9150025087807325,
+            "accuracy_change_points": -0.010035122930263096,
+            "changed": 1,
+            "changed_to_right": 0,
+            "changed_to_wrong": 1,
+            "label_type": "timeofday",
+            "macro_f1": 0.8210668851381685,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7106185683591542,
+            "accuracy_change_points": 0.01130837950922281,
+            "changed": 5,
+            "changed_to_right": 3,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.4609064443941065,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": "default",
+        "control": false,
+        "env": "main",
+        "name": "fp16-b256-w16-compiled",
+        "note": "torch.compile, default mode",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "model_load_seconds": 6.924391992999517,
+        "other_seconds": 0.792681500000981,
+        "total_seconds": 27.599422723000316,
+        "warmup_seconds": 19.882349229999818
+      },
+      "stage_share_percent": {
+        "model": 95.99359638543625,
+        "to_device": 1.7280800263629594,
+        "to_host": 0.2904274942029068,
+        "unaccounted": 0.014171330345321503,
+        "wait_data": 0.08952873279837492,
+        "write": 1.8841960308541905
+      },
+      "startup_seconds_median": 24.9197476979989,
+      "torch_peak_allocated_mib_in_passes": 3081.3515625
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 5765.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 96.54742736510663,
+      "half_images_per_second": {
+        "first": 747.5917911596708,
+        "second": 753.8060967453372
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1445.0,
+        "samples": 15,
+        "utilisation_max": 3.0,
+        "utilisation_mean": 0.8666666666666667
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 750.9597804646476,
+        "median": 750.686083406268,
+        "min": 740.1694812654425
+      },
+      "instrumented_images_per_second": {
+        "max": 749.5666962358927,
+        "median": 726.5202169817444,
+        "min": 721.1412938965719
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 327.7451595004095,
+        "p99": 404.2105830205219,
+        "per_image": 1.2802545292984746
+      },
+      "model_path_alone_images_per_second": 768.478805330565,
+      "name": "fp16-b256-w16-autotuned",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999838955767525,
+          "median": 0.9999977423520989,
+          "minimum": 0.9998973607778783,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7315773600080426,
+            "accuracy_change_points": 0.020106564793409554,
+            "changed": 12,
+            "changed_to_right": 6,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.47712267691344695,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9150025087807325,
+            "accuracy_change_points": -0.010035122930263096,
+            "changed": 1,
+            "changed_to_right": 0,
+            "changed_to_wrong": 1,
+            "label_type": "timeofday",
+            "macro_f1": 0.8210668851381685,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7103924007689698,
+            "accuracy_change_points": -0.011308379509211708,
+            "changed": 4,
+            "changed_to_right": 1,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.4606835524870146,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": "max-autotune-no-cudagraphs",
+        "control": false,
+        "env": "main",
+        "name": "fp16-b256-w16-autotuned",
+        "note": "torch.compile with autotuned kernels, instead of the default mode",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "model_load_seconds": 5.97631668699978,
+        "other_seconds": 0.6776681050005209,
+        "total_seconds": 58.58458927100037,
+        "warmup_seconds": 51.93060447900007
+      },
+      "stage_share_percent": {
+        "model": 94.97160739518121,
+        "to_device": 1.7058908469404586,
+        "to_host": 1.238115800148994,
+        "unaccounted": 0.01584494713931488,
+        "wait_data": 0.10019407463836734,
+        "write": 1.9683469359516625
+      },
+      "startup_seconds_median": 25.386934752999878,
+      "torch_peak_allocated_mib_in_passes": 3080.8515625
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 14424.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 98.03362052465489,
+      "half_images_per_second": {
+        "first": 511.3123150781034,
+        "second": 513.0264551743833
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 2349.0,
+        "samples": 15,
+        "utilisation_max": 40.0,
+        "utilisation_mean": 7.066666666666666
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 520.1548759344777,
+        "median": 512.1679508955206,
+        "min": 490.62307646983953
+      },
+      "instrumented_images_per_second": {
+        "max": 523.5490835108363,
+        "median": 522.2790155975115,
+        "min": 511.74406539378464
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 476.1948195000514,
+        "p99": 501.2398330200085,
+        "per_image": 1.8601360136720757
+      },
+      "model_path_alone_images_per_second": 517.1414883190357,
+      "name": "ort-fp16-b256-w16",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.999978928184237,
+          "median": 0.9999952817728497,
+          "minimum": 0.9998824605626097,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 13,
+            "changed_to_right": 5,
+            "changed_to_wrong": 5,
+            "label_type": "scene",
+            "macro_f1": 0.4769252407661486,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7106185683591542,
+            "accuracy_change_points": 0.01130837950922281,
+            "changed": 6,
+            "changed_to_right": 2,
+            "changed_to_wrong": 1,
+            "label_type": "weather",
+            "macro_f1": 0.46086108652606983,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "onnxruntime",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "accel",
+        "name": "ort-fp16-b256-w16",
+        "note": "ONNX Runtime with its CUDA provider, half-precision model file, instead of PyTorch",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "export_seconds": 11.343752282999048,
+        "model_load_seconds": 5.727249569999913,
+        "other_seconds": 0.37607375600055093,
+        "runtime_load_seconds": 0.8804493980005645,
+        "total_seconds": 20.30844228499882,
+        "warmup_seconds": 1.980917277998742
+      },
+      "stage_share_percent": {
+        "model": 97.26165660035952,
+        "to_device": 1.2333706749678375,
+        "to_host": 0.1527523352896247,
+        "unaccounted": 0.007160699506410157,
+        "wait_data": 0.05959847217199177,
+        "write": 1.2854612177046192
+      },
+      "startup_seconds_median": 23.37460603799991,
+      "torch_peak_allocated_mib_in_passes": 878.24609375
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 6783.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 95.77246337246338,
+      "half_images_per_second": {
+        "first": 945.0166971572502,
+        "second": 936.4222274834918
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1470.0,
+        "samples": 15,
+        "utilisation_max": 37.0,
+        "utilisation_mean": 4.4
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 948.312728305089,
+        "median": 919.4361446109887,
+        "min": 915.0479699966835
+      },
+      "instrumented_images_per_second": {
+        "max": 959.1061268918921,
+        "median": 951.0180901664615,
+        "min": 928.0565927111887
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 251.15628949970414,
+        "p99": 280.5895159699867,
+        "per_image": 0.9810792558582193
+      },
+      "model_path_alone_images_per_second": 997.4192231504098,
+      "name": "trt-fp16-b256-w16",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9998981458387718,
+          "median": 0.999965814797724,
+          "minimum": 0.999323251714878,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7319794913039107,
+            "accuracy_change_points": 0.06031969438021756,
+            "changed": 31,
+            "changed_to_right": 15,
+            "changed_to_wrong": 9,
+            "label_type": "scene",
+            "macro_f1": 0.4788162281966834,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9152032112393377,
+            "accuracy_change_points": 0.010035122930251994,
+            "changed": 5,
+            "changed_to_right": 3,
+            "changed_to_wrong": 2,
+            "label_type": "timeofday",
+            "macro_f1": 0.8213334362009679,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.711183987334615,
+            "accuracy_change_points": 0.06785027705530355,
+            "changed": 20,
+            "changed_to_right": 11,
+            "changed_to_wrong": 5,
+            "label_type": "weather",
+            "macro_f1": 0.46162297482154063,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "tensorrt",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "accel",
+        "name": "trt-fp16-b256-w16",
+        "note": "TensorRT engine built from a model file exported the same way, instead of ONNX Runtime",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "engine_build_seconds": 15.698057026000242,
+        "export_seconds": 11.583229761999974,
+        "model_load_seconds": 5.612398803999895,
+        "other_seconds": 1.1019829579981888,
+        "runtime_load_seconds": 0.26609074900079577,
+        "total_seconds": 35.30367622899939,
+        "warmup_seconds": 1.0419169300002977
+      },
+      "stage_share_percent": {
+        "model": 93.58466838069702,
+        "to_device": 2.315609406322813,
+        "to_host": 0.4512576049871086,
+        "unaccounted": 0.016288445502426516,
+        "wait_data": 0.21257783886206985,
+        "write": 3.4195983236285508
+      },
+      "startup_seconds_median": 23.987175419999403,
+      "torch_peak_allocated_mib_in_passes": 878.24609375
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 6979.0,
+      "extra_packages": {
+        "onnx": null,
+        "onnxruntime-gpu": null,
+        "onnxscript": null,
+        "tensorrt-cu13": null
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 69.19430776568025,
+      "half_images_per_second": {
+        "first": 503.5052134242406,
+        "second": 523.5976000817057
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 1987.0,
+        "samples": 15,
+        "utilisation_max": 11.0,
+        "utilisation_mean": 1.8
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 528.7759939680814,
+        "median": 512.6258491487933,
+        "min": 511.1270995927303
+      },
+      "instrumented_images_per_second": {
+        "max": 516.2772563040457,
+        "median": 508.4620857236361,
+        "min": 502.43904884023976
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 331.1301684998398,
+        "p99": 356.36704268959875,
+        "per_image": 1.2934772207024992
+      },
+      "model_path_alone_images_per_second": 753.6627224101343,
+      "name": "fp16-b256-w4-compiled",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999838733918199,
+          "median": 0.9999977484996345,
+          "minimum": 0.9998957041264543,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 12,
+            "changed_to_right": 5,
+            "changed_to_wrong": 5,
+            "label_type": "scene",
+            "macro_f1": 0.47709343082077976,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9150025087807325,
+            "accuracy_change_points": -0.010035122930263096,
+            "changed": 1,
+            "changed_to_right": 0,
+            "changed_to_wrong": 1,
+            "label_type": "timeofday",
+            "macro_f1": 0.8210668851381685,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7106185683591542,
+            "accuracy_change_points": 0.01130837950922281,
+            "changed": 5,
+            "changed_to_right": 3,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.4609064443941065,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": "default",
+        "control": true,
+        "env": "main",
+        "name": "fp16-b256-w4-compiled",
+        "note": "the compiled model fed by 4 processes only, meant to leave the model waiting for images",
+        "precision": "fp16",
+        "workers": 4
+      },
+      "setup": {
+        "model_load_seconds": 5.553681052000684,
+        "other_seconds": 0.7022932069994567,
+        "total_seconds": 25.376364957999613,
+        "warmup_seconds": 19.120390698999472
+      },
+      "stage_share_percent": {
+        "model": 66.17611848011765,
+        "to_device": 1.1808678930262284,
+        "to_host": 0.2810551378969738,
+        "unaccounted": 0.010613559232852798,
+        "wait_data": 31.00467315314229,
+        "write": 1.3466717765840002
+      },
+      "startup_seconds_median": 7.405888768998921,
+      "torch_peak_allocated_mib_in_passes": 3081.3515625
+    },
+    {
+      "code": {
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 7909.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "AMD Ryzen 9 7950X3D 16-Core Processor",
+        "git_commit": "fb44ca3f1c7be51b5621447820ced25be74dff79",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 24563,
+          "name": "NVIDIA GeForce RTX 4090"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 32,
+        "stream_bytes": 1787958249
+      },
+      "gpu_utilisation_mean": 98.01978548370302,
+      "half_images_per_second": {
+        "first": 514.1357728277767,
+        "second": 525.3822227179195
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": 1,
+      "idle_gpu": {
+        "memory_max_mib": 2203.0,
+        "samples": 15,
+        "utilisation_max": 15.0,
+        "utilisation_mean": 7.133333333333334
+      },
+      "images_per_pass": 20480,
+      "images_per_second": {
+        "max": 526.6992198055444,
+        "median": 525.3925351510097,
+        "min": 514.8354644031364
+      },
+      "instrumented_images_per_second": {
+        "max": 529.2669849428556,
+        "median": 503.0672135372666,
+        "min": 501.813789451709
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 240,
+        "median": 484.93591100032063,
+        "p99": 549.1121962392208,
+        "per_image": 1.8942809023450025
+      },
+      "model_path_alone_images_per_second": 513.984240684161,
+      "name": "fp16-b256-w16-accel-env",
+      "passes": 3,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999811551942682,
+          "median": 0.9999965345463876,
+          "minimum": 0.9998955844893987,
+          "n": 30720
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7311752287121746,
+            "accuracy_change_points": -0.02010656479339845,
+            "changed": 8,
+            "changed_to_right": 2,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.4765964537340168,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7103924007689698,
+            "accuracy_change_points": -0.011308379509211708,
+            "changed": 4,
+            "changed_to_right": 1,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.46074881859196776,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": {
+        "max_utilisation": 10.0,
+        "wait_seconds": 900.0
+      },
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": null,
+        "control": true,
+        "env": "accel",
+        "name": "fp16-b256-w16-accel-env",
+        "note": "the pipeline's setting started in the second environment",
+        "precision": "fp16",
+        "workers": 16
+      },
+      "setup": {
+        "model_load_seconds": 5.28647056400041,
+        "other_seconds": 0.0010006889988289913,
+        "total_seconds": 6.966099691000636,
+        "warmup_seconds": 1.6786284380013967
+      },
+      "stage_share_percent": {
+        "model": 97.34189453257261,
+        "to_device": 1.211058256318095,
+        "to_host": 0.15079864030754028,
+        "unaccounted": 0.009472479704184453,
+        "wait_data": 0.07546693732730313,
+        "write": 1.2113091537702614
+      },
+      "startup_seconds_median": 23.440274358999886,
+      "torch_peak_allocated_mib_in_passes": 4263.8544921875
+    }
+  ],
+  "stream_ids_sha256": "aea3e54559ee8e364a1dd7d5ae6a24c3442f973cffd56def3f4b099d0473a26d",
+  "stream_images": 30720,
+  "timed_images": 20480,
+  "warmup_images": 10240
+}

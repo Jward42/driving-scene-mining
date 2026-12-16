@@ -1,0 +1,5914 @@
+{
+  "encoder": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "frozen": {
+    "code": "43934ca7ca681b99ca13750745a63c2c4b6625a4f59662b733bbf33c07e0bc40",
+    "files": {
+      "configs/embed.yaml": "232c3e7a14d9524daa1bffda56ee67a426e314251107b944bbfc5f842d778958",
+      "configs/error_analysis.yaml": "ae7ece60e3dae731144e2464743f6c43838805dc840e2ab5f0c3d8c8cb8617e1",
+      "configs/labeling.yaml": "70a703afe1405eadf3a9efd0bcde447d325bd46fdd427b802bbb0a6c029895b2",
+      "configs/probe.yaml": "1db3ea934c35597363f5f788e6d65df709b9bdb7343a1758fec6649b2bdd24f0",
+      "configs/prompts/v5.yaml": "2b70636ff287324337c36b317201ef185aaf6dd2e9fe3bc09d399e69f0218c39",
+      "configs/queries/q1.yaml": "977c678dfb99de0e53b36a3db570c03e1a3aaa7d67fc6db38b318d41ace11edc",
+      "reports/calibration.json": "637f9ed77e90e764d3bd5099ecd14644b2fe4d57c8373ef0ac5802fb94708999",
+      "reports/retrieval.json": "16f2a051f8a7c83f73001c57ff8f282e9b488e24881b8633d2cfbafcb501c042",
+      "reports/triage.json": "471b60fa88c998c0de5071367fd159c8329efba7d473e72028ddbcdd80690545",
+      "reports/triage_pool.json": "fec3d2016d2057261347d916e5a46e7c99533af0ba2efb86fda0e0e275a7cc74",
+      "uv.lock": "03539fdcfab98c40cb7fb3923b325cb5527b194acbf7f01be183f4e52e05122d"
+    }
+  },
+  "labels": {
+    "scene": {
+      "calibration": {
+        "fitted": {
+          "accuracy": 0.7311752287121746,
+          "brier": 0.39327393439399533,
+          "ece": 0.028086097219964145,
+          "ece_change": [
+            -0.039585159506356105,
+            -0.053634317535726075,
+            -0.025658224588696724
+          ],
+          "ece_equal_mass": 0.02821047594285797,
+          "ece_interval": [
+            0.022042187304030306,
+            0.03704860149300537
+          ],
+          "mean_confidence": 0.719170761605878,
+          "nll": 0.7784883057548441,
+          "scales": [
+            73.40362649060594
+          ]
+        },
+        "n": 9947,
+        "native": {
+          "accuracy": 0.7311752287121746,
+          "brier": 0.39797887747219063,
+          "ece": 0.06767125672632025,
+          "ece_change": null,
+          "ece_equal_mass": 0.06693446267630779,
+          "ece_interval": [
+            0.06128996722277611,
+            0.07732386050313865
+          ],
+          "mean_confidence": 0.7981096913884823,
+          "nll": 0.8192929219825007,
+          "scales": [
+            100.0
+          ]
+        }
+      },
+      "score_entries_differing": 0,
+      "scored_differently": 0,
+      "triage": {
+        "accept_all": {
+          "accepted": 9947,
+          "correct": 7273,
+          "interval": [
+            0.7223746170839436,
+            0.7397973528978836
+          ],
+          "n": 9947
+        },
+        "chosen_on": {
+          "dev": [
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 760,
+                  "correct": 726,
+                  "interval": [
+                    0.9381356425019572,
+                    0.9678115170936855
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 15,
+                  "correct": 6,
+                  "interval": [
+                    0.19824496141341585,
+                    0.6425316987937539
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 886,
+                  "correct": 816,
+                  "interval": [
+                    0.9013592463755734,
+                    0.9369923415451252
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 46,
+                  "correct": 28,
+                  "interval": [
+                    0.4645684323162076,
+                    0.7360677496217098
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 115,
+                  "correct": 84,
+                  "interval": [
+                    0.6428605220737365,
+                    0.8031117886496235
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 48,
+                  "correct": 23,
+                  "interval": [
+                    0.3447131617695163,
+                    0.6167076769665719
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1870,
+                "correct": 1683,
+                "interval": [
+                  0.8855720265026348,
+                  0.912787937707737
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.8967890341362462,
+                "gas stations": 0.8967890341362462,
+                "highway": 0.8967890341362462,
+                "parking lot": 0.8967890341362462,
+                "residential": 0.8967890341362462,
+                "tunnel": 0.8967890341362462
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 2,
+                  "correct": 2,
+                  "interval": [
+                    0.3423802275066532,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 119,
+                  "correct": 116,
+                  "interval": [
+                    0.9284951063536422,
+                    0.9913897687107347
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 6,
+                  "correct": 5,
+                  "interval": [
+                    0.4364971778135299,
+                    0.9699466302516934
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 24,
+                  "correct": 19,
+                  "interval": [
+                    0.5952954674681133,
+                    0.9075517464714814
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 160,
+                "correct": 151,
+                "interval": [
+                  0.8965638035410534,
+                  0.9701276982442358
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.9835495154075232,
+                "gas stations": 0.9835495154075232,
+                "highway": 0.9835495154075232,
+                "parking lot": 0.9835495154075232,
+                "residential": 0.9835495154075232,
+                "tunnel": 0.9835495154075232
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 3496,
+                  "correct": 3147,
+                  "interval": [
+                    0.8897912138112958,
+                    0.9096735713572339
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 1150,
+                  "correct": 1035,
+                  "interval": [
+                    0.8813071696012015,
+                    0.9160294081122599
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 5,
+                  "correct": 5,
+                  "interval": [
+                    0.5655175352168254,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 21,
+                  "correct": 19,
+                  "interval": [
+                    0.7108586092608176,
+                    0.9734812325619255
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 13,
+                  "correct": 12,
+                  "interval": [
+                    0.6668604907890041,
+                    0.9862895787574433
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 4688,
+                "correct": 4221,
+                "interval": [
+                  0.8914803864270269,
+                  0.9086319006031442
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.6969859992687828,
+                "gas stations": 0.9828872295897615,
+                "highway": 0.8253593429526203,
+                "parking lot": 0.9875682315449594,
+                "residential": 0.9641308872243968,
+                "tunnel": 0.9948971050402541
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 3192,
+                  "correct": 2901,
+                  "interval": [
+                    0.8983514717325375,
+                    0.9183348481711798
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 934,
+                  "correct": 856,
+                  "interval": [
+                    0.8969942566979463,
+                    0.9325702637043722
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 4126,
+                "correct": 3757,
+                "interval": [
+                  0.9014735227266966,
+                  0.9188969524555319
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.7264021562839537,
+                "gas stations": null,
+                "highway": 0.8842178932334265,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 7,
+                  "correct": 7,
+                  "interval": [
+                    0.6456695649333126,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 13,
+                  "correct": 12,
+                  "interval": [
+                    0.6668604907890041,
+                    0.9862895787574433
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 20,
+                "correct": 19,
+                "interval": [
+                  0.763868806553258,
+                  0.9911185511992047
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "city street": 0.9948741837570572,
+                "gas stations": 0.9948741837570572,
+                "highway": 0.9948741837570572,
+                "parking lot": 0.9948741837570572,
+                "residential": 0.9948741837570572,
+                "tunnel": 0.9948741837570572
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 902,
+                  "correct": 857,
+                  "interval": [
+                    0.9338962267297721,
+                    0.9625078758790162
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 380,
+                  "correct": 361,
+                  "interval": [
+                    0.9232330338888888,
+                    0.967759828244225
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 5,
+                  "correct": 5,
+                  "interval": [
+                    0.5655175352168254,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 10,
+                  "correct": 10,
+                  "interval": [
+                    0.7224672001371109,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1309,
+                "correct": 1245,
+                "interval": [
+                  0.9380485090549089,
+                  0.9615269820031467
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "city street": 0.8888091939887736,
+                "gas stations": 0.9828872295897615,
+                "highway": 0.9641780496128328,
+                "parking lot": 0.9875682315449594,
+                "residential": 0.9821858331159965,
+                "tunnel": 0.9960197466959132
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 4,
+                  "correct": 4,
+                  "interval": [
+                    0.5101091635454027,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 13,
+                "correct": 13,
+                "interval": [
+                  0.7719046276458016,
+                  0.9999999999999999
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "city street": 0.9960197466959132,
+                "gas stations": 0.9960197466959132,
+                "highway": 0.9960197466959132,
+                "parking lot": 0.9960197466959132,
+                "residential": 0.9960197466959132,
+                "tunnel": 0.9960197466959132
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 8,
+                  "correct": 8,
+                  "interval": [
+                    0.6755924351161198,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 11,
+                  "correct": 11,
+                  "interval": [
+                    0.7411670330319684,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 5,
+                  "correct": 5,
+                  "interval": [
+                    0.5655175352168254,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 10,
+                  "correct": 10,
+                  "interval": [
+                    0.7224672001371109,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 46,
+                "correct": 46,
+                "interval": [
+                  0.9229264369144196,
+                  0.9999999999999999
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "city street": 0.9725373326169241,
+                "gas stations": 0.9828872295897615,
+                "highway": 0.993706243689022,
+                "parking lot": 0.9875682315449594,
+                "residential": 0.9821858331159965,
+                "tunnel": 0.9960197466959132
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            }
+          ],
+          "probe_train": [
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 881,
+                  "correct": 836,
+                  "interval": [
+                    0.932336348226723,
+                    0.9616091061987909
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 15,
+                  "correct": 6,
+                  "interval": [
+                    0.19824496141341585,
+                    0.6425316987937539
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 908,
+                  "correct": 834,
+                  "interval": [
+                    0.898893501758136,
+                    0.9345847226065752
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 48,
+                  "correct": 28,
+                  "interval": [
+                    0.4428133228397628,
+                    0.7115033222158844
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 124,
+                  "correct": 88,
+                  "interval": [
+                    0.6244416488936402,
+                    0.7823121575763983
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 49,
+                  "correct": 23,
+                  "interval": [
+                    0.3370350369317516,
+                    0.606191360163381
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 2025,
+                "correct": 1815,
+                "interval": [
+                  0.8822585221895348,
+                  0.9088333558978438
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.8902538138911793,
+                "gas stations": 0.8902538138911793,
+                "highway": 0.8902538138911793,
+                "parking lot": 0.8902538138911793,
+                "residential": 0.8902538138911793,
+                "tunnel": 0.8902538138911793
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 26,
+                  "correct": 25,
+                  "interval": [
+                    0.8110722109696525,
+                    0.9931780150064565
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 8,
+                  "correct": 5,
+                  "interval": [
+                    0.3057423946026274,
+                    0.8631557141764026
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 388,
+                  "correct": 368,
+                  "interval": [
+                    0.9217273263981014,
+                    0.9663869661715476
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 17,
+                  "correct": 12,
+                  "interval": [
+                    0.46866889933460165,
+                    0.8672001038970477
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 23,
+                  "correct": 19,
+                  "interval": [
+                    0.6286235235977387,
+                    0.9302134643693742
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 33,
+                  "correct": 22,
+                  "interval": [
+                    0.4960789442780561,
+                    0.8024977232077931
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 495,
+                "correct": 451,
+                "interval": [
+                  0.8827720568412161,
+                  0.93311842860918
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.9634280705817723,
+                "gas stations": 0.9634280705817723,
+                "highway": 0.9634280705817723,
+                "parking lot": 0.9634280705817723,
+                "residential": 0.9634280705817723,
+                "tunnel": 0.9634280705817723
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 3656,
+                  "correct": 3271,
+                  "interval": [
+                    0.8843262840398832,
+                    0.90423246433004
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 1136,
+                  "correct": 1024,
+                  "interval": [
+                    0.8826964514844431,
+                    0.9174148209582842
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 2,
+                  "correct": 2,
+                  "interval": [
+                    0.3423802275066532,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 15,
+                  "correct": 13,
+                  "interval": [
+                    0.6211801716767764,
+                    0.9626387408969346
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 4809,
+                "correct": 4310,
+                "interval": [
+                  0.8872986386236154,
+                  0.9045412822645787
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.6788118950013636,
+                "gas stations": 0.9908683924842776,
+                "highway": 0.8299985127369638,
+                "parking lot": 0.9926847783467369,
+                "residential": 0.9913482695892403,
+                "tunnel": 0.9941790179050256
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 3547,
+                  "correct": 3185,
+                  "interval": [
+                    0.8875450684691762,
+                    0.9074777543570435
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 1054,
+                  "correct": 954,
+                  "interval": [
+                    0.885931780575484,
+                    0.9213725587269845
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 4601,
+                "correct": 4139,
+                "interval": [
+                  0.8905665548081275,
+                  0.9079408493841733
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "city street": 0.689972176221241,
+                "gas stations": null,
+                "highway": 0.8507087194257993,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 1,
+                  "correct": 1,
+                  "interval": [
+                    0.20654931437723745,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1,
+                "correct": 1,
+                "interval": [
+                  0.20654931437723745,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "city street": 0.99790156024306,
+                "gas stations": 0.99790156024306,
+                "highway": 0.99790156024306,
+                "parking lot": 0.99790156024306,
+                "residential": 0.99790156024306,
+                "tunnel": 0.99790156024306
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 1638,
+                  "correct": 1538,
+                  "interval": [
+                    0.9262964482522587,
+                    0.9495493846534897
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 293,
+                  "correct": 278,
+                  "interval": [
+                    0.9172616352003818,
+                    0.9687332020600835
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 2,
+                  "correct": 2,
+                  "interval": [
+                    0.3423802275066532,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 11,
+                  "correct": 10,
+                  "interval": [
+                    0.6226415635484045,
+                    0.9837678271141154
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1944,
+                "correct": 1828,
+                "interval": [
+                  0.9289056064841149,
+                  0.9500160286660669
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "city street": 0.8422848626479382,
+                "gas stations": 0.9908683924842776,
+                "highway": 0.9708225019088904,
+                "parking lot": 0.9926847783467369,
+                "residential": 0.9913482695892403,
+                "tunnel": 0.9955263878553875
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 1479,
+                  "correct": 1395,
+                  "interval": [
+                    0.9302204979426524,
+                    0.9538928994819381
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 149,
+                  "correct": 142,
+                  "interval": [
+                    0.9062089220562798,
+                    0.9770592765178726
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1628,
+                "correct": 1537,
+                "interval": [
+                  0.9318629961852446,
+                  0.9542524975619243
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "city street": 0.8532768645005766,
+                "gas stations": null,
+                "highway": 0.9813531721610752,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 1,
+                  "correct": 1,
+                  "interval": [
+                    0.20654931437723745,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 1,
+                "correct": 1,
+                "interval": [
+                  0.20654931437723745,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "city street": 0.99790156024306,
+                "gas stations": 0.99790156024306,
+                "highway": 0.99790156024306,
+                "parking lot": 0.99790156024306,
+                "residential": 0.99790156024306,
+                "tunnel": 0.99790156024306
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 1,
+                  "correct": 1,
+                  "interval": [
+                    0.20654931437723745,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 2,
+                  "correct": 2,
+                  "interval": [
+                    0.3423802275066532,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 8,
+                  "correct": 8,
+                  "interval": [
+                    0.6755924351161198,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 11,
+                "correct": 11,
+                "interval": [
+                  0.7411670330319684,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "city street": 0.9814509324924984,
+                "gas stations": 0.9908683924842776,
+                "highway": 0.9983146493049698,
+                "parking lot": 0.9926847783467369,
+                "residential": 0.9913482695892403,
+                "tunnel": 0.9961845141995054
+              }
+            },
+            {
+              "by_class": {
+                "city street": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5919
+                },
+                "gas stations": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 61
+                },
+                "highway": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 2078
+                },
+                "parking lot": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 196
+                },
+                "residential": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 1555
+                },
+                "tunnel": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 138
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9947
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "city street": null,
+                "gas stations": null,
+                "highway": null,
+                "parking lot": null,
+                "residential": null,
+                "tunnel": null
+              }
+            }
+          ]
+        }
+      },
+      "zero_shot": {
+        "accuracy": 0.7311752287121746,
+        "accuracy_interval": [
+          0.7223258268824772,
+          0.740125163365839
+        ],
+        "balanced_accuracy": 0.793958642268871,
+        "classes": [
+          "city street",
+          "highway",
+          "residential",
+          "parking lot",
+          "tunnel",
+          "gas stations"
+        ],
+        "confusion": [
+          [
+            4882,
+            423,
+            626,
+            111,
+            31,
+            39
+          ],
+          [
+            496,
+            1635,
+            247,
+            34,
+            79,
+            8
+          ],
+          [
+            537,
+            18,
+            682,
+            7,
+            4,
+            5
+          ],
+          [
+            3,
+            1,
+            0,
+            43,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "f1": {
+          "city street": 0.8115701105477515,
+          "gas stations": 0.2058823529411765,
+          "highway": 0.7144417740878304,
+          "parking lot": 0.3510204081632653,
+          "residential": 0.48575498575498577,
+          "tunnel": 0.29090909090909095
+        },
+        "macro_f1": 0.4765964537340168,
+        "macro_f1_interval": [
+          0.44693216956839027,
+          0.5050311914703183
+        ],
+        "majority_accuracy": 0.6144566200864582,
+        "majority_class": "city street",
+        "n_images": 10000,
+        "n_undefined": 53
+      }
+    },
+    "timeofday": {
+      "calibration": {
+        "fitted": {
+          "accuracy": 0.9151028600100352,
+          "brier": 0.12807960522524128,
+          "ece": 0.011615901852683299,
+          "ece_change": [
+            -0.004065114607332233,
+            -0.008527481018983697,
+            -0.001843879540752039
+          ],
+          "ece_equal_mass": 0.013353703403361955,
+          "ece_interval": [
+            0.008920644853315434,
+            0.017289319973269834
+          ],
+          "mean_confidence": 0.9121436450914444,
+          "nll": 0.24926729207219264,
+          "scales": [
+            107.45117007597503
+          ]
+        },
+        "n": 9965,
+        "native": {
+          "accuracy": 0.9151028600100352,
+          "brier": 0.1284194503245328,
+          "ece": 0.01568101646001553,
+          "ece_change": null,
+          "ece_equal_mass": 0.018023294775517673,
+          "ece_interval": [
+            0.01427462414333085,
+            0.02240062901332653
+          ],
+          "mean_confidence": 0.9024807377920121,
+          "nll": 0.2502369822196895,
+          "scales": [
+            100.0
+          ]
+        }
+      },
+      "score_entries_differing": 0,
+      "scored_differently": 0,
+      "triage": {
+        "accept_all": {
+          "accepted": 9965,
+          "correct": 9119,
+          "interval": [
+            0.909469053424919,
+            0.920416749672073
+          ],
+          "n": 9965
+        },
+        "chosen_on": {
+          "dev": [
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 997,
+                  "correct": 493,
+                  "interval": [
+                    0.46352978080196366,
+                    0.5254794674630298
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9965,
+                "correct": 9119,
+                "interval": [
+                  0.909469053424919,
+                  0.920416749672073
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.3937648173572592,
+                "daytime": 0.3937648173572592,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 997,
+                  "correct": 493,
+                  "interval": [
+                    0.46352978080196366,
+                    0.5254794674630298
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9965,
+                "correct": 9119,
+                "interval": [
+                  0.909469053424919,
+                  0.920416749672073
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.3937648173572592,
+                "daytime": 0.3937648173572592,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 80,
+                  "correct": 72,
+                  "interval": [
+                    0.8148931119389593,
+                    0.9484523844326194
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9048,
+                "correct": 8698,
+                "interval": [
+                  0.9571442585504791,
+                  0.9650990261974187
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.936530135736569,
+                "daytime": 0.41383185671404815,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8968,
+                "correct": 8626,
+                "interval": [
+                  0.9576986708073176,
+                  0.9656346312825848
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": 0.41383185671404815,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 542,
+                  "correct": 332,
+                  "interval": [
+                    0.5708773660088253,
+                    0.6526307571439753
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4542,
+                  "correct": 4354,
+                  "interval": [
+                    0.9524175295876286,
+                    0.9640244620080848
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3846,
+                  "correct": 3798,
+                  "interval": [
+                    0.9834926273104295,
+                    0.9905734582963067
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8930,
+                "correct": 8484,
+                "interval": [
+                  0.9453413782104441,
+                  0.9543835650908277
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.7322649133373821,
+                "daytime": 0.7322649133373821,
+                "night": 0.7322649133373821
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 496,
+                  "correct": 314,
+                  "interval": [
+                    0.5897771513855261,
+                    0.6743065849084489
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4478,
+                  "correct": 4301,
+                  "interval": [
+                    0.9543607465451338,
+                    0.9657967462826351
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3833,
+                  "correct": 3786,
+                  "interval": [
+                    0.9837334033531157,
+                    0.9907660749623716
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8807,
+                "correct": 8401,
+                "interval": [
+                  0.9493192929989798,
+                  0.9580855260942136
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.7553645169020365,
+                "daytime": 0.7553645169020365,
+                "night": 0.7553645169020365
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 24,
+                  "correct": 23,
+                  "interval": [
+                    0.7975819352134407,
+                    0.9926065438344941
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4945,
+                  "correct": 4698,
+                  "interval": [
+                    0.9436219160845193,
+                    0.9557805070960911
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8902,
+                "correct": 8583,
+                "interval": [
+                  0.9600995041052566,
+                  0.9678307805524621
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.9724363150931934,
+                "daytime": 0.5511617542641966,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4794,
+                  "correct": 4580,
+                  "interval": [
+                    0.9491414985755968,
+                    0.9608510548409472
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8727,
+                "correct": 8442,
+                "interval": [
+                  0.9634032301430223,
+                  0.9708709791039057
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": 0.6334965394420765,
+                "night": 0.3937648173572592
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 85,
+                  "correct": 85,
+                  "interval": [
+                    0.9567605161859484,
+                    0.9999999999999999
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 23,
+                  "correct": 22,
+                  "interval": [
+                    0.7900884492974114,
+                    0.9922833338565469
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 108,
+                "correct": 107,
+                "interval": [
+                  0.9494065448063366,
+                  0.9983636391461163
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": 0.9971082956572771,
+                "daytime": 0.9971082956572771,
+                "night": 0.9971082956572771
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": null,
+                "night": null
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 15,
+                  "correct": 15,
+                  "interval": [
+                    0.7961166989641514,
+                    0.9999999999999999
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 123,
+                  "correct": 122,
+                  "interval": [
+                    0.9553833739906696,
+                    0.9985633964501233
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3750,
+                  "correct": 3713,
+                  "interval": [
+                    0.9864303673808539,
+                    0.9928331524894956
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 3888,
+                "correct": 3850,
+                "interval": [
+                  0.9866140412887459,
+                  0.9928708735862586
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": 0.9773324768625666,
+                "daytime": 0.9966349008180022,
+                "night": 0.8591296912084269
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": null,
+                "night": null
+              }
+            }
+          ],
+          "probe_train": [
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 997,
+                  "correct": 493,
+                  "interval": [
+                    0.46352978080196366,
+                    0.5254794674630298
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9965,
+                "correct": 9119,
+                "interval": [
+                  0.909469053424919,
+                  0.920416749672073
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.3517316664370114,
+                "daytime": 0.3517316664370114,
+                "night": 0.3517316664370114
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 997,
+                  "correct": 493,
+                  "interval": [
+                    0.46352978080196366,
+                    0.5254794674630298
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9965,
+                "correct": 9119,
+                "interval": [
+                  0.909469053424919,
+                  0.920416749672073
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.3517316664370114,
+                "daytime": 0.3517316664370114,
+                "night": 0.3517316664370114
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 34,
+                  "correct": 32,
+                  "interval": [
+                    0.8090639309571901,
+                    0.9837173447898773
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9002,
+                "correct": 8658,
+                "interval": [
+                  0.9576249465759378,
+                  0.9655536412346354
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.9632953084187384,
+                "daytime": 0.3666162847890614,
+                "night": 0.39212045109245636
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 20,
+                  "correct": 19,
+                  "interval": [
+                    0.763868806553258,
+                    0.9911185511992047
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5035,
+                  "correct": 4764,
+                  "interval": [
+                    0.9395963902974294,
+                    0.9520768319538528
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8988,
+                "correct": 8645,
+                "interval": [
+                  0.9576758341948105,
+                  0.9656055690661441
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "dawn/dusk": 0.9741239112295165,
+                "daytime": 0.3666162847890614,
+                "night": 0.39212045109245636
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 629,
+                  "correct": 376,
+                  "interval": [
+                    0.5589725388396881,
+                    0.6353889371439044
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4647,
+                  "correct": 4450,
+                  "interval": [
+                    0.9514261763741778,
+                    0.9630320002067168
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3862,
+                  "correct": 3812,
+                  "interval": [
+                    0.9829731550425586,
+                    0.9901655626397822
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9138,
+                "correct": 8638,
+                "interval": [
+                  0.940430573720851,
+                  0.9497620681727451
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.6925988272998929,
+                "daytime": 0.6925988272998929,
+                "night": 0.6925988272998929
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 600,
+                  "correct": 362,
+                  "interval": [
+                    0.5636512401815564,
+                    0.6417006749422788
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4622,
+                  "correct": 4425,
+                  "interval": [
+                    0.9511643579404568,
+                    0.962831514515985
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3858,
+                  "correct": 3808,
+                  "interval": [
+                    0.9829555430681016,
+                    0.9901553523614572
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 9080,
+                "correct": 8595,
+                "interval": [
+                  0.9417691548759004,
+                  0.9510249385442282
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.7054026575612253,
+                "daytime": 0.7054026575612253,
+                "night": 0.7054026575612253
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 14,
+                  "correct": 14,
+                  "interval": [
+                    0.7846891972623643,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 5009,
+                  "correct": 4744,
+                  "interval": [
+                    0.940546588515451,
+                    0.9529586293921818
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8956,
+                "correct": 8620,
+                "interval": [
+                  0.9583453132872445,
+                  0.9662246177849901
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": 0.9788079901364357,
+                "daytime": 0.5085156652337232,
+                "night": 0.39212045109245636
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 4953,
+                  "correct": 4705,
+                  "interval": [
+                    0.9434993274613817,
+                    0.9556619705197698
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3933,
+                  "correct": 3862,
+                  "interval": [
+                    0.9772918813798078,
+                    0.9856628221950773
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 8886,
+                "correct": 8567,
+                "interval": [
+                  0.9600278200870809,
+                  0.9677727529834497
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": 0.5452671232426833,
+                "night": 0.39212045109245636
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 2,
+                  "correct": 2,
+                  "interval": [
+                    0.3423802275066532,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 811,
+                  "correct": 794,
+                  "interval": [
+                    0.9666877806628932,
+                    0.9868719475381468
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 441,
+                  "correct": 437,
+                  "interval": [
+                    0.9769132498792235,
+                    0.9964672465068674
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 1254,
+                "correct": 1233,
+                "interval": [
+                  0.9745344289446608,
+                  0.9890210267137388
+                ],
+                "n": 9965
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": 0.9895363464465585,
+                "daytime": 0.9895363464465585,
+                "night": 0.9895363464465585
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 9965
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": null,
+                "night": null
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 8,
+                  "correct": 8,
+                  "interval": [
+                    0.6755924351161198,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 113,
+                  "correct": 112,
+                  "interval": [
+                    0.9515691320824156,
+                    0.9984361239315607
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3799,
+                  "correct": 3759,
+                  "interval": [
+                    0.9856949337670937,
+                    0.99225801017533
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 3920,
+                "correct": 3879,
+                "interval": [
+                  0.9858425189973873,
+                  0.9922805882378133
+                ],
+                "n": 9965
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": 0.9844709901682147,
+                "daytime": 0.9967858479332785,
+                "night": 0.8063192789842267
+              }
+            },
+            {
+              "by_class": {
+                "dawn/dusk": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 997
+                },
+                "daytime": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 5035
+                },
+                "night": {
+                  "accepted": 3705,
+                  "correct": 3668,
+                  "interval": [
+                    0.9862659158189316,
+                    0.9927460048347364
+                  ],
+                  "n": 3933
+                }
+              },
+              "outcome": {
+                "accepted": 3705,
+                "correct": 3668,
+                "interval": [
+                  0.9862659158189316,
+                  0.9927460048347364
+                ],
+                "n": 9965
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "dawn/dusk": null,
+                "daytime": null,
+                "night": 0.8794363834288
+              }
+            }
+          ]
+        }
+      },
+      "zero_shot": {
+        "accuracy": 0.9151028600100352,
+        "accuracy_interval": [
+          0.9097842448569995,
+          0.9204214751630707
+        ],
+        "balanced_accuracy": 0.8408904447839326,
+        "classes": [
+          "daytime",
+          "night",
+          "dawn/dusk"
+        ],
+        "confusion": [
+          [
+            4764,
+            39,
+            455
+          ],
+          [
+            18,
+            3862,
+            49
+          ],
+          [
+            253,
+            32,
+            493
+          ]
+        ],
+        "f1": {
+          "dawn/dusk": 0.5554929577464789,
+          "daytime": 0.9256776450014572,
+          "night": 0.9824472144492495
+        },
+        "macro_f1": 0.8212059390657286,
+        "macro_f1_interval": [
+          0.8115216708516281,
+          0.8320104795508092
+        ],
+        "majority_accuracy": 0.527646763672855,
+        "majority_class": "daytime",
+        "n_images": 10000,
+        "n_undefined": 35
+      }
+    },
+    "weather": {
+      "calibration": {
+        "fitted": {
+          "accuracy": 0.7103924007689698,
+          "brier": 0.42992044639143695,
+          "ece": 0.03250218195799577,
+          "ece_change": [
+            -0.006647020574982024,
+            -0.0207832393471849,
+            0.007362033512908061
+          ],
+          "ece_equal_mass": 0.035249821213132124,
+          "ece_interval": [
+            0.02562082428654126,
+            0.04238290284767321
+          ],
+          "mean_confidence": 0.6878826450168537,
+          "nll": 0.8714525472620016,
+          "scales": [
+            83.56227323319987
+          ]
+        },
+        "n": 8843,
+        "native": {
+          "accuracy": 0.7103924007689698,
+          "brier": 0.4274590317629037,
+          "ece": 0.039149202532977795,
+          "ece_change": null,
+          "ece_equal_mass": 0.03978080384967743,
+          "ece_interval": [
+            0.03260585099105497,
+            0.04868798422816466
+          ],
+          "mean_confidence": 0.7417741229548392,
+          "nll": 0.8852168207195908,
+          "scales": [
+            100.0
+          ]
+        }
+      },
+      "score_entries_differing": 0,
+      "scored_differently": 0,
+      "triage": {
+        "accept_all": {
+          "accepted": 8843,
+          "correct": 6282,
+          "interval": [
+            0.7008489428965664,
+            0.7197531462580885
+          ],
+          "n": 8843
+        },
+        "chosen_on": {
+          "dev": [
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 396,
+                  "correct": 356,
+                  "interval": [
+                    0.8653720824929515,
+                    0.9249411604909578
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 12,
+                  "correct": 4,
+                  "interval": [
+                    0.1381200910912132,
+                    0.6093779111272004
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 111,
+                  "correct": 102,
+                  "interval": [
+                    0.8530540770306423,
+                    0.9567579974154345
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 96,
+                  "correct": 92,
+                  "interval": [
+                    0.8977180853334191,
+                    0.9836792924637118
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 615,
+                "correct": 554,
+                "interval": [
+                  0.8746432393562374,
+                  0.9220066828055612
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "clear": 0.9082027209192445,
+                "foggy": 0.9082027209192445,
+                "overcast": 0.9082027209192445,
+                "partly cloudy": 0.9082027209192445,
+                "rainy": 0.9082027209192445,
+                "snowy": 0.9082027209192445
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 50,
+                  "correct": 45,
+                  "interval": [
+                    0.7863976856252035,
+                    0.9565242350681096
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 154,
+                  "correct": 139,
+                  "interval": [
+                    0.8455166559675592,
+                    0.940081759850825
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 270,
+                  "correct": 243,
+                  "interval": [
+                    0.8584164433450345,
+                    0.9303611249976482
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 477,
+                "correct": 430,
+                "interval": [
+                  0.8714291460320666,
+                  0.9250911892554542
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "clear": 0.9493718620908834,
+                "foggy": null,
+                "overcast": 0.8748862429944879,
+                "partly cloudy": null,
+                "rainy": 0.8647348734733756,
+                "snowy": 0.6017305056075354
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 128,
+                  "correct": 121,
+                  "interval": [
+                    0.8914150997002529,
+                    0.9732597986186536
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 128,
+                "correct": 121,
+                "interval": [
+                  0.8914150997002529,
+                  0.9732597986186536
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": 0.8662786343320973
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 41,
+                  "correct": 39,
+                  "interval": [
+                    0.8386102112962915,
+                    0.9865190546348309
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 108,
+                  "correct": 103,
+                  "interval": [
+                    0.8961751741634375,
+                    0.9800651845850571
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 161,
+                "correct": 154,
+                "interval": [
+                  0.9129839454170278,
+                  0.97878200382696
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "clear": 0.9682153572238669,
+                "foggy": null,
+                "overcast": 0.8748862429944879,
+                "partly cloudy": null,
+                "rainy": 0.9588468644333787,
+                "snowy": 0.8927624229050002
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 9,
+                  "correct": 9,
+                  "interval": [
+                    0.7008549515804562,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 11,
+                  "correct": 11,
+                  "interval": [
+                    0.7411670330319684,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 23,
+                "correct": 23,
+                "interval": [
+                  0.8568833815495731,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "clear": 0.9682153572238669,
+                "foggy": null,
+                "overcast": 0.8748862429944879,
+                "partly cloudy": null,
+                "rainy": 0.9735770168953334,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            }
+          ],
+          "probe_train": [
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 543,
+                  "correct": 482,
+                  "interval": [
+                    0.858331086733625,
+                    0.9115447030572935
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 1,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    0.7934506856227626
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 13,
+                  "correct": 4,
+                  "interval": [
+                    0.12680703655710515,
+                    0.5763065681945096
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 123,
+                  "correct": 113,
+                  "interval": [
+                    0.8567962057556093,
+                    0.955241127760107
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 104,
+                  "correct": 100,
+                  "interval": [
+                    0.9052524862309445,
+                    0.9849431866560231
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 784,
+                "correct": 699,
+                "interval": [
+                  0.8678784689677864,
+                  0.9114661480559046
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.9,
+              "thresholds": {
+                "clear": 0.8970490735644533,
+                "foggy": 0.8970490735644533,
+                "overcast": 0.8970490735644533,
+                "partly cloudy": 0.8970490735644533,
+                "rainy": 0.8970490735644533,
+                "snowy": 0.8970490735644533
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 205,
+                  "correct": 181,
+                  "interval": [
+                    0.8317135448728646,
+                    0.9200528950216017
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 10,
+                  "correct": 3,
+                  "interval": [
+                    0.10779126740630102,
+                    0.6032218525388546
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 90,
+                  "correct": 84,
+                  "interval": [
+                    0.8620990522567448,
+                    0.9690900722541721
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 76,
+                  "correct": 72,
+                  "interval": [
+                    0.8723432742411035,
+                    0.9793445707006156
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 381,
+                "correct": 340,
+                "interval": [
+                  0.8572639903584929,
+                  0.919679327849098
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "clear": 0.925149142987263,
+                "foggy": 0.925149142987263,
+                "overcast": 0.925149142987263,
+                "partly cloudy": 0.925149142987263,
+                "rainy": 0.925149142987263,
+                "snowy": 0.925149142987263
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 550,
+                  "correct": 489,
+                  "interval": [
+                    0.8601008593542538,
+                    0.9126834694162016
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 150,
+                  "correct": 135,
+                  "interval": [
+                    0.8415651883318529,
+                    0.9384586161736859
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 227,
+                  "correct": 205,
+                  "interval": [
+                    0.8576269644179834,
+                    0.9351249135804357
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 927,
+                "correct": 829,
+                "interval": [
+                  0.8728361310980872,
+                  0.9124748292948048
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.9,
+              "thresholds": {
+                "clear": 0.8967001152602374,
+                "foggy": 0.9768639374939185,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": 0.8721962452349381,
+                "snowy": 0.6846303139450097
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 112,
+                  "correct": 102,
+                  "interval": [
+                    0.8434104235612726,
+                    0.950778469919452
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 184,
+                  "correct": 167,
+                  "interval": [
+                    0.8570310893122135,
+                    0.9415146680606781
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 296,
+                "correct": 269,
+                "interval": [
+                  0.8705396426082707,
+                  0.9365535490797959
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.9,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": 0.9068123498265048,
+                "snowy": 0.762597165478218
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 5,
+                  "correct": 5,
+                  "interval": [
+                    0.5655175352168254,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 44,
+                  "correct": 41,
+                  "interval": [
+                    0.8177495562977846,
+                    0.9765406040926183
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 50,
+                  "correct": 46,
+                  "interval": [
+                    0.8116175308165717,
+                    0.968450485911407
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 99,
+                "correct": 92,
+                "interval": [
+                  0.8611851492148981,
+                  0.9653297697167653
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.95,
+              "thresholds": {
+                "clear": 0.9705845961946149,
+                "foggy": 0.9768639374939185,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": 0.9553354399556051,
+                "snowy": 0.9466928091186031
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 23,
+                  "correct": 21,
+                  "interval": [
+                    0.7320401892425634,
+                    0.9758199955157796
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 23,
+                "correct": 21,
+                "interval": [
+                  0.7320401892425634,
+                  0.9758199955157796
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.95,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": 0.9661429477207638,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "single_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 3,
+                  "correct": 3,
+                  "interval": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 18,
+                  "correct": 17,
+                  "interval": [
+                    0.7424269921812742,
+                    0.9901248090216969
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 21,
+                "correct": 20,
+                "interval": [
+                  0.7733063992587743,
+                  0.9915440121901735
+                ],
+                "n": 8843
+              },
+              "rule": "per_class",
+              "target": 0.99,
+              "thresholds": {
+                "clear": 0.978158934737822,
+                "foggy": 0.9768639374939185,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": 0.9705714368503571,
+                "snowy": null
+              }
+            },
+            {
+              "by_class": {
+                "clear": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 6565
+                },
+                "foggy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 26
+                },
+                "overcast": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 790
+                },
+                "partly cloudy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 469
+                },
+                "rainy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 610
+                },
+                "snowy": {
+                  "accepted": 0,
+                  "correct": 0,
+                  "interval": [
+                    0.0,
+                    1.0
+                  ],
+                  "n": 383
+                }
+              },
+              "outcome": {
+                "accepted": 0,
+                "correct": 0,
+                "interval": [
+                  0.0,
+                  1.0
+                ],
+                "n": 8843
+              },
+              "rule": "per_class_guarded",
+              "target": 0.99,
+              "thresholds": {
+                "clear": null,
+                "foggy": null,
+                "overcast": null,
+                "partly cloudy": null,
+                "rainy": null,
+                "snowy": null
+              }
+            }
+          ]
+        }
+      },
+      "zero_shot": {
+        "accuracy": 0.7103924007689698,
+        "accuracy_interval": [
+          0.7013456971615968,
+          0.7194419314712202
+        ],
+        "balanced_accuracy": 0.432563615377604,
+        "classes": [
+          "clear",
+          "overcast",
+          "partly cloudy",
+          "rainy",
+          "snowy",
+          "foggy"
+        ],
+        "confusion": [
+          [
+            4969,
+            92,
+            62,
+            185,
+            25,
+            13
+          ],
+          [
+            532,
+            450,
+            241,
+            10,
+            3,
+            3
+          ],
+          [
+            571,
+            26,
+            140,
+            1,
+            0,
+            0
+          ],
+          [
+            113,
+            187,
+            8,
+            395,
+            29,
+            6
+          ],
+          [
+            372,
+            33,
+            18,
+            18,
+            326,
+            2
+          ],
+          [
+            8,
+            2,
+            0,
+            1,
+            0,
+            2
+          ]
+        ],
+        "f1": {
+          "clear": 0.8343547980858029,
+          "foggy": 0.10256410256410257,
+          "overcast": 0.44356826022671264,
+          "partly cloudy": 0.23198011599005797,
+          "rainy": 0.586053412462908,
+          "snowy": 0.5659722222222222
+        },
+        "macro_f1": 0.46074881859196776,
+        "macro_f1_interval": [
+          0.438143674228905,
+          0.4868508381898422
+        ],
+        "majority_accuracy": 0.6045459685627049,
+        "majority_class": "clear",
+        "n_images": 10000,
+        "n_undefined": 1157
+      }
+    }
+  },
+  "native_scale": 100.0,
+  "probes": {
+    "scene": {
+      "1000": {
+        "accuracy_mean": 0.723233,
+        "labels_used": 3534,
+        "macro_f1_max": 0.653645,
+        "macro_f1_mean": 0.636171,
+        "macro_f1_min": 0.618455,
+        "runs": 5
+      },
+      "200": {
+        "accuracy_mean": 0.706062,
+        "labels_used": 956,
+        "macro_f1_max": 0.569133,
+        "macro_f1_mean": 0.56382,
+        "macro_f1_min": 0.554455,
+        "runs": 5
+      },
+      "50": {
+        "accuracy_mean": 0.653624,
+        "labels_used": 277,
+        "macro_f1_max": 0.504065,
+        "macro_f1_mean": 0.46226,
+        "macro_f1_min": 0.407973,
+        "runs": 5
+      },
+      "all": {
+        "accuracy_mean": 0.794209,
+        "labels_used": 69633,
+        "macro_f1_max": 0.74118,
+        "macro_f1_mean": 0.74118,
+        "macro_f1_min": 0.74118,
+        "runs": 1
+      }
+    },
+    "timeofday": {
+      "1000": {
+        "accuracy_mean": 0.893768,
+        "labels_used": 3000,
+        "macro_f1_max": 0.815959,
+        "macro_f1_mean": 0.810355,
+        "macro_f1_min": 0.80437,
+        "runs": 5
+      },
+      "200": {
+        "accuracy_mean": 0.883492,
+        "labels_used": 600,
+        "macro_f1_max": 0.799557,
+        "macro_f1_mean": 0.796033,
+        "macro_f1_min": 0.791531,
+        "runs": 5
+      },
+      "50": {
+        "accuracy_mean": 0.833317,
+        "labels_used": 150,
+        "macro_f1_max": 0.772381,
+        "macro_f1_mean": 0.743105,
+        "macro_f1_min": 0.715723,
+        "runs": 5
+      },
+      "all": {
+        "accuracy_mean": 0.936678,
+        "labels_used": 69860,
+        "macro_f1_max": 0.832844,
+        "macro_f1_mean": 0.832844,
+        "macro_f1_min": 0.832844,
+        "runs": 1
+      }
+    },
+    "weather": {
+      "1000": {
+        "accuracy_mean": 0.713152,
+        "labels_used": 5130,
+        "macro_f1_max": 0.571891,
+        "macro_f1_mean": 0.565599,
+        "macro_f1_min": 0.555595,
+        "runs": 5
+      },
+      "200": {
+        "accuracy_mean": 0.640755,
+        "labels_used": 1130,
+        "macro_f1_max": 0.529979,
+        "macro_f1_mean": 0.524425,
+        "macro_f1_min": 0.518316,
+        "runs": 5
+      },
+      "50": {
+        "accuracy_mean": 0.552301,
+        "labels_used": 300,
+        "macro_f1_max": 0.471088,
+        "macro_f1_mean": 0.464109,
+        "macro_f1_min": 0.447393,
+        "runs": 5
+      },
+      "all": {
+        "accuracy_mean": 0.819858,
+        "labels_used": 61865,
+        "macro_f1_max": 0.620354,
+        "macro_f1_mean": 0.620354,
+        "macro_f1_min": 0.620354,
+        "runs": 1
+      }
+    }
+  },
+  "prompts": "v5",
+  "rehearsal": {
+    "probe_values_compared": 2183,
+    "tables_compared": 3,
+    "values_compared": 833
+  },
+  "retrieval": {
+    "encoder": "open_clip:ViT-L-14-quickgelu/openai@longest",
+    "queries": "q1",
+    "queries_sha256": "76f19e7a943f25145bca1ad9262f00579e32582627782b14fce6cb2e825028db",
+    "roles": {
+      "dev": {
+        "queries": {
+          "fog": {
+            "at": [
+              {
+                "ceiling": null,
+                "hits": 1.0,
+                "k": 10,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 2.0,
+                "k": 50,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 2.0,
+                "k": 100,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              }
+            ],
+            "n": 8843,
+            "n_relevant": 13,
+            "n_unknown": 1157,
+            "prevalence": null,
+            "subsets": null
+          },
+          "gas_station": {
+            "at": [
+              {
+                "ceiling": null,
+                "hits": 3.0,
+                "k": 10,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 7.0,
+                "k": 50,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 7.0,
+                "k": 100,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              }
+            ],
+            "n": 9947,
+            "n_relevant": 7,
+            "n_unknown": 53,
+            "prevalence": null,
+            "subsets": null
+          },
+          "highway_night_truck": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 5.0,
+                "k": 10,
+                "lift": 38.14885496183206,
+                "lift_interval": [
+                  13.86585609823401,
+                  66.00666517230626
+                ],
+                "precision": 0.5,
+                "precision_interval": [
+                  0.2,
+                  0.8
+                ],
+                "recall": 0.03816793893129771
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 13.0,
+                "k": 50,
+                "lift": 19.837404580152672,
+                "lift_interval": [
+                  11.103852249488755,
+                  30.060150375939852
+                ],
+                "precision": 0.26,
+                "precision_interval": [
+                  0.14,
+                  0.4
+                ],
+                "recall": 0.09923664122137404
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 22.0,
+                "k": 100,
+                "lift": 16.785496183206106,
+                "lift_interval": [
+                  11.91659673502429,
+                  23.762632846434073
+                ],
+                "precision": 0.22,
+                "precision_interval": [
+                  0.15,
+                  0.32
+                ],
+                "recall": 0.16793893129770993
+              }
+            ],
+            "n": 9995,
+            "n_relevant": 131,
+            "n_unknown": 5,
+            "prevalence": 0.01310655327663832,
+            "subsets": null
+          },
+          "night_pedestrian": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 6.0,
+                "k": 10,
+                "lift": 7.166308243727599,
+                "lift_interval": [
+                  3.511724012901105,
+                  10.913887907003858
+                ],
+                "precision": 0.6,
+                "precision_interval": [
+                  0.3,
+                  0.9
+                ],
+                "recall": 0.007168458781362007
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 26.0,
+                "k": 50,
+                "lift": 6.210800477897252,
+                "lift_interval": [
+                  4.655188219495115,
+                  7.948172602824386
+                ],
+                "precision": 0.52,
+                "precision_interval": [
+                  0.38,
+                  0.6604999999999995
+                ],
+                "recall": 0.03106332138590203
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 51.0,
+                "k": 100,
+                "lift": 6.091362007168459,
+                "lift_interval": [
+                  5.03402027949244,
+                  7.432045585860243
+                ],
+                "precision": 0.51,
+                "precision_interval": [
+                  0.42,
+                  0.62
+                ],
+                "recall": 0.06093189964157706
+              }
+            ],
+            "n": 9997,
+            "n_relevant": 837,
+            "n_unknown": 3,
+            "prevalence": 0.08372511753526057,
+            "subsets": null
+          },
+          "night_rider": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 6.0,
+                "k": 10,
+                "lift": 55.55555555555555,
+                "lift_interval": [
+                  10.40625000000001,
+                  76.19047619047619
+                ],
+                "precision": 0.6,
+                "precision_interval": [
+                  0.1,
+                  0.8
+                ],
+                "recall": 0.05555555555555555
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 8.0,
+                "k": 50,
+                "lift": 14.814814814814815,
+                "lift_interval": [
+                  5.99851485148515,
+                  25.495143011332967
+                ],
+                "precision": 0.16,
+                "precision_interval": [
+                  0.06,
+                  0.28
+                ],
+                "recall": 0.07407407407407407
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 12.0,
+                "k": 100,
+                "lift": 11.11111111111111,
+                "lift_interval": [
+                  5.454545454545455,
+                  17.272727272727273
+                ],
+                "precision": 0.12,
+                "precision_interval": [
+                  0.06,
+                  0.19
+                ],
+                "recall": 0.1111111111111111
+              }
+            ],
+            "n": 10000,
+            "n_relevant": 108,
+            "n_unknown": 0,
+            "prevalence": 0.0108,
+            "subsets": null
+          },
+          "rain_pedestrian": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 7.0,
+                "k": 10,
+                "lift": 29.105752212389376,
+                "lift_interval": [
+                  16.063247863247863,
+                  40.27429751686082
+                ],
+                "precision": 0.7,
+                "precision_interval": [
+                  0.4,
+                  1.0
+                ],
+                "recall": 0.030973451327433628
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 23.0,
+                "k": 50,
+                "lift": 19.126637168141592,
+                "lift_interval": [
+                  14.03672146528767,
+                  25.372534932432433
+                ],
+                "precision": 0.46,
+                "precision_interval": [
+                  0.34,
+                  0.62
+                ],
+                "recall": 0.10176991150442478
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 42.0,
+                "k": 100,
+                "lift": 17.463451327433628,
+                "lift_interval": [
+                  13.364622222222222,
+                  21.069703637735216
+                ],
+                "precision": 0.42,
+                "precision_interval": [
+                  0.31,
+                  0.51
+                ],
+                "recall": 0.18584070796460178
+              }
+            ],
+            "n": 9397,
+            "n_relevant": 226,
+            "n_unknown": 603,
+            "prevalence": 0.02405022879642439,
+            "subsets": null
+          },
+          "rain_rider": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 1.0,
+                "k": 10,
+                "lift": 26.762162162162163,
+                "lift_interval": [
+                  0.0,
+                  73.34814814814816
+                ],
+                "precision": 0.1,
+                "precision_interval": [
+                  0.0,
+                  0.3
+                ],
+                "recall": 0.02702702702702703
+              },
+              {
+                "ceiling": 0.74,
+                "hits": 3.0,
+                "k": 50,
+                "lift": 16.057297297297296,
+                "lift_interval": [
+                  0.0,
+                  36.00727272727273
+                ],
+                "precision": 0.06,
+                "precision_interval": [
+                  0.0,
+                  0.14
+                ],
+                "recall": 0.08108108108108109
+              },
+              {
+                "ceiling": 0.37,
+                "hits": 3.0,
+                "k": 100,
+                "lift": 8.028648648648648,
+                "lift_interval": [
+                  0.0,
+                  19.25388888888889
+                ],
+                "precision": 0.03,
+                "precision_interval": [
+                  0.0,
+                  0.07
+                ],
+                "recall": 0.08108108108108109
+              }
+            ],
+            "n": 9902,
+            "n_relevant": 37,
+            "n_unknown": 98,
+            "prevalence": 0.0037366188648757827,
+            "subsets": null
+          },
+          "snow_pedestrian": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 8.0,
+                "k": 10,
+                "lift": 25.226845637583892,
+                "lift_interval": [
+                  14.632567936736164,
+                  32.74502235569308
+                ],
+                "precision": 0.8,
+                "precision_interval": [
+                  0.5,
+                  1.0
+                ],
+                "recall": 0.026845637583892617
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 28.0,
+                "k": 50,
+                "lift": 17.658791946308725,
+                "lift_interval": [
+                  13.516232876712328,
+                  22.324838898971564
+                ],
+                "precision": 0.56,
+                "precision_interval": [
+                  0.42,
+                  0.7
+                ],
+                "recall": 0.09395973154362416
+              },
+              {
+                "ceiling": 1.0,
+                "hits": 55.0,
+                "k": 100,
+                "lift": 17.343456375838926,
+                "lift_interval": [
+                  14.306133111007862,
+                  20.485109748380204
+                ],
+                "precision": 0.55,
+                "precision_interval": [
+                  0.45,
+                  0.65
+                ],
+                "recall": 0.18456375838926176
+              }
+            ],
+            "n": 9397,
+            "n_relevant": 298,
+            "n_unknown": 603,
+            "prevalence": 0.031712248589975525,
+            "subsets": null
+          },
+          "train": {
+            "at": [
+              {
+                "ceiling": null,
+                "hits": 1.0,
+                "k": 10,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 1.0,
+                "k": 50,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              },
+              {
+                "ceiling": null,
+                "hits": 2.0,
+                "k": 100,
+                "lift": null,
+                "lift_interval": null,
+                "precision": null,
+                "precision_interval": null,
+                "recall": null
+              }
+            ],
+            "n": 10000,
+            "n_relevant": 14,
+            "n_unknown": 0,
+            "prevalence": null,
+            "subsets": null
+          },
+          "tunnel": {
+            "at": [
+              {
+                "ceiling": 1.0,
+                "hits": 8.0,
+                "k": 10,
+                "lift": 294.72592592592594,
+                "lift_interval": [
+                  175.4716943734016,
+                  447.615
+                ],
+                "precision": 0.8,
+                "precision_interval": [
+                  0.5,
+                  1.0
+                ],
+                "recall": 0.2962962962962963
+              },
+              {
+                "ceiling": 0.54,
+                "hits": 21.0,
+                "k": 50,
+                "lift": 154.73111111111112,
+                "lift_interval": [
+                  121.92205465949822,
+                  183.63692307692307
+                ],
+                "precision": 0.42,
+                "precision_interval": [
+                  0.25950000000000045,
+                  0.58
+                ],
+                "recall": 0.7777777777777778
+              },
+              {
+                "ceiling": 0.27,
+                "hits": 24.0,
+                "k": 100,
+                "lift": 88.41777777777777,
+                "lift_interval": [
+                  73.5156138443936,
+                  99.47
+                ],
+                "precision": 0.24,
+                "precision_interval": [
+                  0.15,
+                  0.32
+                ],
+                "recall": 0.8888888888888888
+              }
+            ],
+            "n": 9947,
+            "n_relevant": 27,
+            "n_unknown": 53,
+            "prevalence": 0.0027143862471096813,
+            "subsets": null
+          }
+        },
+        "together": [
+          {
+            "expected_at_random": 1.7341897241425157,
+            "found": 46.0,
+            "k": 10,
+            "ratio": 26.52535611277773,
+            "reviewed": 100
+          },
+          {
+            "expected_at_random": 8.67094862071258,
+            "found": 132.0,
+            "k": 50,
+            "ratio": 15.223247856028955,
+            "reviewed": 500
+          },
+          {
+            "expected_at_random": 17.34189724142516,
+            "found": 220.0,
+            "k": 100,
+            "ratio": 12.68603988002413,
+            "reviewed": 1000
+          }
+        ]
+      }
+    },
+    "settings": {
+      "ks": [
+        10,
+        50,
+        100
+      ],
+      "level": 0.95,
+      "min_relevant": 20,
+      "resamples": 1000,
+      "seed": 0,
+      "subset_draws": 200
+    }
+  },
+  "role": "dev",
+  "scales": {
+    "scene": 73.40362649060594,
+    "timeofday": 107.45117007597503,
+    "weather": 83.56227323319987
+  }
+}

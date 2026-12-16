@@ -1,0 +1,61 @@
+# private working notes (never tracked)
+local/
+
+# datasets and derived artifacts: ignore the contents, but let DVC pointer files
+# (*.dvc and the .gitignore files DVC writes next to them) through
+/data/**
+!/data/**/
+!/data/**/*.dvc
+!/data/**/.gitignore
+/artifacts/**
+!/artifacts/**/
+!/artifacts/**/*.dvc
+!/artifacts/**/.gitignore
+mlruns/
+mlartifacts/
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+*.parquet
+
+# model weights and compiled inference engines
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.plan
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.hypothesis/
+.audit-requirements.txt
+.ruff_cache/
+.ipynb_checkpoints/
+
+# build output
+build/
+dist/
+
+# environment and editor
+.env
+.vscode/
+.DS_Store
+
+# terraform: providers, state (it names real resources), local variable files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+*.tfplan

@@ -1,0 +1,719 @@
+{
+  "cells_changed_before_counting": 27,
+  "changes_to_or_from_one_label": 0,
+  "label_types": {
+    "scene": {
+      "causes": {
+        "boundary": {
+          "both_fit": 1,
+          "dataset_only": 1,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "cue": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "none": {
+          "both_fit": 0,
+          "dataset_only": 2,
+          "model_only": 3,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "quality": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 1,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "unsure": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "blur": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "dark": {
+          "both_fit": 0,
+          "dataset_only": 2,
+          "model_only": 3,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "glare": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "windshield": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "defined": 19902,
+      "drawn": 67,
+      "judged": 8,
+      "outcomes": {
+        "both_fit": {
+          "interval": [
+            0.02241749145005667,
+            0.47088818221285345
+          ],
+          "items": 1,
+          "median_confidence": 0.8571211918495835,
+          "weighted_share": null
+        },
+        "dataset_only": {
+          "interval": [
+            0.13684428582359742,
+            0.6942576053973726
+          ],
+          "items": 3,
+          "median_confidence": 0.7580909400637738,
+          "weighted_share": null
+        },
+        "model_only": {
+          "interval": [
+            0.21521606221387762,
+            0.7847839377861223
+          ],
+          "items": 4,
+          "median_confidence": 0.6809674531183647,
+          "weighted_share": null
+        },
+        "neither_fits": {
+          "interval": [
+            0.0,
+            0.3244075648838801
+          ],
+          "items": 0,
+          "median_confidence": null,
+          "weighted_share": null
+        },
+        "unclear": {
+          "interval": [
+            0.0,
+            0.3244075648838801
+          ],
+          "items": 0,
+          "median_confidence": null,
+          "weighted_share": null
+        }
+      },
+      "pairs": [
+        {
+          "outcomes": {
+            "both_fit": 1,
+            "dataset_only": 2,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "residential",
+          "truth": "city street"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "city street",
+          "truth": "highway"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "highway",
+          "truth": "parking lot"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "residential",
+          "truth": "parking lot"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "city street",
+          "truth": "residential"
+        }
+      ],
+      "without_condition": 3,
+      "wrong": 5573,
+      "wrong_by_class": {
+        "city street": 2649,
+        "highway": 1791,
+        "parking lot": 20,
+        "residential": 1112,
+        "tunnel": 1
+      }
+    },
+    "timeofday": {
+      "causes": {
+        "boundary": {
+          "both_fit": 0,
+          "dataset_only": 1,
+          "model_only": 2,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "cue": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "none": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 2,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 1
+        },
+        "quality": {
+          "both_fit": 0,
+          "dataset_only": 1,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 1
+        },
+        "unsure": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "blur": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "dark": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "glare": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 1,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 1
+        },
+        "windshield": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "defined": 19958,
+      "drawn": 67,
+      "judged": 8,
+      "outcomes": {
+        "both_fit": {
+          "interval": [
+            0.0,
+            0.3244075648838801
+          ],
+          "items": 0,
+          "median_confidence": null,
+          "weighted_share": null
+        },
+        "dataset_only": {
+          "interval": [
+            0.07147921275210906,
+            0.5907245696898311
+          ],
+          "items": 2,
+          "median_confidence": 0.6902820573021045,
+          "weighted_share": null
+        },
+        "model_only": {
+          "interval": [
+            0.21521606221387762,
+            0.7847839377861223
+          ],
+          "items": 4,
+          "median_confidence": 0.9412156849972761,
+          "weighted_share": null
+        },
+        "neither_fits": {
+          "interval": [
+            0.0,
+            0.3244075648838801
+          ],
+          "items": 0,
+          "median_confidence": null,
+          "weighted_share": null
+        },
+        "unclear": {
+          "interval": [
+            0.07147921275210906,
+            0.5907245696898311
+          ],
+          "items": 2,
+          "median_confidence": 0.7083474392253588,
+          "weighted_share": null
+        }
+      },
+      "pairs": [
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 3,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "daytime",
+          "truth": "dawn/dusk"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 2
+          },
+          "predicted": "dawn/dusk",
+          "truth": "daytime"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "dawn/dusk",
+          "truth": "night"
+        }
+      ],
+      "without_condition": 6,
+      "wrong": 1604,
+      "wrong_by_class": {
+        "dawn/dusk": 550,
+        "daytime": 909,
+        "night": 145
+      }
+    },
+    "weather": {
+      "causes": {
+        "boundary": {
+          "both_fit": 1,
+          "dataset_only": 5,
+          "model_only": 7,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "cue": {
+          "both_fit": 1,
+          "dataset_only": 2,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "none": {
+          "both_fit": 0,
+          "dataset_only": 18,
+          "model_only": 8,
+          "neither_fits": 6,
+          "unclear": 1
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 1,
+          "neither_fits": 1,
+          "unclear": 0
+        },
+        "quality": {
+          "both_fit": 0,
+          "dataset_only": 3,
+          "model_only": 3,
+          "neither_fits": 3,
+          "unclear": 7
+        },
+        "unsure": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "conditions": {
+        "blocked": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "blur": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 1,
+          "unclear": 0
+        },
+        "dark": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 3,
+          "neither_fits": 2,
+          "unclear": 7
+        },
+        "glare": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 1,
+          "neither_fits": 0,
+          "unclear": 0
+        },
+        "other": {
+          "both_fit": 0,
+          "dataset_only": 6,
+          "model_only": 2,
+          "neither_fits": 4,
+          "unclear": 1
+        },
+        "windshield": {
+          "both_fit": 0,
+          "dataset_only": 0,
+          "model_only": 0,
+          "neither_fits": 0,
+          "unclear": 0
+        }
+      },
+      "defined": 17660,
+      "drawn": 67,
+      "judged": 67,
+      "outcomes": {
+        "both_fit": {
+          "interval": [
+            0.00822469483889797,
+            0.10246555563352011
+          ],
+          "items": 2,
+          "median_confidence": 0.6496878475807543,
+          "weighted_share": 0.03149544292685446
+        },
+        "dataset_only": {
+          "interval": [
+            0.307423009556723,
+            0.5373006849702071
+          ],
+          "items": 28,
+          "median_confidence": 0.5863958187913294,
+          "weighted_share": 0.4280401286365501
+        },
+        "model_only": {
+          "interval": [
+            0.18970281181710186,
+            0.40093238284480487
+          ],
+          "items": 19,
+          "median_confidence": 0.6986104537337906,
+          "weighted_share": 0.27345271803522303
+        },
+        "neither_fits": {
+          "interval": [
+            0.08314273433779826,
+            0.2534039604590851
+          ],
+          "items": 10,
+          "median_confidence": 0.6318778501553362,
+          "weighted_share": 0.15338829935251408
+        },
+        "unclear": {
+          "interval": [
+            0.06176232533504482,
+            0.21832025838072217
+          ],
+          "items": 8,
+          "median_confidence": 0.6108261134833946,
+          "weighted_share": 0.11362341104885836
+        }
+      },
+      "pairs": [
+        {
+          "outcomes": {
+            "both_fit": 1,
+            "dataset_only": 11,
+            "model_only": 0,
+            "neither_fits": 2,
+            "unclear": 0
+          },
+          "predicted": "clear",
+          "truth": "partly cloudy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 4,
+            "model_only": 2,
+            "neither_fits": 4,
+            "unclear": 1
+          },
+          "predicted": "clear",
+          "truth": "overcast"
+        },
+        {
+          "outcomes": {
+            "both_fit": 1,
+            "dataset_only": 2,
+            "model_only": 5,
+            "neither_fits": 1,
+            "unclear": 1
+          },
+          "predicted": "clear",
+          "truth": "snowy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 6,
+            "model_only": 3,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "partly cloudy",
+          "truth": "overcast"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 1,
+            "neither_fits": 1,
+            "unclear": 2
+          },
+          "predicted": "rainy",
+          "truth": "clear"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 3,
+            "neither_fits": 0,
+            "unclear": 1
+          },
+          "predicted": "overcast",
+          "truth": "clear"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 3
+          },
+          "predicted": "clear",
+          "truth": "rainy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 2,
+            "model_only": 1,
+            "neither_fits": 1,
+            "unclear": 0
+          },
+          "predicted": "overcast",
+          "truth": "rainy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "foggy",
+          "truth": "clear"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "snowy",
+          "truth": "clear"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "clear",
+          "truth": "foggy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 1,
+            "model_only": 0,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "overcast",
+          "truth": "foggy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 0,
+            "neither_fits": 1,
+            "unclear": 0
+          },
+          "predicted": "snowy",
+          "truth": "rainy"
+        },
+        {
+          "outcomes": {
+            "both_fit": 0,
+            "dataset_only": 0,
+            "model_only": 1,
+            "neither_fits": 0,
+            "unclear": 0
+          },
+          "predicted": "overcast",
+          "truth": "snowy"
+        }
+      ],
+      "without_condition": 40,
+      "wrong": 5030,
+      "wrong_by_class": {
+        "clear": 771,
+        "foggy": 30,
+        "overcast": 1639,
+        "partly cloudy": 1131,
+        "rainy": 605,
+        "snowy": 854
+      }
+    }
+  },
+  "reviewer": {
+    "answered_after_a_rejected_reply": null,
+    "kind": "person",
+    "model": null,
+    "tool": null
+  },
+  "role": "test",
+  "sample": {
+    "git_commit": "7bd017cb7ae29ff3d22b964c0f810642f6eddaa6",
+    "predictions_sha256": "bcea96fc5a1821c04f94e26d083fa6a64c3750924131a17873602099cd2ceee4",
+    "protocol_sha256": "ae7ece60e3dae731144e2464743f6c43838805dc840e2ab5f0c3d8c8cb8617e1",
+    "sample": {
+      "min_per_stratum": 2,
+      "per_label_type": 67,
+      "seed": 20261211
+    }
+  },
+  "sheet_sha256": "73223c0bbcf960012bca3dd3efa924bf4f1be02ee380f9c110b24708051d63e6",
+  "with_note": 27
+}

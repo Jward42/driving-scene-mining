@@ -1,0 +1,21 @@
+# A second set of thresholds, chosen on the training pool (scripts/triage.py --config ...).
+#
+# Same rules, targets and levels as configs/triage.yaml; only the roles are swapped. The
+# scales are still the ones fitted on dev.
+targets: [0.90, 0.95, 0.99]
+guard_level: 0.95
+interval_level: 0.95
+fit_role: probe_train
+check_role: dev
+notes:
+  - >-
+    This set was added after the thresholds chosen on `dev` had been applied to the training
+    pool and that result had been read (`reports/triage.md`), and before any model output
+    was scored against a label of the test role. What prompted it: `dev` holds about a seventh as many labels, so a
+    rule chosen there, the guarded ones above all, has less to go on. Rules, targets and
+    levels were not changed; which of the two sets does better on the test role was not
+    known when both were fixed, and both are evaluated there.
+  - >-
+    For this open-role rerun the threshold search excludes the training image
+    duplicated in the official test split. The counts and curves still describe
+    the complete roles. The historical test report used the original pool.

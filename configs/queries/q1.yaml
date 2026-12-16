@@ -1,0 +1,97 @@
+# Text queries for rare scenes (scripts/retrieval.py), and what counts as a hit for each.
+#
+# Every query has a few sentences, which are embedded with the text encoder and averaged, and
+# a ground truth put together from the labels the dataset ships:
+#   attributes: label type -> accepted values. An image whose value is `undefined` has no
+#     known answer for this query unless another condition already rules it out.
+#   boxes: every rule must hold; a rule holds when the boxes of its categories together
+#     number at least `min_count` (default 1).
+# The queries were picked by hand so that each combination exists in the labels and that
+# together they span shares from a few images in ten thousand to a few in a hundred. The
+# label counts of both the dev role and the training pool were on screen when they were
+# picked. The project's rule (docs/adr/0003) is to choose queries from dev counts only, so
+# this is a departure from it: no model output was involved and the test role was not read,
+# but the training pool is not a pool whose label counts were unseen when the list was made.
+#
+# This file was committed before any retrieval score was computed. The wording is not tuned:
+# a changed sentence is a new version in a new file, scored and reported next to this one.
+# configs/retrieval.yaml pins the SHA-256 of what this file defines (comments excluded).
+version: q1
+description: First wording, written before any retrieval score was computed.
+queries:
+  - id: night_pedestrian
+    description: At night, with at least one pedestrian.
+    texts:
+      - "a dashcam photo of pedestrians on the street at night"
+      - "a photo taken from a car at night with people walking"
+      - "a night driving scene with a pedestrian crossing the road"
+    attributes: {timeofday: [night]}
+    boxes: [{any_of: [person]}]
+  - id: night_rider
+    description: At night, with at least one person riding a bicycle or motorcycle.
+    texts:
+      - "a dashcam photo of a cyclist on the road at night"
+      - "a photo taken from a car at night with a person riding a bicycle"
+      - "a night driving scene with a motorcyclist ahead"
+    attributes: {timeofday: [night]}
+    boxes: [{any_of: [rider]}]
+  - id: rain_pedestrian
+    description: In rain, with at least one pedestrian.
+    texts:
+      - "a dashcam photo of pedestrians in the rain"
+      - "a photo taken from a car in rainy weather with people walking"
+      - "a rainy street with pedestrians seen through a wet windshield"
+    attributes: {weather: [rainy]}
+    boxes: [{any_of: [person]}]
+  - id: rain_rider
+    description: In rain, with at least one person riding a bicycle or motorcycle.
+    texts:
+      - "a dashcam photo of a cyclist riding in the rain"
+      - "a photo taken from a car in rainy weather with a person riding a bicycle"
+      - "a rainy street with a motorcyclist seen through a wet windshield"
+    attributes: {weather: [rainy]}
+    boxes: [{any_of: [rider]}]
+  - id: snow_pedestrian
+    description: In snow, with at least one pedestrian.
+    texts:
+      - "a dashcam photo of pedestrians on a snowy street"
+      - "a photo taken from a car in snowy weather with people walking"
+      - "a snow-covered road with a pedestrian crossing"
+    attributes: {weather: [snowy]}
+    boxes: [{any_of: [person]}]
+  - id: highway_night_truck
+    description: On a highway at night, with at least one truck.
+    texts:
+      - "a dashcam photo of a truck on the highway at night"
+      - "a photo taken from a car on a highway at night behind a truck"
+      - "a night highway scene with a large truck ahead"
+    attributes: {scene: [highway], timeofday: [night]}
+    boxes: [{any_of: [truck]}]
+  - id: train
+    description: At least one train.
+    texts:
+      - "a dashcam photo of a train"
+      - "a photo taken from a car of a train at a railroad crossing"
+      - "a train on tracks beside the road"
+    boxes: [{any_of: [train]}]
+  - id: fog
+    description: Foggy weather.
+    texts:
+      - "a dashcam photo of a road in dense fog"
+      - "a photo taken from a car in foggy weather"
+      - "a foggy road with low visibility"
+    attributes: {weather: [foggy]}
+  - id: tunnel
+    description: Inside a tunnel.
+    texts:
+      - "a dashcam photo taken inside a tunnel"
+      - "a photo taken from a car driving through a tunnel"
+      - "the inside of a road tunnel"
+    attributes: {scene: [tunnel]}
+  - id: gas_station
+    description: At a gas station.
+    texts:
+      - "a dashcam photo taken at a gas station"
+      - "a photo taken from a car at a gas station with fuel pumps"
+      - "a car stopped at a petrol station"
+    attributes: {scene: [gas stations]}

@@ -1,0 +1,13 @@
+# Triage of the zero-shot labels by confidence (scripts/triage.py).
+#
+# targets: accuracy the accepted labels should have. The three values of the project plan.
+targets: [0.90, 0.95, 0.99]
+# guard_level: one-sided level of the Wilson lower bound the guarded rules require to reach
+#   the target. 0.95 is the conventional choice; it was not tuned.
+guard_level: 0.95
+# interval_level: two-sided level of the intervals in the report.
+interval_level: 0.95
+# fit_role: the open role whose labels choose the thresholds; check_role: the other one, to
+#   which they are then applied unchanged.
+fit_role: dev
+check_role: probe_train

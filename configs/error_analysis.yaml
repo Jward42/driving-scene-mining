@@ -1,0 +1,54 @@
+# A person's review of labels on which model and dataset disagree
+# (scripts/error_sample.py, scripts/error_report.py).
+#
+# Everything in this file was written and committed before the role was evaluated, before
+# the sample was drawn and before any image of it was looked at: what is sampled, what the
+# reviewer is asked, and the answers the reviewer may give. The evaluation records the
+# digest of this file, and the draw refuses another one. Changing it after images were
+# seen would make the categories fit what was seen.
+role: test
+sample:
+  # About 200 over the three label types. Within a label type the disagreements are
+  # grouped by the dataset's class. Every group first gives `min_per_stratum` items (all it
+  # has, if it has fewer); the rest of the `per_label_type` items is shared in proportion
+  # to what is then left in each group.
+  per_label_type: 67
+  min_per_stratum: 2
+  seed: 20261211
+# The reviewer sees an image and two labels, A and B. One is the dataset's and one is the
+# model's; which is which is drawn at random per item and kept in a separate key file.
+# Question: which of the two labels describes this image?
+fits:
+  A: I can see enough to say that A describes the image and B does not.
+  B: I can see enough to say that B describes the image and A does not.
+  both: I can see evidence in the image that supports each of the two labels.
+  neither: >-
+    I can see enough to reject both labels. Naming the class that fits in `note` is welcome
+    and not required.
+  unclear: I cannot tell from this frame.
+# Question: what in the image, if anything, makes the choice between A and B hard, or is
+# typical of the label that does not fit? The main visible reason, one per item. This is a
+# statement about the image, not about why the model or the annotator chose a label.
+causes:
+  boundary: >-
+    The scene itself shows features of both classes, for example thin or broken cloud, or a
+    street that is part residential and part commercial.
+  cue: >-
+    The scene is one of the two, but something visible is typical of the other, for
+    example a wet road without rain, lit street lamps in daylight, an underpass that looks
+    like a tunnel, snow at the roadside under a clear sky.
+  quality: >-
+    What the picture shows of the scene is not enough to tell the two apart; mark what is
+    wrong with it in `conditions`.
+  none: The choice is easy and nothing visible is typical of the other label.
+  unsure: Something makes the choice hard, but no single main reason stands out.
+  other: A reason that is none of the above; say what in `note`.
+# Visible conditions of the picture, whether or not they are the reason above. Any number
+# per item; an empty cell means that none was observed.
+conditions:
+  glare: Sun, headlights or reflections wash out part of the image, or there is lens flare.
+  dark: Large parts are underexposed or noisy.
+  blur: Motion blur or defocus.
+  windshield: Drops, dirt, wipers, or a reflection of the dashboard on the windshield.
+  blocked: A vehicle or a structure fills most of the view.
+  other: Another visibility problem, such as haze or compression artefacts; say what in `note`.

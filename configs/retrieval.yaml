@@ -1,0 +1,34 @@
+# Retrieval of rare scenes by text query (scripts/retrieval.py).
+#
+# queries: the query set under configs/queries/. A set is never edited after it was scored;
+#   a new wording is a new version, listed and reported next to the old one.
+queries: q1
+# queries_sha256: digest of what that set defines (version, sentences, conditions; comments
+#   excluded), as it was in the commit that preceded the first score. The script refuses a
+#   set with another digest, so an edit under the same version name cannot go unnoticed.
+queries_sha256: 76f19e7a943f25145bca1ad9262f00579e32582627782b14fce6cb2e825028db
+# ks: how many of the first results are scored. 50 is the number a person can look through
+#   in a few minutes and the one the figure shows; 10 and 100 show how the precision falls
+#   down the list. They were written down before any score was computed.
+ks: [10, 50, 100]
+# min_relevant: pools with fewer relevant images for a query get counts only, no rates and
+#   no intervals.
+min_relevant: 20
+seed: 0
+# subsets: random parts of the larger pool, each of the size of the smaller one, drawn to
+#   show what the size of a pool alone does to the first k results.
+subsets:
+  draws: 200
+# bootstrap: resamples of the pool's images behind every interval, and its level.
+bootstrap:
+  resamples: 1000
+  level: 0.95
+notes:
+  - >-
+    The queries were picked by hand with the label counts of both `dev` and the training
+    pool on screen. The project's rule is to choose queries from `dev` counts only
+    (docs/adr/0003); this departs from it. No model output was involved and the test role
+    was not read. Every query has relevant images in `dev` (7 to 837).
+  - >-
+    The sentences were committed before any score was computed and have not been changed;
+    the digest of the query set in this report is that of the earlier commit.

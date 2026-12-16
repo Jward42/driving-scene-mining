@@ -1,0 +1,26 @@
+# Changes one thing against v0: each phrase also says what the class looks like.
+# The template is that of v0.
+version: v2
+description: >-
+  Descriptive phrases: one template, one phrase per class that names visible cues.
+templates:
+  - "a photo taken from a car {}."
+label_types:
+  weather:
+    clear: ["in clear weather under a cloudless sky"]
+    overcast: ["in overcast weather under a uniformly grey sky"]
+    partly cloudy: ["in partly cloudy weather with scattered clouds in a blue sky"]
+    rainy: ["in rainy weather with a wet road and raindrops on the windshield"]
+    snowy: ["in snowy weather with snow covering the ground"]
+    foggy: ["in foggy weather with haze hiding the distance"]
+  timeofday:
+    daytime: ["during the day in full daylight"]
+    night: ["at night in the dark with headlights and street lights on"]
+    dawn/dusk: ["at dawn or dusk with the sun low and the sky dim"]
+  scene:
+    city street: ["on a city street lined with buildings"]
+    highway: ["on a highway with several lanes and guard rails"]
+    residential: ["on a residential street lined with houses"]
+    parking lot: ["in a parking lot between rows of parked cars"]
+    tunnel: ["inside a road tunnel with walls and a ceiling"]
+    gas stations: ["at a gas station next to the fuel pumps"]

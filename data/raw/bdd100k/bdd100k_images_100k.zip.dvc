@@ -1,0 +1,5 @@
+outs:
+- md5: c7a1d4db9af5a4691d5f6fee2a62e132
+  size: 5669071832
+  hash: md5
+  path: bdd100k_images_100k.zip

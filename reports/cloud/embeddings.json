@@ -1,0 +1,69 @@
+{
+  "dev_labels": {
+    "prompts": "v5",
+    "scene": {
+      "accuracy": 0.7314768271840756,
+      "changed": 4,
+      "changed_to_right": 3,
+      "changed_to_wrong": 0,
+      "reference_accuracy": 0.7311752287121746,
+      "scored": 9947
+    },
+    "timeofday": {
+      "accuracy": 0.9150025087807325,
+      "changed": 1,
+      "changed_to_right": 0,
+      "changed_to_wrong": 1,
+      "reference_accuracy": 0.9151028600100352,
+      "scored": 9965
+    },
+    "weather": {
+      "accuracy": 0.7105054845640619,
+      "changed": 4,
+      "changed_to_right": 2,
+      "changed_to_wrong": 1,
+      "reference_accuracy": 0.7103924007689698,
+      "scored": 8843
+    }
+  },
+  "model_id": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "other_name": "the rented machine",
+  "roles": {
+    "dev": {
+      "cosine": {
+        "first_percentile": 0.9999973902388829,
+        "median": 0.9999989612725952,
+        "min": 0.9999914601813786
+      },
+      "identical_rows": 0,
+      "images": 10000,
+      "largest_difference_in_one_number": 0.0009654462337493896,
+      "same_shard_files": [],
+      "shard_files": 2
+    },
+    "probe_train": {
+      "cosine": {
+        "first_percentile": 0.9999973183655696,
+        "median": 0.9999989635408286,
+        "min": 0.9999790758722374
+      },
+      "identical_rows": 0,
+      "images": 70000,
+      "largest_difference_in_one_number": 0.001192241907119751,
+      "same_shard_files": [],
+      "shard_files": 14
+    },
+    "test": {
+      "cosine": {
+        "first_percentile": 0.9999973258277871,
+        "median": 0.9999989603348043,
+        "min": 0.9999902400695532
+      },
+      "identical_rows": 0,
+      "images": 20000,
+      "largest_difference_in_one_number": 0.0009957849979400635,
+      "same_shard_files": [],
+      "shard_files": 4
+    }
+  }
+}

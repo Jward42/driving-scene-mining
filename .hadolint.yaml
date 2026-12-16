@@ -1,0 +1,4 @@
+# DL3006 asks for a version tag on every FROM. The stages here start from build arguments
+# whose defaults carry a tag and a digest, which the check does not look into.
+ignored:
+  - DL3006

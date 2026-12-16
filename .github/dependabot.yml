@@ -1,0 +1,12 @@
+# Proposes updates of the pinned Actions in .github/workflows, as pull requests that CI then
+# checks. The Python dependencies are not listed here on purpose: the reported numbers
+# belong to the versions in uv.lock, and a change of those is made by hand, with the
+# measurements repeated.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

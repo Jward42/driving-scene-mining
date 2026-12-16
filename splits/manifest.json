@@ -1,0 +1,17 @@
+{
+  "probe_train": {
+    "official_split": "train",
+    "count": 70000,
+    "sha256": "a8511501b5429a12f46f5942875284105039e020c598b1259362c1929457aa74"
+  },
+  "dev": {
+    "official_split": "val",
+    "count": 10000,
+    "sha256": "b598f79c759b04b8e63ed0366aff59c6eeca82e38df172d42277c936504c9823"
+  },
+  "test": {
+    "official_split": "test",
+    "count": 20000,
+    "sha256": "ca57f973f5d7c00392d33330a46375d9b3a818e3de6ea1f66ab6737198b0340e"
+  }
+}

@@ -1,0 +1,73 @@
+# Throughput benchmark of the image-embedding step (scripts/bench_throughput.py).
+# The encoder is the selected one of configs/embed.yaml.
+
+# Every pass of every run embeds the same stream: the 10,000 dev images and the first
+# 20,720 images of the training pool, in id order. 30,720 = 6 store files of 5,120 = 120
+# batches of 256 = 960 batches of 32, so every batch of every run is full.
+images: 30720
+shard_size: 5120
+
+# The first two store files of a pass (10,240 images) are not timed. That is more than
+# 16 workers hold prepared at a batch size of 256 (two batches each, 8,192 images), so
+# the timed window does not open on batches that were made before anything consumed
+# them. The window is the other four files: 20,480 images, the same for every run.
+warmup_shards: 2
+
+# Passes per run of each kind: as the pipeline runs the loop, and with the stage clock.
+repeats: 3
+model_only_images: 5120
+
+# The card is shared with a desktop. A run starts only when the idle card shows a mean
+# utilisation of at most this many percent over three seconds, and waits up to
+# `wait_seconds` for that; with nothing else using it this machine shows about 5%. A first
+# series measured without this check had 10% to 39% before its runs, and its
+# full-precision run, the one with 39%, came out at 120 images per second where an idle
+# card gives 198.
+quiet:
+  max_utilisation: 10
+  wait_seconds: 900
+
+# The loader alone, no model behind it, at the batch size and worker count of the runs
+# (so that a run can be held against its own loader) and with more workers.
+loader_repeats: 3
+loader:
+  - {batch_size: 32, workers: 4}
+  - {batch_size: 256, workers: 4}
+  - {batch_size: 256, workers: 8}
+  - {batch_size: 256, workers: 16}
+  - {batch_size: 256, workers: 24}
+  - {batch_size: 256, workers: 32}
+
+# The first rung is what a first, careful version would do; the fourth is what the
+# pipeline does.
+baseline: fp32-b32-w4
+runs:
+  - {name: fp32-b32-w4, precision: fp32, batch_size: 32, workers: 4,
+     note: "full precision, batches of 32, 4 decoding processes"}
+  - {name: fp16-b32-w4, precision: fp16, batch_size: 32, workers: 4,
+     note: "half-precision autocast"}
+  - {name: fp16-b256-w4, precision: fp16, batch_size: 256, workers: 4,
+     note: "batches of 256"}
+  - {name: fp16-b256-w16, precision: fp16, batch_size: 256, workers: 16,
+     note: "16 decoding processes: the pipeline's setting"}
+  - {name: fp16-b256-w16-compiled, precision: fp16, batch_size: 256, workers: 16,
+     compile: default, note: "torch.compile, default mode"}
+  - {name: fp16-b256-w16-autotuned, precision: fp16, batch_size: 256, workers: 16,
+     compile: max-autotune-no-cudagraphs,
+     note: "torch.compile with autotuned kernels, instead of the default mode"}
+  # The two rungs below need the environment under envs/accel. Each exports its own
+  # model file in the same way, with weights and input cast to half precision; autocast,
+  # above, keeps some operations in full precision.
+  - {name: ort-fp16-b256-w16, backend: onnxruntime, env: accel, precision: fp16,
+     batch_size: 256, workers: 16,
+     note: "ONNX Runtime with its CUDA provider, half-precision model file, instead of PyTorch"}
+  - {name: trt-fp16-b256-w16, backend: tensorrt, env: accel, precision: fp16,
+     batch_size: 256, workers: 16,
+     note: "TensorRT engine built from a model file exported the same way, instead of ONNX Runtime"}
+  # Controls: not rungs, each checks something about the method.
+  - {name: fp16-b256-w4-compiled, precision: fp16, batch_size: 256, workers: 4,
+     compile: default, control: true,
+     note: "the compiled model fed by 4 processes only, meant to leave the model waiting for images"}
+  - {name: fp16-b256-w16-accel-env, precision: fp16, batch_size: 256, workers: 16,
+     env: accel, control: true,
+     note: "the pipeline's setting started in the second environment"}

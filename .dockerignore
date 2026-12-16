@@ -1,0 +1,27 @@
+# Allow-list: nothing enters the build context unless it is named here. Datasets, stores,
+# private notes and the repository history stay out by default.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!data_sources.json
+!src/
+!scripts/
+!configs/
+!splits/
+splits/*
+!splits/manifest.json
+!envs/
+envs/*
+!envs/accel/
+envs/accel/*
+!envs/accel/pyproject.toml
+!envs/accel/uv.lock
+**/__pycache__/
+**/*.py[cod]
+# Named again after the allow-list, because the last matching line decides: a file of
+# secrets that someone left inside an allowed directory does not enter an image.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

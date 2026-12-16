@@ -1,0 +1,640 @@
+{
+  "baseline": "fp32-b32-w8",
+  "code": [
+    {
+      "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+      "git_dirty": false
+    }
+  ],
+  "dev_images": 10000,
+  "environment": {
+    "code_version_from": "image",
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "extra_packages": {
+      "onnx": "1.23.2",
+      "onnxruntime-gpu": "1.32.0",
+      "onnxscript": "0.7.2",
+      "tensorrt-cu13": "11.5.0.63"
+    },
+    "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+    "git_dirty": false,
+    "gpu": {
+      "cuda": "13.2",
+      "memory_mib": 22563,
+      "name": "NVIDIA L4"
+    },
+    "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+    "logical_cores": 8,
+    "packages": {
+      "numpy": "2.5.5",
+      "open-clip-torch": "4.3.0",
+      "pillow": "13.0.0",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2"
+    },
+    "python": "3.12.16",
+    "torch_threads": 4
+  },
+  "loader": [
+    {
+      "batch_size": 32,
+      "images": 15104,
+      "images_per_second": {
+        "max": 312.0155158819588,
+        "median": 310.56303043089497,
+        "min": 307.70089828792595
+      },
+      "passes": [
+        310.56303043089497,
+        312.0155158819588,
+        307.70089828792595
+      ],
+      "startup_seconds": 24.312623534000068,
+      "workers": 8
+    },
+    {
+      "batch_size": 256,
+      "images": 12288,
+      "images_per_second": {
+        "max": 322.56148081202195,
+        "median": 320.46775161738543,
+        "min": 311.9007600381443
+      },
+      "passes": [
+        311.9007600381443,
+        320.46775161738543,
+        322.56148081202195
+      ],
+      "startup_seconds": 30.674375671000234,
+      "workers": 8
+    }
+  ],
+  "loader_fingerprint": {
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+    "git_dirty": false,
+    "gpu": {
+      "cuda": "13.2",
+      "memory_mib": 22563,
+      "name": "NVIDIA L4"
+    },
+    "lock_sha256": "2fb9ff7c8abcbcffaecb590cde354536f687a030383b2123af45565fd183b0ed",
+    "logical_cores": 8,
+    "stream_bytes": 892872766
+  },
+  "missing_runs": [],
+  "model_id": "open_clip:ViT-L-14-quickgelu/openai@longest",
+  "pipeline_run": null,
+  "prompt_version": "v5",
+  "runs": [
+    {
+      "code": {
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 2610.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 22563,
+          "name": "NVIDIA L4"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 8,
+        "stream_bytes": 892872766
+      },
+      "gpu_utilisation_mean": 99.70094019738332,
+      "half_images_per_second": {
+        "first": 42.575020875463736,
+        "second": 42.53799372705814
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": null,
+      "idle_gpu": {
+        "memory_max_mib": 3.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 10240,
+      "images_per_second": {
+        "max": 42.58477637662045,
+        "median": 42.55649338257795,
+        "min": 42.52821038853545
+      },
+      "instrumented_images_per_second": {
+        "max": 42.56974487423189,
+        "median": 42.56359596404385,
+        "min": 42.55744705385581
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 640,
+        "median": 748.9442695000434,
+        "p99": 754.402270549956,
+        "per_image": 23.404508421876358
+      },
+      "model_path_alone_images_per_second": 42.50592156825852,
+      "name": "fp32-b32-w8",
+      "passes": 2,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999999999999998,
+          "median": 1.0,
+          "minimum": 0.9999999999999998,
+          "n": 15360
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "scene",
+            "macro_f1": 0.4777148107727401,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9151028600100352,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "timeofday",
+            "macro_f1": 0.8212059390657286,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7105054845640619,
+            "accuracy_change_points": 0.0,
+            "changed": 0,
+            "changed_to_right": 0,
+            "changed_to_wrong": 0,
+            "label_type": "weather",
+            "macro_f1": 0.46078167275314486,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": null,
+      "run": {
+        "backend": "torch",
+        "batch_size": 32,
+        "compile": null,
+        "control": false,
+        "env": "accel",
+        "name": "fp32-b32-w8",
+        "note": "full precision, batches of 32, 8 decoding processes",
+        "precision": "fp32",
+        "workers": 8
+      },
+      "setup": {
+        "model_load_seconds": 9.153304483,
+        "other_seconds": 0.0018030239999689002,
+        "total_seconds": 11.429370588999973,
+        "warmup_seconds": 2.2742630820000045
+      },
+      "stage_share_percent": {
+        "model": 99.52598383816982,
+        "to_device": 0.21726551255783758,
+        "to_host": 0.055685567990916424,
+        "unaccounted": 0.006974778277023872,
+        "wait_data": 0.04161777858088227,
+        "write": 0.15247252442351614
+      },
+      "startup_seconds_median": 24.302366072000012,
+      "torch_peak_allocated_mib_in_passes": 2165.4189453125
+    },
+    {
+      "code": {
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 5372.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 22563,
+          "name": "NVIDIA L4"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 8,
+        "stream_bytes": 892872766
+      },
+      "gpu_utilisation_mean": 99.38975155279502,
+      "half_images_per_second": {
+        "first": 157.82255813857122,
+        "second": 159.43827132310122
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": null,
+      "idle_gpu": {
+        "memory_max_mib": 3.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 10240,
+      "images_per_second": {
+        "max": 158.65688945283551,
+        "median": 158.6263001458343,
+        "min": 158.5957108388331
+      },
+      "instrumented_images_per_second": {
+        "max": 158.91087699173025,
+        "median": 158.86965696583673,
+        "min": 158.8284369399432
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 80,
+        "median": 1587.5938485000916,
+        "p99": 1620.8977901999333,
+        "per_image": 6.201538470703483
+      },
+      "model_path_alone_images_per_second": 159.8627918739249,
+      "name": "fp16-b256-w8",
+      "passes": 2,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999808394688924,
+          "median": 0.9999965262888348,
+          "minimum": 0.9998983712917245,
+          "n": 15360
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7314768271840756,
+            "accuracy_change_points": 0.010053282396704777,
+            "changed": 10,
+            "changed_to_right": 4,
+            "changed_to_wrong": 3,
+            "label_type": "scene",
+            "macro_f1": 0.47701395358967497,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9150025087807325,
+            "accuracy_change_points": -0.010035122930263096,
+            "changed": 1,
+            "changed_to_right": 0,
+            "changed_to_wrong": 1,
+            "label_type": "timeofday",
+            "macro_f1": 0.8210668851381685,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7105054845640619,
+            "accuracy_change_points": 0.0,
+            "changed": 6,
+            "changed_to_right": 2,
+            "changed_to_wrong": 2,
+            "label_type": "weather",
+            "macro_f1": 0.46078788874930776,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": null,
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "accel",
+        "name": "fp16-b256-w8",
+        "note": "half-precision autocast and batches of 256: the setting of the batch job on this machine",
+        "precision": "fp16",
+        "workers": 8
+      },
+      "setup": {
+        "model_load_seconds": 9.130461665000212,
+        "other_seconds": 0.0016838520000419521,
+        "total_seconds": 14.308537055000215,
+        "warmup_seconds": 5.176391537999962
+      },
+      "stage_share_percent": {
+        "model": 98.58371810706936,
+        "to_device": 0.7790002738909685,
+        "to_host": 0.04549698690595515,
+        "unaccounted": 0.003218793669458531,
+        "wait_data": 0.016992130304821128,
+        "write": 0.5715737081594343
+      },
+      "startup_seconds_median": 30.658071455999902,
+      "torch_peak_allocated_mib_in_passes": 4263.8544921875
+    },
+    {
+      "code": {
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 4266.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 22563,
+          "name": "NVIDIA L4"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 8,
+        "stream_bytes": 892872766
+      },
+      "gpu_utilisation_mean": 98.81818326693227,
+      "half_images_per_second": {
+        "first": 202.45427891415926,
+        "second": 206.4106922856269
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": null,
+      "idle_gpu": {
+        "memory_max_mib": 3.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 10240,
+      "images_per_second": {
+        "max": 205.01635111061572,
+        "median": 204.41314066806677,
+        "min": 203.80993022551783
+      },
+      "instrumented_images_per_second": {
+        "max": 204.08249049422233,
+        "median": 203.84182038252357,
+        "min": 203.60115027082483
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 80,
+        "median": 1231.919100000141,
+        "p99": 1265.5688746398755,
+        "per_image": 4.812183984375551
+      },
+      "model_path_alone_images_per_second": 208.59715057012562,
+      "name": "fp16-b256-w8-compiled",
+      "passes": 2,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9999832893897136,
+          "median": 0.9999977431799625,
+          "minimum": 0.9998940172644378,
+          "n": 15360
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7313762943601085,
+            "accuracy_change_points": 0.0,
+            "changed": 9,
+            "changed_to_right": 4,
+            "changed_to_wrong": 4,
+            "label_type": "scene",
+            "macro_f1": 0.4772253622484137,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.91490215755143,
+            "accuracy_change_points": -0.02007024586051509,
+            "changed": 2,
+            "changed_to_right": 0,
+            "changed_to_wrong": 2,
+            "label_type": "timeofday",
+            "macro_f1": 0.8209279417913646,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.7102793169738777,
+            "accuracy_change_points": -0.022616759018423416,
+            "changed": 5,
+            "changed_to_right": 1,
+            "changed_to_wrong": 3,
+            "label_type": "weather",
+            "macro_f1": 0.46026480956658866,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": null,
+      "run": {
+        "backend": "torch",
+        "batch_size": 256,
+        "compile": "default",
+        "control": false,
+        "env": "accel",
+        "name": "fp16-b256-w8-compiled",
+        "note": "torch.compile, default mode",
+        "precision": "fp16",
+        "workers": 8
+      },
+      "setup": {
+        "model_load_seconds": 9.208311955000227,
+        "other_seconds": 1.548552073999872,
+        "total_seconds": 50.06777630199986,
+        "warmup_seconds": 39.31091227299976
+      },
+      "stage_share_percent": {
+        "model": 98.18562438286212,
+        "to_device": 1.0005480518058625,
+        "to_host": 0.0536697078065523,
+        "unaccounted": 0.004734217688978367,
+        "wait_data": 0.028892261464352198,
+        "write": 0.7265313783721433
+      },
+      "startup_seconds_median": 30.700312642500194,
+      "torch_peak_allocated_mib_in_passes": 3081.3515625
+    },
+    {
+      "code": {
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false
+      },
+      "device_memory_peak_mib": 4070.0,
+      "extra_packages": {
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0",
+        "onnxscript": "0.7.2",
+        "tensorrt-cu13": "11.5.0.63"
+      },
+      "fingerprint": {
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "git_commit": "ff4a33bec5d2a186a64d6019dbaec0363dc3fa33",
+        "git_dirty": false,
+        "gpu": {
+          "cuda": "13.2",
+          "memory_mib": 22563,
+          "name": "NVIDIA L4"
+        },
+        "lock_sha256": "9eb42cd74a264752528a63c9513101cbb41945197531abb1e045ead9e1c6d193",
+        "logical_cores": 8,
+        "stream_bytes": 892872766
+      },
+      "gpu_utilisation_mean": 98.6778607658436,
+      "half_images_per_second": {
+        "first": 218.94818367190024,
+        "second": 221.89869877272378
+      },
+      "identical_to_first_pass": true,
+      "idle_checks": null,
+      "idle_gpu": {
+        "memory_max_mib": 3.0,
+        "samples": 15,
+        "utilisation_max": 0.0,
+        "utilisation_mean": 0.0
+      },
+      "images_per_pass": 10240,
+      "images_per_second": {
+        "max": 221.4809415930732,
+        "median": 220.41347390270508,
+        "min": 219.34600621233696
+      },
+      "instrumented_images_per_second": {
+        "max": 219.02099144367955,
+        "median": 218.96129072972974,
+        "min": 218.90159001577996
+      },
+      "max_abs_difference_to_first_pass": 0.0,
+      "model_batch_ms": {
+        "batches": 80,
+        "median": 1147.0000814999821,
+        "p99": 1171.414289209829,
+        "per_image": 4.480469068359305
+      },
+      "model_path_alone_images_per_second": 224.50822780941095,
+      "name": "trt-fp16-b256-w8",
+      "passes": 2,
+      "quality": {
+        "cosine": {
+          "first_percentile": 0.9998999261028332,
+          "median": 0.9999658604710067,
+          "minimum": 0.9993231919243111,
+          "n": 15360
+        },
+        "labels": {
+          "scene": {
+            "accuracy": 0.7319794913039107,
+            "accuracy_change_points": 0.06031969438021756,
+            "changed": 31,
+            "changed_to_right": 15,
+            "changed_to_wrong": 9,
+            "label_type": "scene",
+            "macro_f1": 0.4788162281966834,
+            "n_scored": 9947,
+            "reference_accuracy": 0.7313762943601085,
+            "reference_macro_f1": 0.4777148107727401
+          },
+          "timeofday": {
+            "accuracy": 0.9152032112393377,
+            "accuracy_change_points": 0.010035122930251994,
+            "changed": 5,
+            "changed_to_right": 3,
+            "changed_to_wrong": 2,
+            "label_type": "timeofday",
+            "macro_f1": 0.8213334362009679,
+            "n_scored": 9965,
+            "reference_accuracy": 0.9151028600100352,
+            "reference_macro_f1": 0.8212059390657286
+          },
+          "weather": {
+            "accuracy": 0.711183987334615,
+            "accuracy_change_points": 0.06785027705530355,
+            "changed": 20,
+            "changed_to_right": 11,
+            "changed_to_wrong": 5,
+            "label_type": "weather",
+            "macro_f1": 0.46162297482154063,
+            "n_scored": 8843,
+            "reference_accuracy": 0.7105054845640619,
+            "reference_macro_f1": 0.46078167275314486
+          }
+        },
+        "within_budget": true
+      },
+      "quiet": null,
+      "run": {
+        "backend": "tensorrt",
+        "batch_size": 256,
+        "compile": null,
+        "control": false,
+        "env": "accel",
+        "name": "trt-fp16-b256-w8",
+        "note": "TensorRT engine built on this machine from a half-precision model file, instead of PyTorch",
+        "precision": "fp16",
+        "workers": 8
+      },
+      "setup": {
+        "engine_build_seconds": 43.12114353200013,
+        "export_seconds": 19.436649142999613,
+        "model_load_seconds": 9.166697540999849,
+        "other_seconds": 1.0745490549998067,
+        "runtime_load_seconds": 0.5787041570001747,
+        "total_seconds": 77.16802798299977,
+        "warmup_seconds": 3.7902845550001985
+      },
+      "stage_share_percent": {
+        "model": 97.96070195832652,
+        "to_device": 1.1472035272609458,
+        "to_host": 0.06059272795820792,
+        "unaccounted": 0.004995088281915541,
+        "wait_data": 0.0393413238625402,
+        "write": 0.7871653743098728
+      },
+      "startup_seconds_median": 30.618667000499954,
+      "torch_peak_allocated_mib_in_passes": 878.24609375
+    }
+  ],
+  "stream_ids_sha256": "6c2a6d2a6eaa6fb710e2e79778517a2fcf4965bf4103f1b19abeb9b58ed7f726",
+  "stream_images": 15360,
+  "timed_images": 10240,
+  "warmup_images": 5120
+}

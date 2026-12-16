@@ -1,0 +1,23 @@
+{
+  "_comment": "Archives this project reads. Sizes and checksums are of the files as received; the publishers do not provide official checksums.",
+  "archives": [
+    {
+      "archive": "bdd100k/bdd100k_images_100k.zip",
+      "unpack_to": "bdd100k/images",
+      "bytes": 5669071832,
+      "sha256": "afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784",
+      "dataset": "BDD100K",
+      "item": "100K Images",
+      "source_page": "http://bdd-data.berkeley.edu/download.html"
+    },
+    {
+      "archive": "bdd100k/bdd100k_labels.zip",
+      "unpack_to": "bdd100k/labels",
+      "bytes": 189638612,
+      "sha256": "7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a",
+      "dataset": "BDD100K",
+      "item": "Labels",
+      "source_page": "http://bdd-data.berkeley.edu/download.html"
+    }
+  ]
+}

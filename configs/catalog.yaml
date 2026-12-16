@@ -1,0 +1,15 @@
+# Match the published time-of-day operating point. This choice was made after
+# evaluation. Its thresholds were fitted on dev before evaluation.
+acceptance:
+  chosen_on: dev
+  target: 0.95
+  rule: per_class_guarded
+
+# Keep the existing rules for the other two attributes. The stricter dev rule
+# would accept no weather or scene labels.
+overrides:
+  weather: &pool
+    chosen_on: probe_train
+    target: 0.90
+    rule: per_class_guarded
+  scene: *pool

@@ -1,0 +1,46 @@
+# Starts from v3 and removes the descriptive phrase of every class whose F1 on dev was lower
+# with the descriptive phrase alone (v2) than with the short phrase alone (v0): clear, rainy,
+# foggy, daytime, night, city street, parking lot, gas stations. Written after v0 to v3 were
+# scored (reports/prompt_tuning.md).
+version: v4
+description: >-
+  v3 without the descriptive phrase for the eight classes where that phrase alone scored below the short one.
+templates:
+  - "a photo taken from a car {}."
+  - "a dashcam photo taken {}."
+  - "a view through the windshield of a car {}."
+  - "a frame of a driving video recorded {}."
+  - "a photo {}."
+label_types:
+  weather:
+    clear: ["in clear weather"]
+    overcast:
+      - "in overcast weather"
+      - "in overcast weather under a uniformly grey sky"
+    partly cloudy:
+      - "in partly cloudy weather"
+      - "in partly cloudy weather with scattered clouds in a blue sky"
+    rainy: ["in rainy weather"]
+    snowy:
+      - "in snowy weather"
+      - "in snowy weather with snow covering the ground"
+    foggy: ["in foggy weather"]
+  timeofday:
+    daytime: ["during the day"]
+    night: ["at night"]
+    dawn/dusk:
+      - "at dawn or dusk"
+      - "at dawn or dusk with the sun low and the sky dim"
+  scene:
+    city street: ["on a city street"]
+    highway:
+      - "on a highway"
+      - "on a highway with several lanes and guard rails"
+    residential:
+      - "in a residential area"
+      - "on a residential street lined with houses"
+    parking lot: ["in a parking lot"]
+    tunnel:
+      - "in a tunnel"
+      - "inside a road tunnel with walls and a ceiling"
+    gas stations: ["at a gas station"]

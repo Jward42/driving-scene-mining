@@ -1,0 +1,30 @@
+# Changes one thing against v0: five templates instead of one. The phrases are those of v0.
+# The templates avoid words such as road or street that name a scene class.
+version: v1
+description: >-
+  Template ensemble: the v0 phrases in five templates.
+templates:
+  - "a photo taken from a car {}."
+  - "a dashcam photo taken {}."
+  - "a view through the windshield of a car {}."
+  - "a frame of a driving video recorded {}."
+  - "a photo {}."
+label_types:
+  weather:
+    clear: ["in clear weather"]
+    overcast: ["in overcast weather"]
+    partly cloudy: ["in partly cloudy weather"]
+    rainy: ["in rainy weather"]
+    snowy: ["in snowy weather"]
+    foggy: ["in foggy weather"]
+  timeofday:
+    daytime: ["during the day"]
+    night: ["at night"]
+    dawn/dusk: ["at dawn or dusk"]
+  scene:
+    city street: ["on a city street"]
+    highway: ["on a highway"]
+    residential: ["in a residential area"]
+    parking lot: ["in a parking lot"]
+    tunnel: ["in a tunnel"]
+    gas stations: ["at a gas station"]

@@ -1,0 +1,20 @@
+# Models compared on the dev role before one is chosen for the full extraction.
+# Every entry is embedded with each resize mode listed below.
+resize_modes: [shortest, squash, longest]
+candidates:
+  - name: ViT-B-16-SigLIP2-256
+    pretrained: webli
+  # The OpenAI weights were trained with the "quick" GELU activation. open_clip builds the
+  # plain `ViT-L-14` config with the standard one and only warns about it.
+  - name: ViT-L-14-quickgelu
+    pretrained: openai
+  - name: ViT-SO400M-14-SigLIP2
+    pretrained: webli
+
+# The encoder used from here on, chosen on the dev role (docs/adr/0005). The resize mode was
+# provisional until the prompts were frozen; scored once more with the frozen prompts it is
+# still the best-ranked one (reports/model_selection_frozen.md) and is now fixed.
+selected:
+  name: ViT-L-14-quickgelu
+  pretrained: openai
+  resize_mode: longest

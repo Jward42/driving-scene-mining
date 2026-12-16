@@ -1,0 +1,24 @@
+# List prices of the machine the batch job ran on (scripts/cloud_cost.py).
+#
+# Read from the Cloud Billing Catalog API (service Compute Engine) in December 2026 for
+# region us-central1, in US dollars. A machine is billed as the sum of its parts: every
+# virtual CPU, every GiB of memory and the GPU each have an hourly price. Committed-use
+# and reservation prices are left out. Prices change; `read_on` says how old these are.
+read_on: 2026-12
+region: us-central1
+machine:
+  type: g2-standard-8
+  vcpus: 8
+  memory_gib: 32
+  gpus: 1
+  gpu: NVIDIA L4
+
+# Per hour: one virtual CPU, one GiB of memory, one GPU.
+hourly_usd:
+  on_demand: {vcpu: 0.024988, memory_gib: 0.002927, gpu: 0.56004}
+  spot: {vcpu: 0.01495, memory_gib: 0.001751, gpu: 0.3352}
+
+# The boot disk (SSD persistent disk), billed while it exists, also when the machine is off.
+disk:
+  gib: 150
+  usd_per_gib_month: 0.17

@@ -1,0 +1,91 @@
+# Runs on GitHub's machines for every push to main and every pull request. The machines have
+# no GPU and no dataset, so this is exactly the part of the checks that needs neither.
+#
+# Rules this file keeps, each held by tests/test_ci_config.py:
+# - Actions are pinned to a full commit hash; the comment behind it names the release. A tag
+#   can be moved to other code after it was reviewed, a hash cannot.
+# - The token of a run may read the repository and nothing else.
+# - The first job runs `uv run poe check`, the command people run before they commit, and
+#   not a copy of its parts that could drift from it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the run of the older one pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Same uv as on the development machine; the lock file pins everything uv installs.
+  UV_VERSION: "0.10.2"
+
+jobs:
+  check:
+    name: Format, lint, types and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install the locked environment
+        run: uv sync --locked
+      # Format check, lint, type check, then the tests with the coverage floor. Tests
+      # marked data, gpu or accel are left out.
+      - name: Run the checks
+        run: uv run poe check
+
+  hooks:
+    name: Commit hooks on every file, secrets in the history, Terraform validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Every commit, not only the newest: the secrets scan below reads the history.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            envs/accel/uv.lock
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.17.3"
+          # The wrapper script changes how terraform prints and exits; the hooks call it plain.
+          terraform_wrapper: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Install the locked environment
+        run: uv sync --locked
+      # A commit made without the hooks installed reaches the repository unchecked; this
+      # runs them on every file. Dockerfile, shell and workflow lint, formatting of the
+      # Terraform files, and that both lock files match their projects.
+      - name: Run the commit hooks on every file
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+      # The secrets hook among those reads staged changes, and a checkout has none. This
+      # one reads every commit, so a secret that was committed and later removed is found too.
+      - name: Scan every commit for secrets
+        run: uv run pre-commit run gitleaks-history --hook-stage manual --all-files
+      # Downloads the provider and checks the configuration against it. Creates nothing
+      # and needs no cloud account.
+      - name: Validate the Terraform configuration
+        run: uv run poe infra-check

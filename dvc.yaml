@@ -1,0 +1,621 @@
+# Pipeline definition. `uv run dvc repro` re-runs exactly the stages whose inputs changed;
+# `uv run dvc dag` prints the dependency graph. dvc.lock records the hash of every input and
+# output of the last run, which is what makes a result traceable to the data that produced it.
+vars:
+  - configs/embed.yaml
+  - configs/labeling.yaml
+  - configs/retrieval.yaml:queries
+
+stages:
+  unpack:
+    # One stage per archive, so replacing one archive re-unpacks only that one.
+    foreach:
+      bdd_images:
+        archive: bdd100k/bdd100k_images_100k.zip
+        out: bdd100k/images
+      bdd_labels:
+        archive: bdd100k/bdd100k_labels.zip
+        out: bdd100k/labels
+    do:
+      desc: Verify the archive checksum and extract it into its own directory.
+      cmd: python scripts/unpack_data.py --only ${item.out}
+      deps:
+        - scripts/unpack_data.py
+        - src/dsm/data/archives.py
+        - src/dsm/locking.py
+        - data_sources.json
+        - data/raw/${item.archive}
+      outs:
+        # Not copied into the DVC cache (the archive already is). Kept across runs: the
+        # script reuses a directory only if its marker names the same archive checksum,
+        # and fails rather than deleting data when it does not.
+        - data/raw/${item.out}:
+            cache: false
+            persist: true
+
+  bdd_tables:
+    desc: Build per-role ground-truth tables, verify roles against the manifest, write the report.
+    cmd: python scripts/build_bdd_tables.py
+    deps:
+      - scripts/build_bdd_tables.py
+      - src/dsm/data/bdd.py
+      - src/dsm/data/bdd_report.py
+      - src/dsm/data/splits.py
+      - src/dsm/schemas.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - splits/manifest.json
+      - uv.lock
+      - data/raw/bdd100k/labels
+    outs:
+      - artifacts/bdd100k/store.json
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/image_labels
+      - artifacts/bdd100k/objects
+      - reports/bdd100k_label_distribution.md:
+          cache: false
+
+  # --- Stage 1: embeddings and zero-shot labeling ------------------------------------------
+  # These stages need the GPU. Embedding stores are kept across runs (persist): the command
+  # skips shards that are already complete, so re-running a stage resumes instead of
+  # starting over. The price is that a change to the embedding code does not by itself
+  # recompute a finished store. The store refuses to continue under another precision,
+  # torch/open_clip version, preprocessing pipeline or image archive; for any other change
+  # that should alter the numbers, remove the store directory and run the stage again.
+
+  embed_dev:
+    desc: Embed the dev images with every candidate model and resize mode.
+    matrix:
+      model: ${candidates}
+      resize: ${resize_modes}
+    cmd: >-
+      python scripts/embed_images.py --name ${item.model.name}
+      --pretrained ${item.model.pretrained} --resize-mode ${item.resize} --role dev
+    deps:
+      - scripts/embed_images.py
+      - src/dsm/embed
+      - src/dsm/data/archives.py
+      - src/dsm/data/splits.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - src/dsm/runinfo.py
+      - src/dsm/tracking.py
+      - splits/manifest.json
+      - artifacts/bdd100k/store.json
+      - artifacts/bdd100k/splits.parquet
+      - data/raw/bdd100k/images
+      - uv.lock
+    outs:
+      - artifacts/embeddings/${item.model.name}--${item.model.pretrained}--${item.resize}/dev:
+          persist: true
+
+  embed_full:
+    # The two roles the dev comparison did not need. Embedding the test images reads no
+    # test label: labels are a separate, locked file.
+    foreach: [probe_train, test]
+    do:
+      desc: Embed every image of one role with the selected encoder.
+      cmd: >-
+        python scripts/embed_images.py --name ${selected.name}
+        --pretrained ${selected.pretrained} --resize-mode ${selected.resize_mode}
+        --role ${item}
+      deps:
+        - scripts/embed_images.py
+        - src/dsm/embed
+        - src/dsm/data/archives.py
+        - src/dsm/data/splits.py
+        - src/dsm/locking.py
+        - src/dsm/schemas.py
+        - src/dsm/runinfo.py
+        - src/dsm/tracking.py
+        - splits/manifest.json
+        - artifacts/bdd100k/store.json
+        - artifacts/bdd100k/splits.parquet
+        - data/raw/bdd100k/images
+        - uv.lock
+      outs:
+        - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/${item}:
+            persist: true
+
+  embed_prompts:
+    desc: Embed one prompt set with the text encoder of one candidate model.
+    matrix:
+      model: ${candidates}
+      version: ${prompt_versions}
+    cmd: >-
+      python scripts/embed_prompts.py --name ${item.model.name}
+      --pretrained ${item.model.pretrained} --prompts configs/prompts/${item.version}.yaml
+    deps:
+      - scripts/embed_prompts.py
+      - src/dsm/embed/encoder.py
+      - src/dsm/embed/spec.py
+      - src/dsm/label/textstore.py
+      - src/dsm/label/prompts.py
+      - src/dsm/label/zeroshot.py
+      - src/dsm/contracts.py
+      - src/dsm/schemas.py
+      - configs/prompts/${item.version}.yaml
+      - uv.lock
+    outs:
+      - artifacts/text_embeddings/${item.model.name}--${item.model.pretrained}/${item.version}.parquet
+
+  precision_check:
+    desc: Embed 500 dev images in half and in full precision and compare them image by image.
+    cmd: >-
+      python scripts/compare_precision.py --name ${selected.name}
+      --pretrained ${selected.pretrained} --resize-mode ${selected.resize_mode}
+    deps:
+      - scripts/compare_precision.py
+      - src/dsm/embed/encoder.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/locking.py
+      - src/dsm/reporting.py
+      - splits/manifest.json
+      - artifacts/bdd100k/store.json
+      - artifacts/bdd100k/splits.parquet
+      - data/raw/bdd100k/images
+      - uv.lock
+    outs:
+      - reports/precision_check.md:
+          cache: false
+
+  select_model:
+    # The nine dev stores are scored twice: with the baseline prompts, which is what the
+    # encoder was chosen on, and once more with the frozen prompts (docs/adr/0005).
+    foreach:
+      baseline:
+        prompts: v0
+        report: reports/model_selection.md
+      frozen:
+        prompts: ${frozen_prompts}
+        report: reports/model_selection_frozen.md
+    do:
+      desc: Compare the candidates on dev labels with one prompt set. CPU only.
+      cmd: >-
+        python scripts/select_model.py --prompts configs/prompts/${item.prompts}.yaml
+        --report ${item.report}
+      deps:
+        - scripts/select_model.py
+        - src/dsm/label
+        - src/dsm/eval
+        - src/dsm/embed/store.py
+        - src/dsm/embed/spec.py
+        - src/dsm/data/splits.py
+        - src/dsm/contracts.py
+        - src/dsm/reporting.py
+        - src/dsm/locking.py
+        - src/dsm/schemas.py
+        - configs/embed.yaml
+        - configs/prompts/${item.prompts}.yaml
+        # One line per candidate; tests/test_pipeline_config.py checks this list against
+        # configs/embed.yaml, because DVC cannot expand a list into dependencies.
+        - artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--shortest/dev
+        - artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--squash/dev
+        - artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--longest/dev
+        - artifacts/embeddings/ViT-L-14-quickgelu--openai--shortest/dev
+        - artifacts/embeddings/ViT-L-14-quickgelu--openai--squash/dev
+        - artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+        - artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--shortest/dev
+        - artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--squash/dev
+        - artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--longest/dev
+        - artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/${item.prompts}.parquet
+        - artifacts/text_embeddings/ViT-L-14-quickgelu--openai/${item.prompts}.parquet
+        - artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/${item.prompts}.parquet
+        - artifacts/bdd100k/image_labels/dev.parquet
+        - artifacts/bdd100k/image_labels/probe_train.parquet
+        - artifacts/bdd100k/splits.parquet
+        - artifacts/bdd100k/store.json
+        - splits/manifest.json
+        - uv.lock
+      outs:
+        - ${item.report}:
+            cache: false
+
+  prompt_tuning:
+    desc: Score every listed prompt set on dev labels with the encoder pinned for tuning. CPU only.
+    cmd: python scripts/tune_prompts.py
+    deps:
+      - scripts/tune_prompts.py
+      - src/dsm/label
+      - src/dsm/eval
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/labeling.yaml
+      - configs/prompts
+      - artifacts/embeddings/${tuned_on.name}--${tuned_on.pretrained}--${tuned_on.resize_mode}/dev
+      # The whole directory: one file per listed version, written by embed_prompts.
+      - artifacts/text_embeddings/${tuned_on.name}--${tuned_on.pretrained}
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/prompt_tuning.md:
+          cache: false
+      - reports/prompts:
+          cache: false
+    metrics:
+      - reports/prompt_tuning.json:
+          cache: false
+
+  audit_splits:
+    desc: Verify training exclusions against the image bytes of all roles.
+    cmd: python scripts/audit_splits.py
+    deps:
+      - scripts/audit_splits.py
+      - src/dsm/data/training.py
+      - src/dsm/data/splits.py
+      - src/dsm/locking.py
+      - splits/manifest.json
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - data/raw/bdd100k/images
+      - uv.lock
+    outs:
+      - artifacts/training_pool.json
+
+  linear_probe:
+    desc: >-
+      Fit linear probes on training-pool embeddings at several label budgets and score them
+      on dev labels, next to the frozen zero-shot prompts. CPU only; finished fits are reused.
+    cmd: python scripts/linear_probe.py
+    deps:
+      - scripts/linear_probe.py
+      - src/dsm/data/training.py
+      - artifacts/training_pool.json
+      - src/dsm/label
+      - src/dsm/eval
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/embed.yaml
+      - configs/labeling.yaml
+      - configs/probe.yaml
+      # Written by prompt_tuning, which refuses to run when the frozen prompt set is not the
+      # one its rule picks. Depending on it puts that check upstream of this stage.
+      - reports/prompt_tuning.json
+      # A second run under other numeric conditions, made by hand (configs/probe.yaml).
+      - reports/sensitivity/linear_probe_units_1_thread.json
+      - configs/prompts/${frozen_prompts}.yaml
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/linear_probe.md:
+          cache: false
+      # One record per probe (seed, chosen strength, confusion matrix): what the report's
+      # tables are computed from.
+      - reports/linear_probe_units.json:
+          cache: false
+      # One small file per probe with its evaluation result. Kept between runs so that an
+      # interrupted run continues; a file is reused only if its identity (procedure, settings,
+      # content of the fitted and scored arrays) matches.
+      - artifacts/probe/${selected.name}--${selected.pretrained}--${selected.resize_mode}:
+          persist: true
+    metrics:
+      - reports/linear_probe.json:
+          cache: false
+
+  # --- Stage 2: confidence, triage and retrieval --------------------------------------------
+
+  calibration:
+    desc: >-
+      Fit one confidence scale per label type for the frozen zero-shot prompts on dev labels
+      and measure the calibration there and on the training pool. CPU only.
+    cmd: python scripts/calibrate.py
+    deps:
+      - scripts/calibrate.py
+      - src/dsm/calib
+      - src/dsm/label
+      - src/dsm/eval
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/embed.yaml
+      - configs/labeling.yaml
+      - configs/calibration.yaml
+      # Written by prompt_tuning, which refuses to run when the frozen prompt set is not the
+      # one its rule picks. Depending on it puts that check upstream of this stage.
+      - reports/prompt_tuning.json
+      - configs/prompts/${frozen_prompts}.yaml
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/calibration.md:
+          cache: false
+      - reports/figures/calibration.png:
+          cache: false
+    metrics:
+      # Holds the fitted scales; later steps read them from here.
+      - reports/calibration.json:
+          cache: false
+
+  triage:
+    desc: >-
+      Choose confidence thresholds for accepting zero-shot labels on dev labels, with the
+      scales fitted by the calibration stage, and check them on the training pool. CPU only.
+    cmd: python scripts/triage.py
+    deps:
+      - scripts/triage.py
+      - src/dsm/data/training.py
+      - artifacts/training_pool.json
+      - src/dsm/triage
+      - src/dsm/calib
+      - src/dsm/label
+      - src/dsm/eval
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/embed.yaml
+      - configs/labeling.yaml
+      - configs/triage.yaml
+      # The fitted scales. Through this file the stage also sits downstream of prompt_tuning
+      # and its check of the frozen prompt set.
+      - reports/calibration.json
+      - configs/prompts/${frozen_prompts}.yaml
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/triage.md:
+          cache: false
+      - reports/figures/triage.png:
+          cache: false
+    metrics:
+      # Holds the thresholds of every rule and target; the final evaluation reads them here.
+      - reports/triage.json:
+          cache: false
+
+  triage_pool:
+    desc: >-
+      A second set of thresholds, chosen on training-pool labels and checked on dev, with the
+      same rules, targets and scales as the triage stage. CPU only.
+    cmd: >-
+      python scripts/triage.py --config configs/triage_pool.yaml
+      --report reports/triage_pool.md --metrics reports/triage_pool.json
+      --figure reports/figures/triage_pool.png
+    deps:
+      - scripts/triage.py
+      - src/dsm/data/training.py
+      - artifacts/training_pool.json
+      - src/dsm/triage
+      - src/dsm/calib
+      - src/dsm/label
+      - src/dsm/eval
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/embed.yaml
+      - configs/labeling.yaml
+      - configs/triage_pool.yaml
+      # The fitted scales. Through this file the stage also sits downstream of prompt_tuning
+      # and its check of the frozen prompt set.
+      - reports/calibration.json
+      - configs/prompts/${frozen_prompts}.yaml
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/triage_pool.md:
+          cache: false
+      - reports/figures/triage_pool.png:
+          cache: false
+    metrics:
+      # Holds the thresholds of every rule and target; the final evaluation reads them here.
+      - reports/triage_pool.json:
+          cache: false
+
+  embed_queries:
+    desc: Embed the sentences of the retrieval queries with the selected model's text encoder.
+    cmd: >-
+      python scripts/embed_queries.py --name ${selected.name}
+      --pretrained ${selected.pretrained} --queries configs/queries/${queries}.yaml
+    deps:
+      - scripts/embed_queries.py
+      - src/dsm/embed/encoder.py
+      - src/dsm/embed/spec.py
+      - src/dsm/retrieval/store.py
+      - src/dsm/retrieval/queries.py
+      - src/dsm/label/textstore.py
+      - src/dsm/label/prompts.py
+      - src/dsm/label/zeroshot.py
+      - src/dsm/contracts.py
+      - src/dsm/schemas.py
+      - configs/queries/${queries}.yaml
+      - uv.lock
+    outs:
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/queries-${queries}.parquet
+
+  retrieval:
+    desc: >-
+      Rank the images of the dev role and of the training pool for every retrieval query and
+      score the rankings against the dataset's labels. Nothing is fitted. CPU only.
+    cmd: python scripts/retrieval.py
+    deps:
+      - scripts/retrieval.py
+      - src/dsm/retrieval
+      - src/dsm/label/textstore.py
+      - src/dsm/label/prompts.py
+      - src/dsm/label/zeroshot.py
+      - src/dsm/embed/store.py
+      - src/dsm/embed/spec.py
+      - src/dsm/data/splits.py
+      - src/dsm/contracts.py
+      - src/dsm/reporting.py
+      - src/dsm/locking.py
+      - src/dsm/schemas.py
+      - configs/embed.yaml
+      - configs/retrieval.yaml
+      - configs/queries/${queries}.yaml
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+      - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+      - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/queries-${queries}.parquet
+      - artifacts/bdd100k/image_labels/dev.parquet
+      - artifacts/bdd100k/image_labels/probe_train.parquet
+      - artifacts/bdd100k/splits.parquet
+      - artifacts/bdd100k/store.json
+      - splits/manifest.json
+      - uv.lock
+    outs:
+      - reports/retrieval.md:
+          cache: false
+      - reports/figures/retrieval.png:
+          cache: false
+    metrics:
+      - reports/retrieval.json:
+          cache: false
+
+  # --- Final evaluation ---------------------------------------------------------------------
+  # The evaluation of the test role is not a stage: a stage runs again whenever an input
+  # changes, and the test labels are read once. `scripts/final_eval.py --role test` is run
+  # by hand and refuses to start unless both rehearsals below passed with the same code and
+  # the same frozen files (docs/adr/0007).
+
+  final_rehearsal:
+    foreach: [dev, probe_train]
+    do:
+      desc: >-
+        Apply the frozen prompts, scales, thresholds and queries to one open role and require
+        every number the earlier reports hold for it to come out the same. CPU only.
+      cmd: >-
+        python scripts/final_eval.py --role ${item}
+        --predictions artifacts/final/${item}/predictions.parquet
+      deps:
+        - scripts/final_eval.py
+        # The whole package: the record carries one digest of all of it, which the
+        # evaluation of the test role compares with its own.
+        - src/dsm
+        - configs/embed.yaml
+        - configs/labeling.yaml
+        - configs/probe.yaml
+        - configs/prompts/${frozen_prompts}.yaml
+        - configs/queries/${queries}.yaml
+        # What a reviewer of the disagreements will be asked. The evaluation only records
+        # its digest: the questions were fixed before any result existed.
+        - configs/error_analysis.yaml
+        - reports/calibration.json
+        - reports/triage.json
+        - reports/triage_pool.json
+        - reports/retrieval.json
+        - reports/prompt_tuning.json
+        - reports/linear_probe.json
+        # Every probe with its strength, its confusion matrix and the digests of its arrays.
+        - reports/linear_probe_units.json
+        # The zero-shot tables of the frozen prompt set as its tuning report printed them.
+        - reports/prompts/${frozen_prompts}.md
+        - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/probe_train
+        - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/dev
+        - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+        - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/queries-${queries}.parquet
+        # Finished probes of the dev role, written by linear_probe. The rehearsal on dev
+        # looks its probes up in a copy of this directory and fails if one is not there;
+        # it never writes here.
+        - artifacts/probe/${selected.name}--${selected.pretrained}--${selected.resize_mode}
+        - artifacts/bdd100k/image_labels/dev.parquet
+        - artifacts/bdd100k/image_labels/probe_train.parquet
+        - artifacts/bdd100k/splits.parquet
+        - artifacts/bdd100k/store.json
+        - splits/manifest.json
+        - uv.lock
+      outs:
+        - reports/final_${item}.md:
+            cache: false
+        # One row per image and label type: truth, label, confidence.
+        - artifacts/final/${item}/predictions.parquet
+      metrics:
+        - reports/final_${item}.json:
+            cache: false
+
+  # --- The table of automatic scene labels --------------------------------------------------
+  # What a consumer of the labels reads: one row per image and label type, with the label,
+  # its confidence and whether the configured acceptance rule takes it without review.
+
+  scene_labels:
+    # The test role is not labeled here: its labels are read by the final evaluations only.
+    foreach:
+      dev:
+        store: dev
+        out: bdd100k-dev
+      probe_train:
+        store: probe_train
+        out: bdd100k-probe_train
+    do:
+      desc: >-
+        Write the automatic scene labels of one set of images as a table, with the frozen
+        prompts and scales and one acceptance rule of the triage. CPU only.
+      cmd: python scripts/label_scenes.py --images ${key}
+      deps:
+        - scripts/label_scenes.py
+        - src/dsm/catalog
+        - src/dsm/final/frozen.py
+        - src/dsm/calib
+        - src/dsm/triage
+        - src/dsm/label
+        - src/dsm/embed/store.py
+        - src/dsm/embed/spec.py
+        - src/dsm/data/splits.py
+        - src/dsm/schemas.py
+        - src/dsm/contracts.py
+        - src/dsm/locking.py
+        - configs/embed.yaml
+        - configs/labeling.yaml
+        - configs/catalog.yaml
+        - configs/prompts/${frozen_prompts}.yaml
+        - reports/calibration.json
+        - reports/triage.json
+        - reports/triage_pool.json
+        - artifacts/embeddings/${selected.name}--${selected.pretrained}--${selected.resize_mode}/${item.store}
+        - artifacts/text_embeddings/${selected.name}--${selected.pretrained}/${frozen_prompts}.parquet
+        - uv.lock
+      outs:
+        - artifacts/semantics/${item.out}.parquet

@@ -1,0 +1,3358 @@
+schema: '2.0'
+stages:
+  unpack@bdd_images:
+    cmd: python scripts/unpack_data.py --only bdd100k/images
+    deps:
+    - path: data/raw/bdd100k/bdd100k_images_100k.zip
+      hash: md5
+      md5: c7a1d4db9af5a4691d5f6fee2a62e132
+      size: 5669071832
+    - path: data_sources.json
+      hash: md5
+      md5: 2405b5a24faec03189dc3c682f3128eb
+      size: 830
+    - path: scripts/unpack_data.py
+      hash: md5
+      md5: 8554a6ccda984321d2251a0833df2d28
+      size: 1339
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    outs:
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+  unpack@bdd_labels:
+    cmd: python scripts/unpack_data.py --only bdd100k/labels
+    deps:
+    - path: data/raw/bdd100k/bdd100k_labels.zip
+      hash: md5
+      md5: 2d0165fd89b11025206e21a25ae1089d
+      size: 189638612
+    - path: data_sources.json
+      hash: md5
+      md5: 2405b5a24faec03189dc3c682f3128eb
+      size: 830
+    - path: scripts/unpack_data.py
+      hash: md5
+      md5: 8554a6ccda984321d2251a0833df2d28
+      size: 1339
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    outs:
+    - path: data/raw/bdd100k/labels
+      hash: md5
+      md5: f938309826e54c2da87777ed08bb3245.dir
+      size: 1828490582
+      nfiles: 100001
+  bdd_tables:
+    cmd: python scripts/build_bdd_tables.py
+    deps:
+    - path: data/raw/bdd100k/labels
+      hash: md5
+      md5: f938309826e54c2da87777ed08bb3245.dir
+      size: 1828490582
+      nfiles: 100001
+    - path: scripts/build_bdd_tables.py
+      hash: md5
+      md5: 9f7286d0ccdcec273f6b32644b9d846d
+      size: 3245
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/bdd.py
+      hash: md5
+      md5: 89edf03204ffff44505a26e0fdc765b6
+      size: 7621
+    - path: src/dsm/data/bdd_report.py
+      hash: md5
+      md5: a08318a1ab86b4cd8c55769c6c6571dc
+      size: 7129
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/bdd100k/image_labels
+      hash: md5
+      md5: fda39d24eb910acb622dc664933f457b.dir
+      size: 1342496
+      nfiles: 3
+    - path: artifacts/bdd100k/objects
+      hash: md5
+      md5: 9ccb4e0b131e1af44f7b73fe23ce01c5.dir
+      size: 24606827
+      nfiles: 3
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: reports/bdd100k_label_distribution.md
+      hash: md5
+      md5: 1932b5b650d416d9fe78c42ad0e1dab2
+      size: 4383
+  embed_dev@model0-shortest:
+    cmd: python scripts/embed_images.py --name ViT-B-16-SigLIP2-256 --pretrained
+      webli --resize-mode shortest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--shortest/dev
+      hash: md5
+      md5: 3186ce2463dc954de972b6b89faf1402.dir
+      size: 29816428
+      nfiles: 7
+  embed_dev@model0-squash:
+    cmd: python scripts/embed_images.py --name ViT-B-16-SigLIP2-256 --pretrained
+      webli --resize-mode squash --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--squash/dev
+      hash: md5
+      md5: e7de7af3f7ac3590575daf93452fdee6.dir
+      size: 29814000
+      nfiles: 7
+  embed_dev@model0-longest:
+    cmd: python scripts/embed_images.py --name ViT-B-16-SigLIP2-256 --pretrained
+      webli --resize-mode longest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--longest/dev
+      hash: md5
+      md5: 5b0aa099510d4fdb16f083d16c2e9d4d.dir
+      size: 29817021
+      nfiles: 7
+  embed_dev@model1-shortest:
+    cmd: python scripts/embed_images.py --name ViT-L-14-quickgelu --pretrained 
+      openai --resize-mode shortest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--shortest/dev
+      hash: md5
+      md5: 1f0e3366fc02882c8e64027b26749aa1.dir
+      size: 29808057
+      nfiles: 7
+  embed_dev@model1-squash:
+    cmd: python scripts/embed_images.py --name ViT-L-14-quickgelu --pretrained 
+      openai --resize-mode squash --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--squash/dev
+      hash: md5
+      md5: eca52b4653dec3ee8dfa03da53d041de.dir
+      size: 29807608
+      nfiles: 7
+  embed_dev@model1-longest:
+    cmd: python scripts/embed_images.py --name ViT-L-14-quickgelu --pretrained 
+      openai --resize-mode longest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+  embed_dev@model2-shortest:
+    cmd: python scripts/embed_images.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --resize-mode shortest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--shortest/dev
+      hash: md5
+      md5: 684fcae6d00b2c4138b349931280daa3.dir
+      size: 44040684
+      nfiles: 7
+  embed_dev@model2-squash:
+    cmd: python scripts/embed_images.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --resize-mode squash --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--squash/dev
+      hash: md5
+      md5: f8df77651da8f9e954ccba25de3b9f6b.dir
+      size: 44051874
+      nfiles: 7
+  embed_dev@model2-longest:
+    cmd: python scripts/embed_images.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --resize-mode longest --role dev
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--longest/dev
+      hash: md5
+      md5: 9ec4574f7f4dcd52c627176d6501aaf0.dir
+      size: 44045108
+      nfiles: 7
+  precision_check:
+    cmd: python scripts/compare_precision.py --name ViT-L-14-quickgelu 
+      --pretrained openai --resize-mode longest
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/compare_precision.py
+      hash: md5
+      md5: 3812f79571151320202de8ddd301869a
+      size: 3615
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/precision_check.md
+      hash: md5
+      md5: 7174a1df93a7df7a53df05073263ff11
+      size: 746
+  embed_prompts@model0-v0:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v0.yaml
+    deps:
+    - path: configs/prompts/v0.yaml
+      hash: md5
+      md5: d76ac9e3975c7fa2e0b5305570525ba1
+      size: 879
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v0.parquet
+      hash: md5
+      md5: 4e3a98c1ea1d7192a7d09d37e18ca5b0
+      size: 63620
+  embed_prompts@model0-v1:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v1.yaml
+    deps:
+    - path: configs/prompts/v1.yaml
+      hash: md5
+      md5: e6fd989ca694c1e262bc94bcdf901040
+      size: 1009
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v1.parquet
+      hash: md5
+      md5: 5bbda95469aa3e19bed9de69f728b736
+      size: 323802
+  embed_prompts@model0-v2:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v2.yaml
+    deps:
+    - path: configs/prompts/v2.yaml
+      hash: md5
+      md5: 591f81db16302b6ced5b3a4991c3d3dd
+      size: 1288
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v2.parquet
+      hash: md5
+      md5: fbcb67ddfb9fed860709a726e01dec59
+      size: 63764
+  embed_prompts@model0-v3:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v3.yaml
+    deps:
+    - path: configs/prompts/v3.yaml
+      hash: md5
+      md5: 42f1c0f82311ea1c665baff1a9f55674
+      size: 1978
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v3.parquet
+      hash: md5
+      md5: c06e7f3883d12219bde6ca53d663008c
+      size: 659734
+  embed_prompts@model1-v0:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v0.yaml
+    deps:
+    - path: configs/prompts/v0.yaml
+      hash: md5
+      md5: d76ac9e3975c7fa2e0b5305570525ba1
+      size: 879
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v0.parquet
+      hash: md5
+      md5: 2393e9ea8c66baadbf7c519c9c9ac4e5
+      size: 63479
+  embed_prompts@model1-v1:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v1.yaml
+    deps:
+    - path: configs/prompts/v1.yaml
+      hash: md5
+      md5: e6fd989ca694c1e262bc94bcdf901040
+      size: 1009
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v1.parquet
+      hash: md5
+      md5: cfa29c65a4959a94de7a25bc58f61cf2
+      size: 323203
+  embed_prompts@model1-v2:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v2.yaml
+    deps:
+    - path: configs/prompts/v2.yaml
+      hash: md5
+      md5: 591f81db16302b6ced5b3a4991c3d3dd
+      size: 1288
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v2.parquet
+      hash: md5
+      md5: 2ffb9d48b32d80613ba3d66cfa790e64
+      size: 63820
+  embed_prompts@model1-v3:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v3.yaml
+    deps:
+    - path: configs/prompts/v3.yaml
+      hash: md5
+      md5: 42f1c0f82311ea1c665baff1a9f55674
+      size: 1978
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v3.parquet
+      hash: md5
+      md5: 5fcc761824b50bb07ee49fe6518c4b78
+      size: 658958
+  embed_prompts@model2-v0:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v0.yaml
+    deps:
+    - path: configs/prompts/v0.yaml
+      hash: md5
+      md5: d76ac9e3975c7fa2e0b5305570525ba1
+      size: 879
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v0.parquet
+      hash: md5
+      md5: 2aa4d0d01cd1f433f25cb818441d9977
+      size: 92994
+  embed_prompts@model2-v1:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v1.yaml
+    deps:
+    - path: configs/prompts/v1.yaml
+      hash: md5
+      md5: e6fd989ca694c1e262bc94bcdf901040
+      size: 1009
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v1.parquet
+      hash: md5
+      md5: 62a425084c7b9634695ba22e787baa7a
+      size: 488711
+  embed_prompts@model2-v2:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v2.yaml
+    deps:
+    - path: configs/prompts/v2.yaml
+      hash: md5
+      md5: 591f81db16302b6ced5b3a4991c3d3dd
+      size: 1288
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v2.parquet
+      hash: md5
+      md5: d7a9d234cec7788d7bdc88dcdc871d16
+      size: 93521
+  embed_prompts@model2-v3:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v3.yaml
+    deps:
+    - path: configs/prompts/v3.yaml
+      hash: md5
+      md5: 42f1c0f82311ea1c665baff1a9f55674
+      size: 1978
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v3.parquet
+      hash: md5
+      md5: 5be9b17565bc080af51cf4adacfb283b
+      size: 991078
+  prompt_tuning:
+    cmd: python scripts/tune_prompts.py
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai
+      hash: md5
+      md5: 270924c3bec17ab9650d8122fdf2a1b4.dir
+      size: 2292053
+      nfiles: 7
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts
+      hash: md5
+      md5: 3a42aff2276a27e4410634b1f354a8d7.dir
+      size: 8975
+      nfiles: 6
+    - path: scripts/tune_prompts.py
+      hash: md5
+      md5: 1eecd932200b9de0390556311a153a27
+      size: 4065
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/prompt_tuning.json
+      hash: md5
+      md5: 0d27afe1d97265fa5fd2091f1975e984
+      size: 2540
+    - path: reports/prompt_tuning.md
+      hash: md5
+      md5: 1186c2043ff33a59e84f36888654f0c5
+      size: 6110
+    - path: reports/prompts
+      hash: md5
+      md5: 340b78362aeb3b61bd1a67ee2ec969bb.dir
+      size: 26859
+      nfiles: 6
+  embed_prompts@model0-v4:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v4.yaml
+    deps:
+    - path: configs/prompts/v4.yaml
+      hash: md5
+      md5: 35de3d28b4160180a7f7d9def29041b4
+      size: 1665
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v4.parquet
+      hash: md5
+      md5: 82151ead839b27e1d3fbced917a80446
+      size: 484429
+  embed_prompts@model1-v4:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v4.yaml
+    deps:
+    - path: configs/prompts/v4.yaml
+      hash: md5
+      md5: 35de3d28b4160180a7f7d9def29041b4
+      size: 1665
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v4.parquet
+      hash: md5
+      md5: 5fd3d57a6d4450015d4f151149657042
+      size: 483631
+  embed_prompts@model2-v4:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v4.yaml
+    deps:
+    - path: configs/prompts/v4.yaml
+      hash: md5
+      md5: 35de3d28b4160180a7f7d9def29041b4
+      size: 1665
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v4.parquet
+      hash: md5
+      md5: 993f8f92eb989f5d8f9281e300bb4f9b
+      size: 715993
+  embed_prompts@model0-v5:
+    cmd: python scripts/embed_prompts.py --name ViT-B-16-SigLIP2-256 
+      --pretrained webli --prompts configs/prompts/v5.yaml
+    deps:
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v5.parquet
+      hash: md5
+      md5: 698229c493d05e00eb281fc1691f6798
+      size: 572185
+  embed_prompts@model1-v5:
+    cmd: python scripts/embed_prompts.py --name ViT-L-14-quickgelu --pretrained 
+      openai --prompts configs/prompts/v5.yaml
+    deps:
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+  embed_prompts@model2-v5:
+    cmd: python scripts/embed_prompts.py --name ViT-SO400M-14-SigLIP2 
+      --pretrained webli --prompts configs/prompts/v5.yaml
+    deps:
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: scripts/embed_prompts.py
+      hash: md5
+      md5: 0e91edad81c806dd46e1183fc9a89498
+      size: 1379
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v5.parquet
+      hash: md5
+      md5: 0164f7cb585287decdc4428da4214b45
+      size: 858478
+  select_model@baseline:
+    cmd: python scripts/select_model.py --prompts configs/prompts/v0.yaml 
+      --report reports/model_selection.md
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--longest/dev
+      hash: md5
+      md5: 5b0aa099510d4fdb16f083d16c2e9d4d.dir
+      size: 29817021
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--shortest/dev
+      hash: md5
+      md5: 3186ce2463dc954de972b6b89faf1402.dir
+      size: 29816428
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--squash/dev
+      hash: md5
+      md5: e7de7af3f7ac3590575daf93452fdee6.dir
+      size: 29814000
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--shortest/dev
+      hash: md5
+      md5: 1f0e3366fc02882c8e64027b26749aa1.dir
+      size: 29808057
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--squash/dev
+      hash: md5
+      md5: eca52b4653dec3ee8dfa03da53d041de.dir
+      size: 29807608
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--longest/dev
+      hash: md5
+      md5: 9ec4574f7f4dcd52c627176d6501aaf0.dir
+      size: 44045108
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--shortest/dev
+      hash: md5
+      md5: 684fcae6d00b2c4138b349931280daa3.dir
+      size: 44040684
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--squash/dev
+      hash: md5
+      md5: f8df77651da8f9e954ccba25de3b9f6b.dir
+      size: 44051874
+      nfiles: 7
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v0.parquet
+      hash: md5
+      md5: 4e3a98c1ea1d7192a7d09d37e18ca5b0
+      size: 63620
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v0.parquet
+      hash: md5
+      md5: 2393e9ea8c66baadbf7c519c9c9ac4e5
+      size: 63479
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v0.parquet
+      hash: md5
+      md5: 2aa4d0d01cd1f433f25cb818441d9977
+      size: 92994
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/prompts/v0.yaml
+      hash: md5
+      md5: d76ac9e3975c7fa2e0b5305570525ba1
+      size: 879
+    - path: scripts/select_model.py
+      hash: md5
+      md5: bf3d7cbae5b09cf60539c764a40c1309
+      size: 2479
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/model_selection.md
+      hash: md5
+      md5: da7f61692fd3f8eef0e031b0e2275267
+      size: 4741
+  select_model@frozen:
+    cmd: python scripts/select_model.py --prompts configs/prompts/v5.yaml 
+      --report reports/model_selection_frozen.md
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--longest/dev
+      hash: md5
+      md5: 5b0aa099510d4fdb16f083d16c2e9d4d.dir
+      size: 29817021
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--shortest/dev
+      hash: md5
+      md5: 3186ce2463dc954de972b6b89faf1402.dir
+      size: 29816428
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-B-16-SigLIP2-256--webli--squash/dev
+      hash: md5
+      md5: e7de7af3f7ac3590575daf93452fdee6.dir
+      size: 29814000
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--shortest/dev
+      hash: md5
+      md5: 1f0e3366fc02882c8e64027b26749aa1.dir
+      size: 29808057
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--squash/dev
+      hash: md5
+      md5: eca52b4653dec3ee8dfa03da53d041de.dir
+      size: 29807608
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--longest/dev
+      hash: md5
+      md5: 9ec4574f7f4dcd52c627176d6501aaf0.dir
+      size: 44045108
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--shortest/dev
+      hash: md5
+      md5: 684fcae6d00b2c4138b349931280daa3.dir
+      size: 44040684
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-SO400M-14-SigLIP2--webli--squash/dev
+      hash: md5
+      md5: f8df77651da8f9e954ccba25de3b9f6b.dir
+      size: 44051874
+      nfiles: 7
+    - path: artifacts/text_embeddings/ViT-B-16-SigLIP2-256--webli/v5.parquet
+      hash: md5
+      md5: 698229c493d05e00eb281fc1691f6798
+      size: 572185
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: artifacts/text_embeddings/ViT-SO400M-14-SigLIP2--webli/v5.parquet
+      hash: md5
+      md5: 0164f7cb585287decdc4428da4214b45
+      size: 858478
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: scripts/select_model.py
+      hash: md5
+      md5: bf3d7cbae5b09cf60539c764a40c1309
+      size: 2479
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/model_selection_frozen.md
+      hash: md5
+      md5: 6dc7733c6da84fb9f39de7763ac37918
+      size: 4759
+  embed_full@probe_train:
+    cmd: python scripts/embed_images.py --name ViT-L-14-quickgelu --pretrained 
+      openai --resize-mode longest --role probe_train
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+  embed_full@test:
+    cmd: python scripts/embed_images.py --name ViT-L-14-quickgelu --pretrained 
+      openai --resize-mode longest --role test
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/embed_images.py
+      hash: md5
+      md5: 8af62c7cc930aca669e8016c742bbeae
+      size: 6296
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/archives.py
+      hash: md5
+      md5: 265d2103099deb4d3f48cf03e05a871e
+      size: 14566
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed
+      hash: md5
+      md5: c7358b700dc18721b629e432628f3ab5.dir
+      size: 41688
+      nfiles: 8
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/runinfo.py
+      hash: md5
+      md5: d0e4d6cdbffeb252271141f9141f3505
+      size: 3024
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/tracking.py
+      hash: md5
+      md5: 0955ce2170523c716abf5e63fe28aa47
+      size: 1694
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/test
+      hash: md5
+      md5: d16b8fad29a0f62e2377b111dac00969.dir
+      size: 59605750
+      nfiles: 11
+  linear_probe:
+    cmd: python scripts/linear_probe.py
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: artifacts/training_pool.json
+      hash: md5
+      md5: 9e75108792c8ea703285dd039ae58cfb
+      size: 134
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/probe.yaml
+      hash: md5
+      md5: 8e67a84578b85aabcf3ddfbd1d0873b9
+      size: 4066
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: reports/prompt_tuning.json
+      hash: md5
+      md5: 0d27afe1d97265fa5fd2091f1975e984
+      size: 2540
+    - path: reports/sensitivity/linear_probe_units_1_thread.json
+      hash: md5
+      md5: 1466fbc5754d9413a2eeef61c25b4fcd
+      size: 38638
+    - path: scripts/linear_probe.py
+      hash: md5
+      md5: a53abb4a19a24b6698581f6ece06f7a3
+      size: 7276
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/data/training.py
+      hash: md5
+      md5: b5f16ac3d43d164e1ff409af4e17049a
+      size: 1394
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/probe/ViT-L-14-quickgelu--openai--longest
+      hash: md5
+      md5: c352899aa0c59d0a6e1a6ac5d4aef83b.dir
+      size: 28696
+      nfiles: 48
+    - path: reports/linear_probe.json
+      hash: md5
+      md5: e897fec2374d693a75c4ee239b46dc85
+      size: 2368
+    - path: reports/linear_probe.md
+      hash: md5
+      md5: d0eaaea1003f18480b2f2949fbc195c5
+      size: 12267
+    - path: reports/linear_probe_units.json
+      hash: md5
+      md5: 3d1104006d2ca59ad539d45f9c060216
+      size: 38636
+  calibration:
+    cmd: python scripts/calibrate.py
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: configs/calibration.yaml
+      hash: md5
+      md5: 2212be1d8b7c3e172ee9970e710bd48f
+      size: 1108
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: reports/prompt_tuning.json
+      hash: md5
+      md5: 0d27afe1d97265fa5fd2091f1975e984
+      size: 2540
+    - path: scripts/calibrate.py
+      hash: md5
+      md5: cd310fe5334d17eb77b712a2d3a6da79
+      size: 4932
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/calib
+      hash: md5
+      md5: b411830ce3c8c409eac89cc8cad4becc.dir
+      size: 42033
+      nfiles: 6
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: reports/calibration.md
+      hash: md5
+      md5: 131ff6bd91e1183c6a2bf8281171e0c2
+      size: 12648
+    - path: reports/figures/calibration.png
+      hash: md5
+      md5: edbab58b8ec10d785771c84b717ecd5d
+      size: 132190
+  triage:
+    cmd: python scripts/triage.py
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: artifacts/training_pool.json
+      hash: md5
+      md5: 9e75108792c8ea703285dd039ae58cfb
+      size: 134
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: configs/triage.yaml
+      hash: md5
+      md5: c954bb1ee53d0ec86edd5da3c0bd9a28
+      size: 626
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: scripts/triage.py
+      hash: md5
+      md5: f397aa440a5afffd83b758e896558afd
+      size: 7845
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/calib
+      hash: md5
+      md5: b411830ce3c8c409eac89cc8cad4becc.dir
+      size: 42033
+      nfiles: 6
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/data/training.py
+      hash: md5
+      md5: b5f16ac3d43d164e1ff409af4e17049a
+      size: 1394
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/triage
+      hash: md5
+      md5: 29a09ee2d7109e31cbf1d932b47d2933.dir
+      size: 34449
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/figures/triage.png
+      hash: md5
+      md5: 380be24a01c597d168ee10b49a18d3c5
+      size: 132098
+    - path: reports/triage.json
+      hash: md5
+      md5: e4e1f75bc6e93ab15bf259542ca29126
+      size: 35735
+    - path: reports/triage.md
+      hash: md5
+      md5: 3fa25faabb60d44939dcd5727fe7aed3
+      size: 13308
+  embed_queries:
+    cmd: python scripts/embed_queries.py --name ViT-L-14-quickgelu --pretrained 
+      openai --queries configs/queries/q1.yaml
+    deps:
+    - path: configs/queries/q1.yaml
+      hash: md5
+      md5: 6fd94d2dfc0e2be9f0e426065a2664d2
+      size: 4666
+    - path: scripts/embed_queries.py
+      hash: md5
+      md5: a46584682306babae91fc19e0ebc0314
+      size: 1389
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/embed/encoder.py
+      hash: md5
+      md5: 0a25c4046d3e3fe4d7ef8506592b67ed
+      size: 6984
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/retrieval/queries.py
+      hash: md5
+      md5: 2ca221ed474dd6aa6170856b2243f0d4
+      size: 6460
+    - path: src/dsm/retrieval/store.py
+      hash: md5
+      md5: 60e5346df8dde1706a0c818510ec6ad2
+      size: 4097
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: 
+        artifacts/text_embeddings/ViT-L-14-quickgelu--openai/queries-q1.parquet
+      hash: md5
+      md5: c25ecfabb857fddaf8ae5187ba4fcef4
+      size: 127678
+  retrieval:
+    cmd: python scripts/retrieval.py
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: 
+        artifacts/text_embeddings/ViT-L-14-quickgelu--openai/queries-q1.parquet
+      hash: md5
+      md5: c25ecfabb857fddaf8ae5187ba4fcef4
+      size: 127678
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/queries/q1.yaml
+      hash: md5
+      md5: 6fd94d2dfc0e2be9f0e426065a2664d2
+      size: 4666
+    - path: configs/retrieval.yaml
+      hash: md5
+      md5: 89750709c436534519d0f5b2e8586e0b
+      size: 1835
+    - path: scripts/retrieval.py
+      hash: md5
+      md5: 5d6e0f90d81c736b1a01e1ef62361a9a
+      size: 5113
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/label/prompts.py
+      hash: md5
+      md5: 63c320c19c090a62f77b8cbccf859f68
+      size: 3929
+    - path: src/dsm/label/textstore.py
+      hash: md5
+      md5: 5218341a8541e4bdd6d9eb84b9cf24dc
+      size: 5076
+    - path: src/dsm/label/zeroshot.py
+      hash: md5
+      md5: 3f896c995ce31a8d5885e5c9fc9fda53
+      size: 2721
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/retrieval
+      hash: md5
+      md5: 006557179846d8aa152d1243ef4541b1.dir
+      size: 48569
+      nfiles: 7
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/figures/retrieval.png
+      hash: md5
+      md5: c1ff046069da56212aaafe79c768178e
+      size: 128612
+    - path: reports/retrieval.json
+      hash: md5
+      md5: a3349f710c2f2995c0ac1cb3ec423c50
+      size: 35331
+    - path: reports/retrieval.md
+      hash: md5
+      md5: c64adde5c4dd8ab58f533834d6d6725b
+      size: 15066
+  final_rehearsal@dev:
+    cmd: python scripts/final_eval.py --role dev --predictions 
+      artifacts/final/dev/predictions.parquet
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/probe/ViT-L-14-quickgelu--openai--longest
+      hash: md5
+      md5: c352899aa0c59d0a6e1a6ac5d4aef83b.dir
+      size: 28696
+      nfiles: 48
+    - path: 
+        artifacts/text_embeddings/ViT-L-14-quickgelu--openai/queries-q1.parquet
+      hash: md5
+      md5: c25ecfabb857fddaf8ae5187ba4fcef4
+      size: 127678
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/error_analysis.yaml
+      hash: md5
+      md5: 0dde29b4961ed9f644ce4c69ad955326
+      size: 3162
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/probe.yaml
+      hash: md5
+      md5: 8e67a84578b85aabcf3ddfbd1d0873b9
+      size: 4066
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: configs/queries/q1.yaml
+      hash: md5
+      md5: 6fd94d2dfc0e2be9f0e426065a2664d2
+      size: 4666
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: reports/linear_probe.json
+      hash: md5
+      md5: e897fec2374d693a75c4ee239b46dc85
+      size: 2368
+    - path: reports/linear_probe_units.json
+      hash: md5
+      md5: 3d1104006d2ca59ad539d45f9c060216
+      size: 38636
+    - path: reports/prompt_tuning.json
+      hash: md5
+      md5: 0d27afe1d97265fa5fd2091f1975e984
+      size: 2540
+    - path: reports/prompts/v5.md
+      hash: md5
+      md5: 5d02b488fea9c5da4256cefc49759fa4
+      size: 4731
+    - path: reports/retrieval.json
+      hash: md5
+      md5: a3349f710c2f2995c0ac1cb3ec423c50
+      size: 35331
+    - path: reports/triage.json
+      hash: md5
+      md5: e4e1f75bc6e93ab15bf259542ca29126
+      size: 35735
+    - path: reports/triage_pool.json
+      hash: md5
+      md5: d772730d54dfa8f0cfb68b8bacb12b7a
+      size: 36038
+    - path: scripts/final_eval.py
+      hash: md5
+      md5: c628b47ed60520e00c9fa24cfa94ca6a
+      size: 30264
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm
+      hash: md5
+      md5: 915f598b039ca54a556e851ad825212e.dir
+      size: 561306
+      nfiles: 89
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/final/dev/predictions.parquet
+      hash: md5
+      md5: 64417de5ac1e872ec1b64088dd3b2f49
+      size: 515589
+    - path: reports/final_dev.json
+      hash: md5
+      md5: f54e1fe51190fc074219f79426d06d99
+      size: 167564
+    - path: reports/final_dev.md
+      hash: md5
+      md5: f0e5a54b0d089ac5499eb6fc66eebdef
+      size: 19744
+  final_rehearsal@probe_train:
+    cmd: python scripts/final_eval.py --role probe_train --predictions 
+      artifacts/final/probe_train/predictions.parquet
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/probe/ViT-L-14-quickgelu--openai--longest
+      hash: md5
+      md5: c352899aa0c59d0a6e1a6ac5d4aef83b.dir
+      size: 28696
+      nfiles: 48
+    - path: 
+        artifacts/text_embeddings/ViT-L-14-quickgelu--openai/queries-q1.parquet
+      hash: md5
+      md5: c25ecfabb857fddaf8ae5187ba4fcef4
+      size: 127678
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/error_analysis.yaml
+      hash: md5
+      md5: 0dde29b4961ed9f644ce4c69ad955326
+      size: 3162
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/probe.yaml
+      hash: md5
+      md5: 8e67a84578b85aabcf3ddfbd1d0873b9
+      size: 4066
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: configs/queries/q1.yaml
+      hash: md5
+      md5: 6fd94d2dfc0e2be9f0e426065a2664d2
+      size: 4666
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: reports/linear_probe.json
+      hash: md5
+      md5: e897fec2374d693a75c4ee239b46dc85
+      size: 2368
+    - path: reports/linear_probe_units.json
+      hash: md5
+      md5: 3d1104006d2ca59ad539d45f9c060216
+      size: 38636
+    - path: reports/prompt_tuning.json
+      hash: md5
+      md5: 0d27afe1d97265fa5fd2091f1975e984
+      size: 2540
+    - path: reports/prompts/v5.md
+      hash: md5
+      md5: 5d02b488fea9c5da4256cefc49759fa4
+      size: 4731
+    - path: reports/retrieval.json
+      hash: md5
+      md5: a3349f710c2f2995c0ac1cb3ec423c50
+      size: 35331
+    - path: reports/triage.json
+      hash: md5
+      md5: e4e1f75bc6e93ab15bf259542ca29126
+      size: 35735
+    - path: reports/triage_pool.json
+      hash: md5
+      md5: d772730d54dfa8f0cfb68b8bacb12b7a
+      size: 36038
+    - path: scripts/final_eval.py
+      hash: md5
+      md5: c628b47ed60520e00c9fa24cfa94ca6a
+      size: 30264
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm
+      hash: md5
+      md5: 915f598b039ca54a556e851ad825212e.dir
+      size: 561306
+      nfiles: 89
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/final/probe_train/predictions.parquet
+      hash: md5
+      md5: bd440656ff48603b40daccc8866fafbc
+      size: 5238253
+    - path: reports/final_probe_train.json
+      hash: md5
+      md5: 370ad6e1ce59b049b0a4ab458f473805
+      size: 173033
+    - path: reports/final_probe_train.md
+      hash: md5
+      md5: 6054d35d291477d9a2feb4bd8fbc67f5
+      size: 18611
+  triage_pool:
+    cmd: python scripts/triage.py --config configs/triage_pool.yaml --report 
+      reports/triage_pool.md --metrics reports/triage_pool.json --figure 
+      reports/figures/triage_pool.png
+    deps:
+    - path: artifacts/bdd100k/image_labels/dev.parquet
+      hash: md5
+      md5: 10c1e6c85a154395f200f15bb0c7e56b
+      size: 139223
+    - path: artifacts/bdd100k/image_labels/probe_train.parquet
+      hash: md5
+      md5: f0220886be5a3a61d31d1f7e50198a04
+      size: 927002
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: artifacts/training_pool.json
+      hash: md5
+      md5: 9e75108792c8ea703285dd039ae58cfb
+      size: 134
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: configs/triage_pool.yaml
+      hash: md5
+      md5: 4ff065d523f06f8ba6dfb39188b96a00
+      size: 1123
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: scripts/triage.py
+      hash: md5
+      md5: f397aa440a5afffd83b758e896558afd
+      size: 7845
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/calib
+      hash: md5
+      md5: b411830ce3c8c409eac89cc8cad4becc.dir
+      size: 42033
+      nfiles: 6
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/data/training.py
+      hash: md5
+      md5: b5f16ac3d43d164e1ff409af4e17049a
+      size: 1394
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/eval
+      hash: md5
+      md5: 93f97c2ab9eeefca6b35a29422ea222e.dir
+      size: 5237
+      nfiles: 2
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/reporting.py
+      hash: md5
+      md5: 21228eb67bcac39e518fab9421eab074
+      size: 982
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/triage
+      hash: md5
+      md5: 29a09ee2d7109e31cbf1d932b47d2933.dir
+      size: 34449
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: reports/figures/triage_pool.png
+      hash: md5
+      md5: 58ec5f68d1074b49860bd0031dea03ad
+      size: 130901
+    - path: reports/triage_pool.json
+      hash: md5
+      md5: d772730d54dfa8f0cfb68b8bacb12b7a
+      size: 36038
+    - path: reports/triage_pool.md
+      hash: md5
+      md5: a3d591df295630ce598ae13b90d78890
+      size: 14523
+  scene_labels@dev:
+    cmd: python scripts/label_scenes.py --images dev
+    deps:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/dev
+      hash: md5
+      md5: 5a8f33dfb2da228d77ff785fd000845b.dir
+      size: 29810067
+      nfiles: 7
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: configs/catalog.yaml
+      hash: md5
+      md5: 9facb89d8defcf546db321b17be2404f
+      size: 452
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: reports/triage.json
+      hash: md5
+      md5: e4e1f75bc6e93ab15bf259542ca29126
+      size: 35735
+    - path: reports/triage_pool.json
+      hash: md5
+      md5: d772730d54dfa8f0cfb68b8bacb12b7a
+      size: 36038
+    - path: scripts/label_scenes.py
+      hash: md5
+      md5: 7b7f258b7b446c13b9aa3ae1445e2cb3
+      size: 5316
+    - path: src/dsm/calib
+      hash: md5
+      md5: b411830ce3c8c409eac89cc8cad4becc.dir
+      size: 42033
+      nfiles: 6
+    - path: src/dsm/catalog
+      hash: md5
+      md5: 4807c99da59b2da0aea94b6c17f76083.dir
+      size: 6203
+      nfiles: 3
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/final/frozen.py
+      hash: md5
+      md5: df457530530655bb764142875c80425b
+      size: 6533
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/triage
+      hash: md5
+      md5: 29a09ee2d7109e31cbf1d932b47d2933.dir
+      size: 34449
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/semantics/bdd100k-dev.parquet
+      hash: md5
+      md5: 8da7422a03bf3a9b0319776dee9658d8
+      size: 565758
+  scene_labels@probe_train:
+    cmd: python scripts/label_scenes.py --images probe_train
+    deps:
+    - path: artifacts/embeddings/ViT-L-14-quickgelu--openai--longest/probe_train
+      hash: md5
+      md5: 2d768409d7e2ef02d550fdd84ef81ba6.dir
+      size: 208612894
+      nfiles: 31
+    - path: artifacts/text_embeddings/ViT-L-14-quickgelu--openai/v5.parquet
+      hash: md5
+      md5: 161920f624a5cea1b8872fe62612ee9e
+      size: 571284
+    - path: configs/catalog.yaml
+      hash: md5
+      md5: 9facb89d8defcf546db321b17be2404f
+      size: 452
+    - path: configs/embed.yaml
+      hash: md5
+      md5: 4b8e34633e70c32642fea9c6d1f38b9c
+      size: 870
+    - path: configs/labeling.yaml
+      hash: md5
+      md5: 2980c0da4ec6c9ce5cb58ad64892aef4
+      size: 1567
+    - path: configs/prompts/v5.yaml
+      hash: md5
+      md5: d8ed1023e414ae9a41b1e357220d50c8
+      size: 2156
+    - path: reports/calibration.json
+      hash: md5
+      md5: 28b1b7e84330e9a657d916ec2a5b31d8
+      size: 8718
+    - path: reports/triage.json
+      hash: md5
+      md5: e4e1f75bc6e93ab15bf259542ca29126
+      size: 35735
+    - path: reports/triage_pool.json
+      hash: md5
+      md5: d772730d54dfa8f0cfb68b8bacb12b7a
+      size: 36038
+    - path: scripts/label_scenes.py
+      hash: md5
+      md5: 7b7f258b7b446c13b9aa3ae1445e2cb3
+      size: 5316
+    - path: src/dsm/calib
+      hash: md5
+      md5: b411830ce3c8c409eac89cc8cad4becc.dir
+      size: 42033
+      nfiles: 6
+    - path: src/dsm/catalog
+      hash: md5
+      md5: 4807c99da59b2da0aea94b6c17f76083.dir
+      size: 6203
+      nfiles: 3
+    - path: src/dsm/contracts.py
+      hash: md5
+      md5: 5b65ef173ed140e5957325b0ff2aa435
+      size: 4909
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/embed/spec.py
+      hash: md5
+      md5: 852d963746ba4c371bfa9edbe0668aa3
+      size: 2814
+    - path: src/dsm/embed/store.py
+      hash: md5
+      md5: 87b5a6fb0e372b80a88a8caffb293a22
+      size: 14360
+    - path: src/dsm/final/frozen.py
+      hash: md5
+      md5: df457530530655bb764142875c80425b
+      size: 6533
+    - path: src/dsm/label
+      hash: md5
+      md5: 4c07be2b37710e7b272c840b36561534.dir
+      size: 75270
+      nfiles: 9
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: src/dsm/schemas.py
+      hash: md5
+      md5: 23a6041b45a8f26cbd48b325d90ceece
+      size: 3995
+    - path: src/dsm/triage
+      hash: md5
+      md5: 29a09ee2d7109e31cbf1d932b47d2933.dir
+      size: 34449
+      nfiles: 5
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/semantics/bdd100k-probe_train.parquet
+      hash: md5
+      md5: 22758648c2c269e97fcdf2c18f43651f
+      size: 5794528
+  audit_splits:
+    cmd: python scripts/audit_splits.py
+    deps:
+    - path: artifacts/bdd100k/splits.parquet
+      hash: md5
+      md5: 529145701a8f30d566180b445f2686e7
+      size: 859044
+    - path: artifacts/bdd100k/store.json
+      hash: md5
+      md5: 4edbf89cc99f6ab8cc66615607ab19f9
+      size: 713
+    - path: data/raw/bdd100k/images
+      hash: md5
+      md5: 7fd43cc8a1b95d4b7c3ddacfc887ad1d.dir
+      size: 5791783469
+      nfiles: 100001
+    - path: scripts/audit_splits.py
+      hash: md5
+      md5: a58109442b5c212ff8ed6bb72f1f2f67
+      size: 707
+    - path: splits/manifest.json
+      hash: md5
+      md5: e3a3f571822e535e3792ad21dabc4e4f
+      size: 453
+    - path: src/dsm/data/splits.py
+      hash: md5
+      md5: 84c1c98c0cd5f994317d12838c8ff5c0
+      size: 15013
+    - path: src/dsm/data/training.py
+      hash: md5
+      md5: b5f16ac3d43d164e1ff409af4e17049a
+      size: 1394
+    - path: src/dsm/locking.py
+      hash: md5
+      md5: 7b292b3282cec0bf0a68bce04a06649f
+      size: 1299
+    - path: uv.lock
+      hash: md5
+      md5: 48857bda93755ed24fcb2caba6dd59f8
+      size: 389011
+    outs:
+    - path: artifacts/training_pool.json
+      hash: md5
+      md5: 9e75108792c8ea703285dd039ae58cfb
+      size: 134

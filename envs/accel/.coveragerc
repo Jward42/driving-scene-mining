@@ -1,0 +1,9 @@
+# Coverage of the one module that only this environment can import. The main environment
+# leaves it out (pyproject.toml, [tool.coverage.run] omit) and `poe test-accel` measures
+# nothing else, so every module of the package is held to the floor in exactly one place.
+[run]
+branch = true
+
+[report]
+fail_under = 85
+show_missing = true

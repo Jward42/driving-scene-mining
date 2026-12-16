@@ -1,0 +1,155 @@
+[project]
+name = "dsm"
+version = "0.1.0"
+description = "Driving scene mining: foundation-model auto-labeling, calibrated triage and long-tail retrieval"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pyarrow",
+    "duckdb",
+    "pillow",
+    "pyyaml",
+    "tqdm",
+    "torch",
+    "torchvision",
+    "pandera>=0.36.0",
+    "pydantic>=2.14.4",
+    "mlflow>=3.18.1",
+    "open-clip-torch>=4.3.0",
+    "transformers>=5.27.0",
+    "scikit-learn>=1.10.0",
+    "threadpoolctl>=3.5",
+    "matplotlib>=3.11.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "poethepoet",
+    "pre-commit",
+    "dvc",
+    "hypothesis>=6.170.39",
+    "pip-audit>=2.10.1",
+    "pandas-stubs>=3.1.2.261202",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsm"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --cov=dsm --cov-report=term-missing:skip-covered"
+markers = [
+    "data: needs the downloaded datasets under data/raw (deselected in CI)",
+    "gpu: needs a CUDA device (deselected in CI)",
+    "accel: needs the runtimes of the environment under envs/accel and a CUDA device",
+]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "torchvision.*", "yaml.*", "tqdm.*", "open_clip.*", "sklearn.*", "threadpoolctl.*", "onnxruntime.*", "tensorrt.*"]
+ignore_missing_imports = true
+
+# Task runner: `uv run poe <task>`. One place for the commands people and CI both use.
+[tool.poe.tasks]
+fmt = { cmd = "ruff format .", help = "Format the code in place" }
+fmt-check = { cmd = "ruff format --check .", help = "Fail if formatting would change anything" }
+lint = { cmd = "ruff check .", help = "Static lint checks" }
+typecheck = { cmd = "mypy", help = "Static type checks on src/" }
+test = { cmd = "python -m pytest -m 'not data and not gpu and not accel'", help = "Tests without datasets or GPU" }
+test-all = { cmd = "python -m pytest -m 'not accel'", help = "All tests of the main environment, including those that need local data and a GPU" }
+check = { sequence = ["fmt-check", "lint", "typecheck", "test"], help = "Everything CI runs" }
+repro = { cmd = "dvc repro", help = "Rebuild every pipeline output whose inputs changed" }
+dag = { cmd = "dvc dag", help = "Print the pipeline dependency graph" }
+
+[tool.poe.tasks.accel-sync]
+help = "Create the second environment (envs/accel: ONNX Runtime, TensorRT) from its lock"
+cmd = "uv sync --project envs/accel --locked"
+
+[tool.poe.tasks.test-accel]
+help = "Tests of the other inference runtimes; needs envs/accel and a GPU"
+cmd = "uv run --project envs/accel --locked pytest tests/accel -m accel -o addopts= -q --strict-markers --cov=dsm.bench.accel --cov-config=envs/accel/.coveragerc --cov-report=term-missing"
+
+[tool.poe.tasks.accel-pin]
+help = "Pin envs/accel to the package versions of the main lock and lock it again"
+sequence = [
+    { cmd = "python scripts/pin_accel_env.py" },
+    { cmd = "uv lock --project envs/accel" },
+]
+
+[tool.poe.tasks.gen-sync]
+help = "Create the third environment (envs/gen: diffusion model, depth and edge maps) from its lock"
+cmd = "uv sync --project envs/gen --locked"
+
+[tool.poe.tasks.gen-pin]
+help = "Pin envs/gen to the package versions of the main lock and lock it again"
+sequence = [
+    { cmd = "python scripts/pin_accel_env.py --env gen" },
+    { cmd = "uv lock --project envs/gen" },
+]
+
+[tool.poe.tasks.bench]
+help = "Measure every throughput run not yet measured, then write reports/throughput.md"
+sequence = [
+    { cmd = "python scripts/bench_throughput.py all" },
+    { cmd = "python scripts/bench_throughput.py loader" },
+    { cmd = "python scripts/bench_throughput.py report" },
+]
+
+[tool.poe.tasks.docker-build]
+help = "Build the two container images (docker/Dockerfile) and name the commit they are built from"
+shell = """
+commit=$(git rev-parse HEAD)
+dirty=$([ -z "$(git status --porcelain)" ] && echo 0 || echo 1)
+for target in pipeline bench; do
+  docker build -f docker/Dockerfile --target $target \
+    --build-arg GIT_COMMIT=$commit --build-arg GIT_DIRTY=$dirty -t dsm-$target:local . || exit 1
+done
+"""
+
+[tool.poe.tasks.infra-check]
+help = "Format and validate the Terraform configuration and lint the start-up script; creates nothing"
+sequence = [
+    { cmd = "terraform -chdir=infra/gcp fmt -check -diff" },
+    { cmd = "terraform -chdir=infra/gcp init -backend=false -input=false" },
+    { cmd = "terraform -chdir=infra/gcp validate" },
+]
+
+[tool.poe.tasks.audit]
+help = "Check the locked dependencies against known-vulnerability databases"
+shell = "uv export --frozen --no-emit-project --format requirements-txt -q -o .audit-requirements.txt && pip-audit --disable-pip --require-hashes -r .audit-requirements.txt; code=$?; rm -f .audit-requirements.txt; exit $code"
+
+[tool.coverage.run]
+branch = true
+source = ["dsm"]
+# Needs ONNX Runtime and TensorRT, which only the environment under envs/accel has; its
+# own tests hold it to the same floor there (poe test-accel, envs/accel/.coveragerc).
+omit = ["src/dsm/bench/accel.py"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

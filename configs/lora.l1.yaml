@@ -1,0 +1,40 @@
+# One fixed configuration for fine-tuning the image tower, written before the first run.
+# Nothing here is searched over: both arms and all seeds use these values, and no value
+# was chosen by looking at dev or test numbers.
+version: l1
+
+# The classifier is the frozen prompt set's class vectors; the text tower is not trained.
+prompts: v5
+# The second arm adds the kept frames of this synthesis run.
+synth: configs/synth.s1.yaml
+
+# Adapters on the query and value projections of all 24 attention layers.
+rank: 16
+alpha: 32
+
+# Focal loss, summed over the three label types. Logits are cosine similarities times
+# the scale the encoder was trained with.
+gamma: 2.0
+logit_scale: 100.0
+
+steps: 2000
+batch_size: 64
+learning_rate: 1.0e-4
+weight_decay: 0.01
+warmup_steps: 100
+
+# Classes are drawn in proportion to the square root of their real count; with synthetic
+# frames, at most half the draws of a class are synthetic (src/dsm/finetune/sampling.py).
+class_power: 0.5
+synthetic_cap: 0.5
+
+# Augmentation: mirror, and a crop that keeps at least this share of the area and the
+# aspect ratio. Then the encoder's own preprocessing.
+flip: true
+crop_min_area: 0.8
+
+seeds: [0, 1, 2]
+
+# The loss on the validation fold is measured on this many of its images, at these steps.
+validation_images: 2000
+validation_every: 500

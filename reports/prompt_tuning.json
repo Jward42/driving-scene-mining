@@ -1,0 +1,116 @@
+{
+  "v0": {
+    "mean_accuracy": 0.756715,
+    "mean_macro_f1": 0.537243,
+    "scene": {
+      "accuracy": 0.661808,
+      "balanced_accuracy": 0.743261,
+      "macro_f1": 0.376607
+    },
+    "timeofday": {
+      "accuracy": 0.91129,
+      "balanced_accuracy": 0.824675,
+      "macro_f1": 0.809589
+    },
+    "weather": {
+      "accuracy": 0.697049,
+      "balanced_accuracy": 0.38845,
+      "macro_f1": 0.425532
+    }
+  },
+  "v1": {
+    "mean_accuracy": 0.765242,
+    "mean_macro_f1": 0.549165,
+    "scene": {
+      "accuracy": 0.700613,
+      "balanced_accuracy": 0.748689,
+      "macro_f1": 0.4171
+    },
+    "timeofday": {
+      "accuracy": 0.899649,
+      "balanced_accuracy": 0.854494,
+      "macro_f1": 0.811003
+    },
+    "weather": {
+      "accuracy": 0.695465,
+      "balanced_accuracy": 0.379509,
+      "macro_f1": 0.419392
+    }
+  },
+  "v2": {
+    "mean_accuracy": 0.723266,
+    "mean_macro_f1": 0.543442,
+    "scene": {
+      "accuracy": 0.679903,
+      "balanced_accuracy": 0.76392,
+      "macro_f1": 0.412699
+    },
+    "timeofday": {
+      "accuracy": 0.908078,
+      "balanced_accuracy": 0.823117,
+      "macro_f1": 0.807634
+    },
+    "weather": {
+      "accuracy": 0.581816,
+      "balanced_accuracy": 0.471236,
+      "macro_f1": 0.409994
+    }
+  },
+  "v3": {
+    "mean_accuracy": 0.777364,
+    "mean_macro_f1": 0.568263,
+    "scene": {
+      "accuracy": 0.716095,
+      "balanced_accuracy": 0.773701,
+      "macro_f1": 0.436967
+    },
+    "timeofday": {
+      "accuracy": 0.915103,
+      "balanced_accuracy": 0.84089,
+      "macro_f1": 0.821206
+    },
+    "weather": {
+      "accuracy": 0.700893,
+      "balanced_accuracy": 0.427962,
+      "macro_f1": 0.446616
+    }
+  },
+  "v4": {
+    "mean_accuracy": 0.776918,
+    "mean_macro_f1": 0.580252,
+    "scene": {
+      "accuracy": 0.731175,
+      "balanced_accuracy": 0.793959,
+      "macro_f1": 0.476596
+    },
+    "timeofday": {
+      "accuracy": 0.889413,
+      "balanced_accuracy": 0.854749,
+      "macro_f1": 0.801356
+    },
+    "weather": {
+      "accuracy": 0.710166,
+      "balanced_accuracy": 0.414613,
+      "macro_f1": 0.462803
+    }
+  },
+  "v5": {
+    "mean_accuracy": 0.785557,
+    "mean_macro_f1": 0.586184,
+    "scene": {
+      "accuracy": 0.731175,
+      "balanced_accuracy": 0.793959,
+      "macro_f1": 0.476596
+    },
+    "timeofday": {
+      "accuracy": 0.915103,
+      "balanced_accuracy": 0.84089,
+      "macro_f1": 0.821206
+    },
+    "weather": {
+      "accuracy": 0.710392,
+      "balanced_accuracy": 0.432564,
+      "macro_f1": 0.460749
+    }
+  }
+}

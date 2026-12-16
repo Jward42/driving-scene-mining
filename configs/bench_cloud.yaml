@@ -1,0 +1,36 @@
+# The throughput measurement on a rented machine with 8 virtual CPUs and one GPU
+# (scripts/bench_throughput.py --config configs/bench_cloud.yaml). Same method as
+# configs/bench.yaml, cut down to what an hour of machine time pays for: a shorter stream,
+# two passes of each kind, four runs.
+
+# 15,360 = 3 store files of 5,120 = 60 batches of 256 = 480 batches of 32: the 10,000 dev
+# images and the first 5,360 of the training pool, in id order.
+images: 15360
+shard_size: 5120
+
+# One file not timed: 5,120 images, more than 8 workers hold prepared at a batch size of
+# 256 (two batches each, 4,096 images). The window is the other two files, 10,240 images.
+warmup_shards: 1
+
+repeats: 2
+model_only_images: 2560
+
+loader_repeats: 3
+loader:
+  - {batch_size: 32, workers: 8}
+  - {batch_size: 256, workers: 8}
+
+# Every run starts in the environment under envs/accel, the only one the image of the
+# measurement holds. On the local machine a control run showed no difference between the
+# two environments for the pipeline's setting (reports/throughput.md).
+baseline: fp32-b32-w8
+runs:
+  - {name: fp32-b32-w8, precision: fp32, batch_size: 32, workers: 8, env: accel,
+     note: "full precision, batches of 32, 8 decoding processes"}
+  - {name: fp16-b256-w8, precision: fp16, batch_size: 256, workers: 8, env: accel,
+     note: "half-precision autocast and batches of 256: the setting of the batch job on this machine"}
+  - {name: fp16-b256-w8-compiled, precision: fp16, batch_size: 256, workers: 8, env: accel,
+     compile: default, note: "torch.compile, default mode"}
+  - {name: trt-fp16-b256-w8, backend: tensorrt, env: accel, precision: fp16,
+     batch_size: 256, workers: 8,
+     note: "TensorRT engine built on this machine from a half-precision model file, instead of PyTorch"}
